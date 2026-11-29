@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fleet Scale, Safety Evidence and Regulation — Automotive LiDAR: Engineering and Commercialisation | Ryan Matthews</title><meta name="description" content="Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned."><meta property="og:title" content="Fleet Scale, Safety Evidence and Regulation — Automotive LiDAR: Engineering and Commercialisation"><meta property="og:description" content="Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned."><meta property="og:type" content="article"><link rel="stylesheet" href="../../../assets/site.css?v=faa9482b90f8"><link rel="stylesheet" href="../../../assets/essay.css?v=6"></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="https://darainer.github.io/">Ryan Matthews</a><nav aria-label="Main navigation" class="navlinks"><a href="https://darainer.github.io/#work">Engineering</a><a href="https://darainer.github.io/#drones">Robotics</a><a href="../../../writing/">Writing</a><a href="../../../models/">Models</a><a href="https://darainer.github.io/#contact">Let’s talk</a></nav></header>
+<main id="main">
+<article>
+<div class="wrap essay-top"><p class="eyebrow"><a href="../">Automotive LiDAR: Engineering and Commercialisation</a> · Part 5 of 5</p><h1>Fleet Scale, Safety Evidence and Regulation</h1><p class="deck">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</p><p class="byline">Ryan Matthews · 17 min read</p></div>
+<div class="wrap"><div class="prose">
+<p>Fleet scale affects the development of driver assistance in two ways. It spreads engineering and hardware costs across more vehicles, and it can provide evidence about how a system performs outside its development environment. The second effect makes deployment part of the engineering process. Its value depends on what the fleet measures, which events it records and whether that information can support improvements and validation.</p>
+<p>This distinction matters to the LiDAR argument. A sensor that remains confined to small programmes may face both high unit costs and limited field evidence. Yet a large installed base does not automatically produce a better system, and neither sales volume nor accumulated mileage establishes safety on its own. Manufacturing scale, useful data and demonstrated safety benefit are related objectives with different evidentiary requirements.</p>
+<h2 id="a-half-finished-moonshot">A half-finished moonshot</h2>
+<p>The manufacturers set extremely ambitious goals from the start. They made everyone set a very high bar. And then they withdrew. In most cases the industry was not left with an iteration to build on. It was left with a half-finished moonshot. That is my verdict on Western automotive LiDAR.</p>
+<p>The economics were not good, and the suppliers did not weight manufacturing as heavily as they should have. But the strongest points concern the customer. Buyers preferred Level 2 systems, and that is what they were willing to pay for. Most manufacturers eventually gave up on Level 3 or Level 4 driving and cancelled or cut back the programmes.<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup> And the technology was less mature than many of the companies wanted investors and customers to believe. These were companies listed through SPAC mergers and funded heavily on the back of programmes, and the expectations were huge.<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup></p>
+<p>The programmes were at once extremely ambitious and focused on use cases that were extremely difficult. Take the small object at 165 metres. If a manufacturer had committed to Level 3 or Level 4 driving, its safety engineers would say it must be solved, because it will happen in a statistically significant number of hours. So this was the dilemma: it could not really be done yet, and the system said it was needed. At that point a stakeholder should say that this does not add up. Either scale the requirements down and build something that is not Level 3, or accept much more expensive parts and risk having no customers.</p>
+<h2 id="fleet-data-as-an-engineering-resource">Fleet data as an engineering resource</h2>
+<p>Mobileye's Road Experience Management system provides a concrete example. In May 2022, the company described approximately 1.5 million enabled vehicles collecting camera-derived road information for its mapping system.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> The value came from a defined collection and processing architecture, not simply from selling cameras. Production vehicles contributed observations that could be aggregated into a shared representation of the road network.</p>
+<p>A comparable approach to safety development needs deliberate selection of useful events. Repeated uneventful journeys may add relatively little information, while an unusual stationary object, an unnecessary braking request or a sensor disagreement may expose a consequential limitation. Collection triggers, coverage, data quality and independent evaluation determine how much the installed base contributes. The costs of transmission, storage, labelling, training and validation also remain, even when distributing another copy of software is inexpensive.</p>
+<p>Deploying a sensor initially for observation can help separate evidence collection from authority to intervene. A passive installation can characterise detection gaps and candidate false activations before those outputs control the vehicle. It does not establish how drivers will respond to an active function, or whether an intervention will improve the outcome. Those questions require additional testing. Part 3's staged deployment argument therefore depends on a planned progression from measurement to validated functionality.</p>
+<p>This is the one takeaway. Do not go for the moonshot. Get the system into the world, collect the data and learn the lessons. It is better to take a meaningful step in the right direction with a product that is deployed, even an imperfect one, than to aim for everything at once. Keeping a function exclusive to a flagship car works against that, and the main reason is data. A high-end model may sell hundreds of cars with the function, or at most tens of thousands over its production run. That fleet may never produce a statistically relevant set of data.</p>
+<p>How event capture and data-collection architectures are built in detail, and how they carry over to robots and unmanned aircraft, deserves its own treatment and will follow as a separate piece.</p>
+<p>The strongest case for a camera-only strategy follows from these economics: affordable, widely deployed hardware can produce a large and relatively consistent development dataset. That is a substantial advantage. A competing sensing architecture must justify its additional cost through measurable performance or a stronger safety argument. Fleet size alone, however, does not resolve systematic errors, gaps in scenario coverage or the independence of validation evidence.</p>
+<h2 id="ratings-and-performance-requirements">Ratings and performance requirements</h2>
+<p>Safety ratings and regulation can influence deployment across manufacturers by defining performance worth delivering. Their effect on sensor demand is indirect: a technology benefits when it helps meet the required outcome at an acceptable system cost. A demanding braking requirement may create a market for better sensing, but it does not necessarily create a market for LiDAR.</p>
+<p>A minimum bar of safety is a good thing. For active safety, the ratings mostly grade a vehicle; the mandatory level is quite low. But a poor score looks bad and can cost sales, because many buyers look at the ratings.</p>
+<p>I had direct interaction with Euro NCAP on LiDAR-supported active safety, including discussions informed by closed-track testing. The technical issue was whether test scenarios and scoring would distinguish the additional capability sufficiently to affect production decisions. A protocol must capture meaningful differences in safety performance while remaining repeatable and practical across the vehicles it assesses.</p>
+<p>What I showed them, and what interested them, was the set of active-safety scenarios that could be solved with LiDAR, including some known to be very difficult or borderline unsolvable with the sensors then fitted: low light, and a range of crossing and low-overlap cases with a child or a scooter. Camera-based systems relied on trained models that were unpredictable on things they had not seen, so we also showed general objects and unusual pedestrians, such as people carrying things. None of that had been shown in a production context. It was about how the protocols could be made stricter and which scenarios the roadmap could include. Nobody proposed mandating LiDAR. The point was that with one, the scenario is technically solvable.</p>
+<p>The corresponding US discussion is documented publicly. Luminar's August 2023 submission to NHTSA docket <strong>NHTSA-2023-0021</strong>, the comment I contributed to, supported the proposed AEB requirements.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> NHTSA's published summary records: “Luminar stated that the no-contact performance is within the capability of existing technology.”<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>NHTSA's May 2024 final rule retained no-contact requirements in specified lead-vehicle tests and pedestrian braking tests in darkness. For stopped and slower-moving lead vehicles, test speeds reach 80 km/h without manual braking and 100 km/h with prescribed manual braking. The agency declined other requests, including darkness in lead-vehicle tests and some additional scenarios, citing limitations in the evidence and practical considerations.<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup> Its treatment of those requests illustrates the distinction between a sensor demonstration and evidence sufficient for a generally applicable standard.</p>
+<p>The timetable requires similar precision. The rule in force requires compliance from 1 September 2029, with one additional year for small-volume manufacturers, final-stage manufacturers and alterers.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> On 27 November 2026 NHTSA published a proposal to delay those dates by two years, to 1 September 2031 and 1 September 2032, to add test procedures for the malfunction telltale and to clarify the test-speed tolerance. It also asks for comment on other possible changes, among them the no-contact test speeds and whether a vehicle should have to pass every trial or a share of repeated trials. Comments close on 26 January 2027.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> A proposal does not change the compliance dates; only a final rule would. <a href="#t51-fmvss-127-dated-record">Technical note T5.1</a> lists the record in date order. Predictable performance requirements and credible implementation dates both matter to suppliers planning production capacity.</p>
+<h2 id="insurance">Insurance</h2>
+<p>The other route is insurance. If a vehicle with a LiDAR-based system avoids more accidents, and that can be shown statistically, the vehicle should carry a lower premium. The work with Swiss Re described in Part 1 was an attempt to establish exactly that.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> The saving then goes to the customer, and the sensor supplier does not need to benefit directly. It is a total-cost-of-ownership argument.</p>
+<h2 id="capability-and-safety-assurance">Capability and safety assurance</h2>
+<p>Learned perception and prediction can improve the range of situations a driving system handles. Safety assurance must additionally address the circumstances in which that capability is insufficient. A system can produce a hazardous response while its electronics and software execute as designed; the problem may lie in its specification, its interpretation of a scene or the limits of its performance.</p>
+<p>ISO 21448:2022 addresses safety of the intended functionality, including risks arising from such insufficiencies in systems using complex sensors and processing algorithms. It complements the treatment of faults under ISO 26262.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> Neither category is resolved by a single mileage total. Evidence has to connect the intended operating conditions, identified hazards, system design and demonstrated performance.</p>
+<p>Waymo's published safety-case approach is an example of organising that reasoning as claims supported by arguments and evidence.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> It is useful here because it frames safety as a system-level assessment. Sensor specifications, simulation, controlled testing and operational observations contribute different information. Their limitations and the connections between them are part of the argument.</p>
+<p>It would be too strong to claim that an end-to-end learned system cannot have a defensible safety case. The relevant engineering question is how its limitations are identified and controlled, including the possibility of shared errors between nominally separate estimators. Different networks may still depend on overlapping training data, labels, assumptions and environmental cues. Their outputs cannot be treated as independent merely because they come from separate software components.</p>
+<p>In practice, an end-to-end learned system cannot easily be certified under the current functional-safety standards at any level above QM, the lowest.<sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> That is one reason so many manufacturers offer Level 2++ and say that the driver is in control. My technical opinion is that the methods have to evolve, and that there will be a way. It is a natural progression: at one point there was no SOTIF standard either. There is no other way to get the prediction performance the real world needs than to use these models. Hard-coding the cases is a dead end; the industry tried it for almost a decade.</p>
+<p>One architecture I worked on was an end-to-end learned system on rails. The LiDAR provides the guardrails: the free space and the kerbs. The model can act within a drivable space that is known to be free, and a deterministic system sets the limits and carries the safety load. Concentrate on the risk of driving up a kerb, into a bollard, or off the road into an uncontrollable state. Those can be given as concrete requirements to the LiDAR-based system, with a monitor ensuring the model's output never leaves that space. So there is a way to decompose the problem, and work on the frontier is helping to establish the boundaries of the models themselves.<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup></p>
+<p>Direct ranging can provide additional evidence with different physical dependencies. Mobileye's True Redundancy architecture, for example, separates a camera subsystem from a radar-and-LiDAR subsystem.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> This illustrates an architectural choice; the name alone does not prove statistical independence. Common obscuration, environmental conditions, calibration faults and downstream processing can still create shared failure modes.</p>
+<p>LiDAR's measurement principle makes distance directly observable, but the sensor is not an infallible geometric reference. Contamination, weak returns, interference and interpretation errors remain relevant. Its value in a safety architecture depends on whether it reduces specific uncertainties, how disagreement is handled and what the vehicle is permitted to do when confidence is inadequate. Independent measurements, bounded vehicle responses and explicit operating limits can support that argument without requiring every component to solve the entire driving task.</p>
+<h2 id="what-level-3-costs">What Level 3 costs</h2>
+<p>Level 2++ is much less complex than Level 3 or Level 4 because it does not need the additional safety equipment, and that equipment is expensive. The Mercedes-Benz S-Class is the example. To offer a real Level 3 system it carried redundant braking, redundant steering and a redundant electrical system.<sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup> The safety load also moves onto the software. With Level 2++ a manufacturer avoids decomposing requirements from those high-criticality hazards.</p>
+<p>The car reached the market as a Level 3 system that initially worked up to 60 km/h, so it was really for traffic jams.<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> I think the system worked. But it was expensive, the limitations were significant, and the value to the customer was lower than the price. My impression is that few people bought it, and the 2026 facelift is reported to have launched without it, with the emphasis on a Level 2++ package.<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> If the existing standards are followed to their conclusion, the result is a very expensive Level 3 or Level 4 system. That has not yet proved to be something a significant number of customers will pay for. I am not arguing for weaker standards. It is a legitimate debate whether they are the right target.</p>
+<h2 id="matching-the-application-to-the-deployment-model">Matching the application to the deployment model</h2>
+<p>A Level 4 service and supervised consumer assistance face different commercial and operational constraints. A fleet operator may spread a more expensive sensing suite over intensive vehicle use and manage maintenance within a defined service area. A consumer assistance system has to accommodate varied drivers, maintenance practices and environments at a price compatible with broad adoption. These differences affect the appropriate sensor configuration, validation plan and fallback behaviour.</p>
+<p>They also qualify the argument about premium positioning. Restricting a learned function to a small flagship fleet can constrain data collection and cost recovery, but scale is only one input to product quality. Shared platforms, supplier partnerships and targeted collection may compensate for smaller sales volumes. Design, service and other sources of differentiation retain value. The narrower implication is that exclusivity and engineering efficiency can pull in different directions for functions that benefit from fleet evidence.</p>
+<p>My conclusion from this series is that LiDAR's commercial difficulty cannot be explained by a fixed sensor price or by the outcome of a contest between modalities. Programme fragmentation, uncertain volumes, manufacturing maturity and deployment choices all influence cost. The usefulness of LiDAR then has to be demonstrated within a specific function and safety architecture, against improving alternatives.</p>
+<p>A more credible development sequence connects those decisions: define an attainable safety function, select the measurements it requires, establish common hardware where possible, collect relevant field evidence and expand capability as the evidence supports it. That sequence offers no guarantee that LiDAR will be the preferred solution. It provides a basis for deciding where the sensor earns a durable role, while giving production learning and safety validation a practical route to develop together.</p>
+<h2 id="what-i-would-do-differently-as-a-supplier">What I would do differently as a supplier</h2>
+<p>Assume you have a product everyone wants. The first thing is to discuss, very early in the relationship, how the product should evolve over generations. How does the company finance itself over that time? What contributions are realistic from the manufacturer? Which milestones keep the partnership on track? Then an open dialogue about which requirements will be set and how manufacturing gets to mass production. That is hard for a startup.</p>
+<p>I would also try to use the manufacturer's considerable knowledge of packaging and manufacturing early, in something closer to co-development. It means not everything is under your control. From what I can see, Chinese suppliers and manufacturers work more this way: a close relationship in which problems are fixed quickly. And if a manufacturer is squeezing you from the first day, ask whether it makes sense to go with them at all. Realistically it is a five-to-ten-year journey to a scalable sensor.</p>
+<h2 id="key-takeaways-from-the-series">Key takeaways from the series</h2>
+<p>These five parts make one argument. This is what I take from it.</p>
+<ol>
+<li><strong>Start from the function, not the sensor.</strong> A sensor is worth what the vehicle can do with it. Active safety was unfinished, and it still is: the stationary vehicle at night, the child from cover, and the moment when it is too late to brake but not too late to steer. Those cases define what a LiDAR is for.</li>
+<li><strong>A requirement is a chain of assumptions.</strong> Range, frame rate, confirmation frames, brake build-up and deceleration turn into a number such as 165 metres. Change one link and the number moves. A bounded safety function and unrestricted motorway autonomy lead to different sensors.</li>
+<li><strong>Sensors mature over generations.</strong> Radar took thirteen years to reach its first million units and thirteen months to reach the second. Cameras started with warnings. LiDAR was judged against a standard that neither of them had to meet on first production.</li>
+<li><strong>Industrialisation is the product.</strong> Calibration, alignment, tolerances and automation also decide whether a sensor can be built at a price, with a quality and safety claim attached. That is learned by producing it repeatedly and fixing root causes in the next version, not by patching the current one.</li>
+<li><strong>Cheap takes generations, and generations take volume.</strong> A hundred-dollar sensor is the end of a sequence. Separate specifications for similar functions, no margin for lifetime, and development paid for through take rates the supplier does not control made that sequence impossible to finance.</li>
+<li><strong>The whole industry carries the responsibility.</strong> The whole industry planned autonomous driving into its next product cycle. If anything, that was the root cause of the overshoot. It led manufacturers to set moonshot requirements, press their suppliers hard and then withdraw. Suppliers bet their companies on terms that did not cover their costs, and won business without enough focus on manufacturing.</li>
+<li><strong>The alternative was real.</strong> In China, common products, more programmes and fast iteration produced million-unit volumes and a profitable supplier. The comparison has limits: financing, policy and customer relationships were different. But the sensors were built for the ADAS use cases that the market had, not for the hardest autonomous-driving case anyone could specify.</li>
+<li><strong>Volume is the business model.</strong> It pays for the hardware and it supplies the evidence. A function confined to a flagship car gets neither. A product in the field, even an imperfect one, teaches more than a moonshot that never ships.</li>
+<li><strong>Safety has to be composed.</strong> Learned models are necessary for real-world performance and cannot yet carry the safety argument alone. Give them boundaries: a deterministic limit-setter with direct geometric evidence, a defined operating envelope, and evidence from deployment.</li>
+<li><strong>Work with the people who set the bar.</strong> Ratings, regulation and insurance decide whether a safety benefit is worth delivering. Showing them what is technically possible is part of the engineering.</li>
+</ol>
+<blockquote>
+<p>What I learned personally is simpler. The hard part was never one component. It was getting requirements, engineering, manufacturing, financing and the customer relationship to point at the same achievable product. Where that has happened, the technology followed, and businesses were successful long enough to mature it into something that could deliver real value to the world. <strong>That's my message, and my mission moving forward.</strong></p>
+</blockquote>
+<h2 id="what-comes-next">What comes next</h2>
+<p>None of this is specific to cars. The same choices now face robotics and unmanned aircraft: the moonshot or the staged product, the bespoke specification or the common platform, the demonstration or the deployed fleet. The next essay takes these lessons there.</p>
+<h2 id="technical-notes">Technical notes</h2>
+<h3 id="t51-fmvss-127-dated-record">T5.1 FMVSS 127 dated record</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Record</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 August 2023</td>
+<td>Luminar comment 1002 in docket NHTSA-2023-0021 supports the proposed AEB requirements</td>
+<td><sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></td>
+</tr>
+<tr>
+<td>9 May 2024</td>
+<td>Final rule: no-contact requirements retained in specified lead-vehicle tests and in pedestrian tests in darkness; stopped and slower lead-vehicle tests up to 80 km/h without manual braking and 100 km/h with prescribed manual braking; darkness in lead-vehicle tests and some additional scenarios declined</td>
+<td><sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+</tr>
+<tr>
+<td>17 January 2025</td>
+<td>The Alliance for Automotive Innovation files a petition for review of the rule in the D.C. Circuit (No. 25-1026)</td>
+<td><sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup></td>
+</tr>
+<tr>
+<td>14 August 2026</td>
+<td>DOT Unified Agenda entry (RIN 2127-AM69) describes considering a two-year extension and repeated trials</td>
+<td><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></td>
+</tr>
+<tr>
+<td>27 November 2026</td>
+<td>NHTSA publishes a notice of proposed rulemaking: compliance delayed two years to 1 September 2031 (2032 for small-volume and final-stage manufacturers and alterers), telltale test procedures, test-speed tolerance; comments close 26 January 2027</td>
+<td><sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup></td>
+</tr>
+<tr>
+<td>In force</td>
+<td>Compliance from 1 September 2029, one further year for small-volume and final-stage manufacturers and alterers</td>
+<td><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>The record shows a proposed amendment. It does not show an enacted change, and this essay makes no claim about the current status of the industry's court challenge.</p>
+<h3 id="t52-pushing-assistance-down-the-price-range">T5.2 Pushing assistance down the price range</h3>
+<p>In February 2025 BYD announced its God's Eye driver-assistance family as standard across its range, including the Seagull at a starting price of RMB 69,800.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> The family comes in tiers: the entry tier uses cameras and radar without LiDAR, and higher tiers add LiDAR. The accurate claim is therefore that BYD pushed driver assistance down to its cheapest car, not that it put LiDAR on it. For the argument in this part, the relevant point is the deployment strategy: an assistance system fitted as standard across a high-volume range builds the fleet that collects evidence, whichever sensors a given tier carries.</p>
+<h2 id="claims-and-evidence">Claims and evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Category</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mobileye's REM collected road information from ~1.5 million enabled vehicles</td>
+<td>Public record (company)</td>
+<td><sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>Fleet data needs deliberate event selection and validation to improve a system</td>
+<td>Engineering interpretation</td>
+<td>Argued in the text</td>
+</tr>
+<tr>
+<td>Direct interaction with Euro NCAP on LiDAR-supported active safety</td>
+<td>Author testimony</td>
+<td>No participants or correspondence disclosed</td>
+</tr>
+<tr>
+<td>Luminar's comment, which the author contributed to, supported no-contact performance; NHTSA's account and decisions</td>
+<td>Public record plus author testimony</td>
+<td><sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup>, <sup id="fnref4:3"><a class="footnote-ref" href="#fn:3">3</a></sup>; no claim that the author caused the outcome</td>
+</tr>
+<tr>
+<td>FMVSS 127 compliance dates, court challenge filing and amendment work</td>
+<td>Public record, dated</td>
+<td><sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup>, <sup id="fnref4:5"><a class="footnote-ref" href="#fn:5">5</a></sup>, <sup id="fnref2:10"><a class="footnote-ref" href="#fn:10">10</a></sup>, T5.1; no claim about the current status of the challenge</td>
+</tr>
+<tr>
+<td>SOTIF covers hazards without faults; a single mileage figure does not establish safety</td>
+<td>Public standard and published practice</td>
+<td><sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup>, <sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup></td>
+</tr>
+<tr>
+<td>BYD fitted God's Eye as standard down to the Seagull; LiDAR only on higher tiers</td>
+<td>Public record (contemporary coverage)</td>
+<td><sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup></td>
+</tr>
+<tr>
+<td>Exclusivity and engineering efficiency pull in different directions for functions that benefit from fleet evidence</td>
+<td>Author's interpretation</td>
+<td>Argued in the text</td>
+</tr>
+<tr>
+<td>Western programmes set moonshot requirements and then withdrew</td>
+<td>Author's judgement</td>
+<td><sup id="fnref2:14"><a class="footnote-ref" href="#fn:14">14</a></sup>, <sup id="fnref2:15"><a class="footnote-ref" href="#fn:15">15</a></sup></td>
+</tr>
+<tr>
+<td>A learned system can be bounded by a deterministic, LiDAR-based limit-setter</td>
+<td>Author testimony and opinion</td>
+<td>Architecture the author worked on; <sup id="fnref2:17"><a class="footnote-ref" href="#fn:17">17</a></sup>, <sup id="fnref2:18"><a class="footnote-ref" href="#fn:18">18</a></sup> for context</td>
+</tr>
+<tr>
+<td>Level 3 required redundant actuation and launched at 60 km/h</td>
+<td>Public record</td>
+<td><sup id="fnref2:12"><a class="footnote-ref" href="#fn:12">12</a></sup>, <sup id="fnref2:16"><a class="footnote-ref" href="#fn:16">16</a></sup>; take-up is the author's impression</td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Mobileye, <a href="https://ir.mobileye.com/news-releases/news-release-details/autonomous-vehicle-technology-everywhere-every-way-everyone">Autonomous Vehicle Technology: Everywhere, in Every Way, for Everyone</a>, 30 May 2022, section on Road Experience Management.&#160;<a class="footnote-backref" href="#fnref:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Back to text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>Luminar Technologies, <a href="https://downloads.regulations.gov/NHTSA-2023-0021-1002/attachment_1.pdf">Comment on automatic emergency braking for light vehicles</a>, 14 August 2023, docket NHTSA-2023-0021, comment 1002, opening page. The quoted assessment is NHTSA's account in the final rule below.&#160;<a class="footnote-backref" href="#fnref:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:2" title="Back to text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>NHTSA, <a href="https://www.federalregister.gov/documents/2024/05/09/2024-09054/federal-motor-vehicle-safety-standards-automatic-emergency-braking-systems-for-light-vehicles">FMVSS 127 final rule</a>, 9 May 2024, including the discussions of no-contact performance and additional lead-vehicle testing scenarios. The speed and lighting conditions vary by test.&#160;<a class="footnote-backref" href="#fnref:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:3" title="Back to text">↩</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127">49 CFR 571.127, S5(a)–(b)</a>. The November 2026 proposal restates the dates currently in force.&#160;<a class="footnote-backref" href="#fnref:4" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:4" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:4" title="Back to text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>NHTSA, <a href="https://www.federalregister.gov/documents/2026/11/27/2026-24140/federal-motor-vehicle-safety-standards-automatic-emergency-braking-systems-for-light-vehicles">Federal Motor Vehicle Safety Standards: Automatic Emergency Braking Systems for Light Vehicles</a>, notice of proposed rulemaking, 91 FR 76683, 27 November 2026, RIN 2127-AM69. The proposal was previously listed in the Department of Transportation's <a href="https://www.govinfo.gov/content/pkg/FR-2026-08-14/pdf/2026-16607.pdf">Unified Agenda of 14 August 2026</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:5" title="Back to text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>ISO, <a href="https://www.iso.org/standard/77490.html">ISO 21448:2022: Road vehicles — Safety of the intended functionality</a>, scope and abstract.&#160;<a class="footnote-backref" href="#fnref:6" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:6" title="Back to text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>Webb et al., <a href="https://arxiv.org/abs/2306.01917">Building a Credible Case for Safety: Waymo's Approach for the Determination of Absence of Unreasonable Risk</a>, 2023.&#160;<a class="footnote-backref" href="#fnref:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:7" title="Back to text">↩</a></p>
+</li>
+<li id="fn:8">
+<p>Mobileye, <a href="https://www.mobileye.com/technology/true-redundancy/">True Redundancy architecture</a>. This is the supplier's description of its approach, not independent validation of the resulting system.&#160;<a class="footnote-backref" href="#fnref:8" title="Back to text">↩</a></p>
+</li>
+<li id="fn:9">
+<p>CarNewsChina, <a href="https://carnewschina.com/2025/02/10/byd-released-the-new-gods-eye-driving-assistance-system/">BYD released the new God's Eye driving assistance system</a>, 10 February 2025; Yicai Global, <a href="https://www.yicaiglobal.com/news/chinas-byd-to-equip-its-new-gods-eye-self-driving-system-on-all-its-nev-models">China's BYD to equip its new God's Eye self-driving system on all its NEV models</a>, February 2025. Contemporary coverage of BYD's announcement, not a BYD primary release.&#160;<a class="footnote-backref" href="#fnref:9" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:9" title="Back to text">↩</a></p>
+</li>
+<li id="fn:10">
+<p>Alliance for Automotive Innovation, <a href="https://www.autosinnovate.org/posts/testimony/Auto%20Innovators%20AEB%20Petition%20Filing.pdf">petition for review</a>, D.C. Circuit No. 25-1026, filed 17 January 2025. Cited only for the existence and date of the filing, as recorded in the 11 October 2026 source refresh; the document itself could not be opened directly.&#160;<a class="footnote-backref" href="#fnref:10" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:10" title="Back to text">↩</a></p>
+</li>
+<li id="fn:11">
+<p>Luminar, <a href="https://www.sec.gov/Archives/edgar/data/1758057/000162828024046891/exhibit992toform111224xq.htm">Q3 2024 business update</a>, slide 16, reproducing Swiss Re's April 2024 assessment; see the fuller note in the Part 1 references.&#160;<a class="footnote-backref" href="#fnref:11" title="Back to text">↩</a></p>
+</li>
+<li id="fn:12">
+<p>Mercedes-Benz Group, DRIVE PILOT page cited below, for the initial 60 km/h limit; <a href="https://heise.de/-10209142">heise autos</a> on the German approval for 95 km/h in December 2024.&#160;<a class="footnote-backref" href="#fnref:12" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:12" title="Back to text">↩</a></p>
+</li>
+<li id="fn:13">
+<p><a href="https://www.auto-motor-und-sport.de/tech-zukunft/keine-level-3-autonomie-mehr-mercedes-s-klasse-facelift-mit-technik-pause/">auto motor und sport</a>, in German; the reported reason is that the system's hardware had reached its limit at 95 km/h. Mercedes has since named a LiDAR supplier for future Level 3 models (Part 4), so this is a pause.&#160;<a class="footnote-backref" href="#fnref:13" title="Back to text">↩</a></p>
+</li>
+<li id="fn:14">
+<p>Audi called off Level 3 for the then-current A8 in April 2020 (<a href="https://paultan.org/2020/04/29/audi-a8-wont-bring-traffic-jam-pilot-this-generation-automaker-to-focus-on-improving-level-2-self-driving/">Paul Tan's Automotive News</a>, <a href="https://www.carscoops.com/2020/04/audi-ditching-level-3-autonomy-plans-for-current-a8-flagship/">CarScoops</a>). Argo AI was shut down in October 2022 after Ford and Volkswagen ended their funding (<a href="https://fortune.com/2022/10/27/ford-volkswagen-pull-plug-robocar-unit-argo-ai-major-setback-self-driving-plans/">Fortune</a>). General Motors announced in December 2024 that it would no longer fund Cruise's robotaxi development (<a href="https://news.gm.com/home.detail.html/Pages/news/us/en/2024/dec/1210-gm.html">GM</a>).&#160;<a class="footnote-backref" href="#fnref:14" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:14" title="Back to text">↩</a></p>
+</li>
+<li id="fn:15">
+<p>Velodyne (completed September 2020), Luminar (announced August 2020), Ouster and Aeva (March 2021), Innoviz and AEye (2021) all listed by merging with special-purpose acquisition companies. Optica, <a href="https://www.optica-opn.org/home/industry/2021/march/more_photonics_firms_walk_the_spac_road/">More photonics firms walk the SPAC road</a>, March 2021.&#160;<a class="footnote-backref" href="#fnref:15" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:15" title="Back to text">↩</a></p>
+</li>
+<li id="fn:16">
+<p>Mercedes-Benz Group, <a href="https://group.mercedes-benz.com/innovation/case/autonomous/drive-pilot-2.html">DRIVE PILOT</a>: a vehicle with the option “has redundant steering and braking systems and a redundant on-board electrical system”; the page also gives the initial 60 km/h limit.&#160;<a class="footnote-backref" href="#fnref:16" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:16" title="Back to text">↩</a></p>
+</li>
+<li id="fn:17">
+<p>ISO 26262, road vehicles, functional safety, in which QM is the classification below ASIL A; ISO 21448:2022, safety of the intended functionality; ISO/PAS 8800:2024, road vehicles, safety and artificial intelligence, published December 2024 (<a href="https://www.ul.com/sis/blog/safety-related-systems-road-vehicles-artificial-intelligence-are-addressed-isopas-88002024">UL Solutions summary</a>). On the fit between the standard and learned components, see Salay, Queiroz and Czarnecki, <a href="https://arxiv.org/abs/1709.02435">An Analysis of ISO 26262: Using Machine Learning Safely in Automotive Software</a>, 2017. On Level 2 safety goals rated QM because the driver stays responsible, see Abbaspour et al., <a href="https://arxiv.org/abs/2602.05157">The Necessity of a Holistic Safety Evaluation Framework for AI-Based Automation Features</a>, 2026.&#160;<a class="footnote-backref" href="#fnref:17" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:17" title="Back to text">↩</a></p>
+</li>
+<li id="fn:18">
+<p><a href="https://arxiv.org/pdf/2510.00092">A Scalable Framework for Safety Assurance of Self-Driving Vehicles based on Assurance 2.0</a>, which uses Wayve's end-to-end system as its case study; NVIDIA, <a href="https://blogs.nvidia.com/blog/halos-safety-system-autonomous-vehicles">Halos safety system</a>, March 2025.&#160;<a class="footnote-backref" href="#fnref:18" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:18" title="Back to text">↩</a></p>
+</li>
+</ol>
+</div>
+</div></div>
+</article>
+<section class="series" aria-label="Automotive LiDAR: Engineering and Commercialisation series"><div class="wrap section"><nav class="pager" aria-label="Previous and next"><a class="prev" href="../the-counterfactual-ran-in-china/"><span class="num">← PART 4</span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong></a></nav><span class="eyebrow">Automotive LiDAR: Engineering and Commercialisation · 5 parts</span><ol class="partlist"><li><a href="../what-a-lidar-was-actually-for/"><span class="num">PART 1</span><span><strong>LiDAR Requirements for Active Safety</strong><span class="deckline">How braking and steering interventions determine the evidence a sensing system must provide.</span></span><span class="mins">18 min</span></a></li><li><a href="../nobody-said-radar-had-failed/"><span class="num">PART 2</span><span><strong>How Automotive Sensors Reach Series Production</strong><span class="deckline">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</span></span><span class="mins">15 min</span></a></li><li><a href="../a-cheap-lidar-loses-money-too/"><span class="num">PART 3</span><span><strong>Development Costs and Automotive LiDAR Procurement</strong><span class="deckline">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</span></span><span class="mins">14 min</span></a></li><li><a href="../the-counterfactual-ran-in-china/"><span class="num">PART 4</span><span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong><span class="deckline">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</span></span><span class="mins">13 min</span></a></li><li><a href="../volume-is-the-business-model/" aria-current="page"><span class="num">PART 5</span><span><strong>Fleet Scale, Safety Evidence and Regulation</strong><span class="deckline">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</span></span><span class="mins">17 min</span></a></li></ol></div></section>
+</main>
+<footer class="wrap foot"><span>Ryan Matthews · Engineering, autonomy & robotics · Views are my own.</span><div class="footlinks"><a href="https://www.linkedin.com/in/ryan-j-matthews/">LinkedIn</a><a href="https://github.com/Darainer">GitHub</a><a href="https://github.com/Darainer/CV_Ryan_Matthews/blob/main/Ryan_Matthews_CV.pdf">CV</a></div></footer>
+</body></html>

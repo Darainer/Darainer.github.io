@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Development Costs and Automotive LiDAR Procurement — Automotive LiDAR: Engineering and Commercialisation | Ryan Matthews</title><meta name="description" content="Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor."><meta property="og:title" content="Development Costs and Automotive LiDAR Procurement — Automotive LiDAR: Engineering and Commercialisation"><meta property="og:description" content="Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor."><meta property="og:type" content="article"><link rel="stylesheet" href="../../../assets/site.css?v=faa9482b90f8"><link rel="stylesheet" href="../../../assets/essay.css?v=6"></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="https://darainer.github.io/">Ryan Matthews</a><nav aria-label="Main navigation" class="navlinks"><a href="https://darainer.github.io/#work">Engineering</a><a href="https://darainer.github.io/#drones">Robotics</a><a href="../../../writing/">Writing</a><a href="../../../models/">Models</a><a href="https://darainer.github.io/#contact">Let’s talk</a></nav></header>
+<main id="main">
+<article>
+<div class="wrap essay-top"><p class="eyebrow"><a href="../">Automotive LiDAR: Engineering and Commercialisation</a> · Part 3 of 5</p><h1>Development Costs and Automotive LiDAR Procurement</h1><p class="deck">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</p><p class="byline">Ryan Matthews · 14 min read</p></div>
+<div class="wrap"><div class="prose">
+<p>The commercial viability of an automotive sensor depends on more than its manufacturing cost. Development, qualification, vehicle integration and production capacity must be financed before recurring shipments generate enough revenue to recover that investment. The amount of shared engineering across customers, and the reliability of the demand assumptions, can be as important as the price of an individual unit.</p>
+<p>My assessment of Western automotive LiDAR is that these relationships received too little attention. Ambitious requirements, programme-specific development and uncertain production demand could combine to expose suppliers to costs they could not recover. This is an interpretation of the industrial structure, informed by my experience and public disclosures. It is not a complete explanation for every supplier's difficulties: product limitations, execution, financing decisions and competing technologies also mattered.</p>
+<h2 id="requirements-determine-the-investment">Requirements determine the investment</h2>
+<p>The technical case for demanding LiDAR specifications deserves to be taken seriously. At motorway speeds, detecting a small, low-reflectivity object early enough to plan a response is difficult. Range, target area, reflectivity, incidence angle, beam divergence and environmental conditions affect the available return. The vehicle also needs a sufficiently accurate position estimate to decide whether the object lies within its intended path. <a href="#t31-a-representative-range-derivation">Technical note T3.1</a> shows how a detection requirement of 165–200 m follows from a small set of assumptions at 130 km/h.</p>
+<p>Production requirements extend that problem across temperature, ageing, contamination and manufacturing tolerances. Peak performance on a prototype is insufficient if a production unit cannot sustain the required detection performance over its stated operating envelope. A manufacturer responsible for the complete vehicle has legitimate reasons to require substantial validation.</p>
+<p>The potential mismatch arises when a demanding future autonomy function sets the requirements for a sensor that might otherwise support a narrower safety application. Both applications need adequate assurance, but their required range, resolution and availability may differ. Combining them into one initial specification increases the engineering commitment before either application has established a durable market.</p>
+<p>Part 2 described the industry's effort to make LiDAR specifications comparable through common assessment methods. That work addresses an important prerequisite for procurement. The further claim that excessive variation contributed to weak supplier economics requires an examination of what the variation changes in development and production.</p>
+<h2 id="specifications-that-left-no-margin">Specifications that left no margin</h2>
+<p>The negotiation over the specification is one of the core problems. The engineers at the manufacturers always wanted to shoot for the moon, on every parameter. So the supplier had to scrape for every bit of performance. Then there is no margin left to guarantee that performance over the lifetime of the sensor, when parts drift outside their tolerance bands as Part 2 described. A specification that uses up all of the performance on day one leaves nothing for that.</p>
+<p>The requirements were not invented. At motorway speed, an object 8 to 15 centimetres high in the lane is a real problem, and the figure comes from the car itself, from what its manufacturer says is critical for that vehicle. The mistake was not in wanting it. The targets were not achievable at the time, and programmes were constructed around them anyway.</p>
+<h2 id="product-commonality-affects-the-cost-base">Product commonality affects the cost base</h2>
+<p>Consider a hypothetical market of ten vehicle programmes purchasing 100,000 sensors each. The total is one million units, but the economics depend on how much of the product is common across those programmes. If they use a shared optical architecture, electronics and production process, much of the development and manufacturing experience may transfer. If each requires substantial redesign, a larger share of the investment must be recovered from each smaller programme. <a href="#t32-shared-and-separate-learning-curves">Technical note T3.2</a> puts an illustrative number on the difference.</p>
+<p>Changes can generate additional tooling, calibration, environmental qualification, software integration and service obligations. A different housing does not necessarily create a separate production learning curve; a redesigned optical path or thermal system may have wider consequences. Commonality is therefore a matter of degree. The relevant measure is how much engineering and qualification can be reused, rather than simply how many part numbers exist.</p>
+<p>One of my central criticisms of the manufacturers is that they set different requirements and did not want to use the same sensor, when what they were trying to do was very similar. Yes, there were differences. One might have a more extreme accuracy requirement, which meant more points on target and more range. The result is variants, aimed at different start-of-production dates, and they are extraordinarily expensive to build. It also strains the supplier from the inside: different teams with different needs, competing for the same resources. Common test methods make sensors comparable. They do not make customers buy the same one.</p>
+<p>Some customisation is necessary. Vehicle packaging, cleaning arrangements, electrical architecture and the intended function can justify different requirements. The commercial discipline is to identify which differences deliver sufficient benefit to warrant their recurring and non-recurring costs. Suppliers and manufacturers both have incentives to underestimate that burden when competing for a programme.</p>
+<p>The distinction is particularly important when the customer-facing benefit is a system outcome, such as effective collision avoidance. Hardware variation may support that outcome, but a different scan pattern or enclosure is not automatically a source of value to the buyer. The development case should connect the variation to a measurable vehicle requirement.</p>
+<h2 id="development-funding-and-forecast-exposure">Development funding and forecast exposure</h2>
+<p>In my experience of automotive programmes, manufacturers expected substantial pre-launch data collection and validation: development fleets, scenario coverage, mileage accumulation and evidence packages. Suppliers could be expected to absorb those costs or recover them through subsequent unit sales. The validation itself was necessary; the difficult issue was how to allocate the financial risk if the anticipated production volume did not arrive.</p>
+<p>One supplier's 2024 annual report describes that exposure in public terms. It states that development can require investment before firm commitments on price, volume or purchase timing. It also explains that customer commitments depend on completing validation and integration decisions, and that supply agreements typically cover a vehicle programme's requirements rather than a guaranteed number of units. Customers may retain termination rights.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> These disclosures support the general mechanism. They do not establish the confidential terms of every programme or show that customers invariably underbought their forecasts.</p>
+<p>Forecast uncertainty is unavoidable. Vehicle demand, programme timing and feature take rates are difficult to predict, and an optimistic forecast is not evidence of deception. Suppliers also choose how much capacity to build and how much uncommitted demand to include in their plans. They remain responsible for those investment decisions.</p>
+<p>In practice the supplier ended up carrying a lot of the cost and was paid back only when the programme went into production and reached volume. The take rate was simply given to the supplier. There was no way of knowing whether it would happen; it was the manufacturer's own arithmetic, and if it did not come in there was no claim. Tying suppliers to take rates they do not control is one of the worst ways to pay for a part that is mostly research and development. It suits suppliers whose main cost is production.</p>
+<p>Not insisting on being paid along the way was poor programme management on the supplier side. But turning the screws too hard was a pattern among manufacturers, and it stifled innovation across the industry. Investors wanted to see programmes, most suppliers had to bet the company on fulfilling them, and many could not negotiate conditions that would even cover their costs. There was too little focus on working with the supplier to bring a product to market. It was very confrontational.</p>
+<p>The risk allocation nevertheless matters. The manufacturer controls important decisions about standard fitment, option packaging and programme timing, while the supplier may already have incurred costs specific to those decisions. If development recovery depends heavily on later shipments, a change can leave investment unrecovered. A common product sold to several customers provides more opportunities to reuse that investment, although it cannot eliminate market-wide demand risk.</p>
+<h2 id="one-public-example">One public example</h2>
+<p>The best-documented case is public. In November 2022 Volvo described LiDAR as standard equipment on the forthcoming EX90,<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> which removes the uncertainty of an option's take rate. Early vehicles were to collect road data before the sensor was activated in the safety system.<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> Three years later the agreement was terminated, with each side stating its own position on the reasons, and the supplier entered Chapter 11 the following month. Its LiDAR assets were later sold and its liquidation plan took effect in April 2026.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup><sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup><sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup><sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup><sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> Those are the parties' stated positions and the documented sequence. They do not establish liability or a single cause.</p>
+<p>For this argument, the case shows the limit of relying heavily on one production relationship, even a committed one. It does not prove that standard fitment was a mistake, or that more customers would have made the supplier viable. A broader customer base and a more reusable product would have changed the exposure.</p>
+<h2 id="why-a-cheap-sensor-loses-money-too">Why a cheap sensor loses money too</h2>
+<p>You need the volume. To build a cheap LiDAR you make design compromises, and those limit the performance. The aspiration I heard repeatedly was a hundred-dollar sensor. At that price it could go on mass-market vehicles. Even a couple of hundred would have been fine.</p>
+<p>But the research and the investment to get to that level have to be the result of several generations, and that work had not been done. You cannot come out of the blocks with a hundred-dollar sensor. A hundred dollars was fine as an aspiration, to show the direction: from a thousand down to a hundred. If the next generation only gets from a thousand to five hundred and keeps the performance, that is a good upgrade. What a customer wants is a sensor with the same interfaces that costs a lot less. That is reasonable. But it was going to be done on so few units that the deal could never work. You could not get even one manufacturer to give you enough scale to build the first, premium version. Every programme had to be done at a loss.</p>
+<p>The only other way in was for a very well-funded technology company to decide it was building LiDAR for itself. Waymo is the example. It succeeded, but for its own vehicles, with a very specific and expensive design in which cost was never the main focus.</p>
+<p>There is a second problem. A supplier makes money on the margin between what a product costs and what people will pay for it. With a cheaper LiDAR you cannot do as much: a cheap sensor does not deliver a complete Level 3 system. And there is a limit to what people will pay for active safety. That limits the margin too.</p>
+<h2 id="the-suppliers-share">The supplier's share</h2>
+<p>The suppliers made their own choices. They bet the company on programmes whose terms did not cover their costs.</p>
+<p>There was also an element of arrogance among the Western LiDAR suppliers, a sense of being technically superior. In my experience the industry did not focus on manufacturing early enough. The designs were close to prototypes, proofs of concept, and too little was done too late to industrialise them. Many of the problems that came up over time would have been resolved more easily with early design decisions and with manufacturing specialists brought in at the start. Not designing a sensor for manufacture means missing much of what makes a successful product.</p>
+<p>The choice of 1550 nanometres was part of this. It was attractive because performance was what customers pushed for: 165 or 200 metres of range on dark targets was not achievable at 905. That was a clear choice, and its cost is the price of the components.</p>
+<h2 id="a-more-sustainable-development-sequence">A more sustainable development sequence</h2>
+<p>A credible alternative begins with a function whose performance and commercial case can be demonstrated with the available sensor. The product should then retain as much common engineering as practical across customers. Programme-specific work needs explicit funding and a clear treatment of cancellation, delay and volume changes. Those arrangements allow both parties to assess the investment without treating a sales forecast as secured revenue.</p>
+<p>The best model I saw was a development cost payment. During the programme the supplier is paid as it spends the money, so that it does not go bankrupt, and at the end that is offset against profit on the finished sensor. Not a hundred percent, because then there is no motive to make it succeed. Take the extreme case, where that generation never becomes a product for that customer. The supplier can still sell it to others as a finished product and build the next iteration on it.</p>
+<p>The alternative would be for manufacturers to take the development in-house. I do not think that makes sense economically; it is better to spread those costs over more vehicles. So the workable version is one where the vehicle companies collaborate on some things and compete on others. That is essentially what happened in China, which Part 4 examines.</p>
+<p>Passive deployment can also contribute to development. A sensor operating without intervention authority can help reveal detection limitations and potential false triggers under normal driving conditions. That information complements controlled testing and simulation, particularly when the frequency of a confusing scene matters as much as the system's response to it.</p>
+<p>Fleet data is not sufficient by itself. It reflects the roads, weather and drivers represented in the fleet; rare hazardous scenarios still require targeted evaluation. A passive system also does not demonstrate how drivers will respond to an actual intervention. Enabling a safety function therefore requires a separate validation decision, with defined performance criteria and an appropriate account of the remaining uncertainty.</p>
+<p>This sequence could support manufacturing repetition and data collection before a more demanding function becomes commercially available. Its feasibility still depends on who pays for the installed hardware and how much value the initial application provides. It is an investment proposal that must be evaluated, rather than a guarantee that deployment will produce profitability.</p>
+<p>The broader lesson is that sensor requirements, development funding and market entry should be planned together. Wider production can improve cost and provide useful evidence when the underlying product is repeatable and fit for its intended purpose.</p>
+<p>It was not only the suppliers who paid. The market that drove high-performance sensing was autonomy, and much of that autonomy did not arrive: several manufacturers that had promised Level 3 and Level 4 programmes cancelled them or cut them back.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> They put the cart before the horse. When those programmes fell away, a supplier with a high-end sensor had a product that was expensive, hard to price for driver assistance, and had no other buyers. Radar went on for generations and became a cheap and effective sensor. LiDAR in the West was not given that time.</p>
+<h2 id="in-summary">In summary</h2>
+<ul>
+<li>Requirements were set by the hardest full-autonomy use case and demanded designs that pushed a sensor's performance to its limit, leaving no margin for a vehicle lifetime.</li>
+<li>Each manufacturer wanted its own variant for a similar function and would not agree on a common one, despite the large benefits in price and quality. Ten programmes of 100,000 units do not learn like one product at a million.</li>
+<li>Standard automotive business practice was to award contracts under which suppliers carried the development cost and were repaid largely through take rates they did not control. For high-technology products that model carries enormous risk, especially when the products are so heavily tailored.</li>
+<li>A cheap sensor is the end of several generations. It needs volume that no Western programme provided, and it earns less per unit when it arrives.</li>
+<li>Suppliers took on terms that did not cover their costs, and struggled to turn R&amp;D programmes into products that were designed for manufacture.</li>
+<li>A more sustainable development cycle had been possible within the automotive business for earlier sensing technologies. With such aggressive timelines aimed at autonomous driving, neither an initially more bounded set of functions nor a product kept common across customers was accepted.</li>
+</ul>
+<p class="nextpart"><a href="../the-counterfactual-ran-in-china/"><span class="num">NEXT · PART 4</span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong><span class="deckline">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</span></a></p>
+<h2 id="technical-notes">Technical notes</h2>
+<h3 id="t31-a-representative-range-derivation">T3.1 A representative range derivation</h3>
+<p>A vehicle at speed <code>v</code> that must first confirm an object, then respond, then brake to a stop before reaching it needs a detection range of approximately:</p>
+<p><code>R ≈ v·(t_confirm + τ) + v² / (2a)</code></p>
+<p>where <code>t_confirm</code> is the time to confirm the detection (several frames of consistent returns), <code>τ</code> is the response and actuation delay, and <code>a</code> is the planned deceleration. At 130 km/h (36.1 m/s) with <code>τ = 0.5 s</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Confirmation time</th>
+<th style="text-align: right;">a = 4.5 m/s²</th>
+<th style="text-align: right;">a = 6.0 m/s²</th>
+<th style="text-align: right;">a = 8.0 m/s²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.5 s</td>
+<td style="text-align: right;">181 m</td>
+<td style="text-align: right;">145 m</td>
+<td style="text-align: right;">118 m</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0 s</td>
+<td style="text-align: right;">199 m</td>
+<td style="text-align: right;">163 m</td>
+<td style="text-align: right;">136 m</td>
+</tr>
+</tbody>
+</table>
+<p>With one second of confirmation and firm but not maximum braking (4.5–6 m/s²), the requirement lands at roughly 165–200 m. That is the range this part uses for the small-debris case. Emergency braking at 8 m/s² brings it down to about 136 m, but a system designed around maximum braking for every detection leaves little margin for wet roads or a misjudged object.</p>
+<p>This is a representative first-principles derivation, not data from any programme. It also omits the harder half of the requirement: delivering that range against a small, dark target with a low false-alarm rate, at the worst point of the thermal, ageing and contamination envelope.</p>
+<h3 id="t32-shared-and-separate-learning-curves">T3.2 Shared and separate learning curves</h3>
+<p>A common way to model manufacturing learning is that unit cost falls by a fixed fraction each time cumulative production doubles (Wright's law). With a learning rate <code>LR</code>, cost at cumulative volume <code>N</code> scales as <code>N^b</code> with <code>b = log₂(LR)</code>.</p>
+<p>Compare one shared product built to one million cumulative units with ten separate products built to 100,000 units each. The total volume is the same. The ratio of unit costs at the end is <code>(1,000,000 / 100,000)^b = 10^b</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Assumed learning rate</th>
+<th style="text-align: right;">Shared-product unit cost relative to each separate product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">0.48 (52% lower)</td>
+</tr>
+<tr>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">0.58 (42% lower)</td>
+</tr>
+<tr>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">0.70 (30% lower)</td>
+</tr>
+</tbody>
+</table>
+<p>The learning rates are assumptions chosen to show sensitivity, not measured values for LiDAR. The model also assumes no learning transfers between the separate products. In practice some does, through shared components and processes, which is why the essay treats commonality as a matter of degree. The calculation isolates one effect: at the same total volume, how much of it accumulates on one learning curve.</p>
+<h2 id="claims-and-evidence">Claims and evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Category</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manufacturers expected substantial supplier-funded pre-launch data collection and validation</td>
+<td>Author testimony, industry level</td>
+<td>Consistent with the public risk factors in <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup>; no programme terms disclosed</td>
+</tr>
+<tr>
+<td>Development can precede firm commitments on price, volume or timing; customers may retain termination rights</td>
+<td>Public record</td>
+<td><sup id="fnref4:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>The Volvo EX90 programme and its termination</td>
+<td>Public record</td>
+<td><sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup>–<sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup>; not a finding on liability or causation</td>
+</tr>
+<tr>
+<td>Ten separate programmes do not accumulate learning like one shared product</td>
+<td>Illustrative calculation</td>
+<td>T3.2, with assumed learning rates</td>
+</tr>
+<tr>
+<td>165–200 m detection for small debris at 130 km/h</td>
+<td>Illustrative calculation</td>
+<td>T3.1, representative derivation</td>
+</tr>
+<tr>
+<td>Requirements, funding and market entry should be planned together</td>
+<td>Author's interpretation</td>
+<td>Argued across Parts 2–4</td>
+</tr>
+<tr>
+<td>Manufacturers set separate requirements for similar functions; suppliers carried development cost against take rates they did not control</td>
+<td>Author testimony, industry level</td>
+<td>Consistent with <sup id="fnref5:1"><a class="footnote-ref" href="#fn:1">1</a></sup>; no programme terms disclosed</td>
+</tr>
+<tr>
+<td>Western suppliers industrialised too late</td>
+<td>Author's judgement, industry level</td>
+<td>Stated as such</td>
+</tr>
+<tr>
+<td>Several Level 3 and Level 4 programmes were cancelled or cut back</td>
+<td>Public record</td>
+<td><sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup></td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://www.sec.gov/Archives/edgar/data/1758057/000162828025015432/lazr-20241231.htm">Luminar Technologies, Form 10-K for 2024, business description and risk factors concerning development cycles, customer commitments, requirements contracts and termination rights</a> <span class="src-host">sec.gov</span>&#160;<a class="footnote-backref" href="#fnref:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref5:1" title="Back to text">↩</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://www.volvocars.com/us/media/press-releases/F6EEB74621EEA5F7/">Volvo Cars, “The Volvo EX90: designed to be elegant, safe and efficient,” 1 November 2022</a> <span class="src-host">volvocars.com</span>&#160;<a class="footnote-backref" href="#fnref:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:2" title="Back to text">↩</a></p>
+</li>
+<li id="fn:3">
+<p><a href="https://www.volvocars.com/en-ca/safety/technology/">Volvo Cars, “Safe Space Technology,” LiDAR description in footnote 3 concerning early production vehicles</a> <span class="src-host">volvocars.com</span>&#160;<a class="footnote-backref" href="#fnref:3" title="Back to text">↩</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://www.sec.gov/Archives/edgar/data/1758057/000175805725000020/lazr-20251114.htm">Luminar Technologies, Form 8-K filed 17 November 2025, reporting termination effective 14 November and the company's damages claim</a> <span class="src-host">sec.gov</span>&#160;<a class="footnote-backref" href="#fnref:4" title="Back to text">↩</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://www.carexpert.com.au/car-news/volvo-drops-safety-tech-it-said-could-reduce-serious-crashes-by-up-to-20-per-cent">Volvo Cars' statement reproduced by CarExpert, November 2025</a> <span class="src-host">carexpert.com.au</span>&#160;<a class="footnote-backref" href="#fnref:5" title="Back to text">↩</a></p>
+</li>
+<li id="fn:6">
+<p><a href="https://www.sec.gov/Archives/edgar/data/1758057/000114036125045494/ef20061234_8k.htm">Luminar Technologies, Form 8-K, 15 December 2025, reporting the Chapter 11 petitions</a> <span class="src-host">sec.gov</span>&#160;<a class="footnote-backref" href="#fnref:6" title="Back to text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>MicroVision, <a href="https://www.sec.gov/Archives/edgar/data/65770/000149315226004952/form8-k.htm">Form 8-K reporting the completed acquisition</a>, filed 4 February 2026, Item 2.01. The $33 million figure is the stated purchase price, not a valuation of all Luminar businesses or total historical investment.&#160;<a class="footnote-backref" href="#fnref:7" title="Back to text">↩</a></p>
+</li>
+<li id="fn:8">
+<p>Luminar Technologies, <a href="https://www.sec.gov/Archives/edgar/data/1758057/000114036126013403/ef20069881_8k.htm">Form 8-K</a>, 6 April 2026, Item 1.03, reporting the effective liquidation plan. This is a dated filing, not a representation that every subsequent trust or court proceeding has concluded.&#160;<a class="footnote-backref" href="#fnref:8" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:8" title="Back to text">↩</a></p>
+</li>
+<li id="fn:9">
+<p>Audi called off Level 3 for the then-current A8 in April 2020 (<a href="https://paultan.org/2020/04/29/audi-a8-wont-bring-traffic-jam-pilot-this-generation-automaker-to-focus-on-improving-level-2-self-driving/">Paul Tan's Automotive News</a>, <a href="https://www.carscoops.com/2020/04/audi-ditching-level-3-autonomy-plans-for-current-a8-flagship/">CarScoops</a>). Argo AI was shut down in October 2022 after Ford and Volkswagen ended their funding (<a href="https://fortune.com/2022/10/27/ford-volkswagen-pull-plug-robocar-unit-argo-ai-major-setback-self-driving-plans/">Fortune</a>). General Motors announced in December 2024 that it would no longer fund Cruise's robotaxi development (<a href="https://news.gm.com/home.detail.html/Pages/news/us/en/2024/dec/1210-gm.html">GM</a>).&#160;<a class="footnote-backref" href="#fnref:9" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:9" title="Back to text">↩</a></p>
+</li>
+</ol>
+</div>
+</div></div>
+</article>
+<section class="series" aria-label="Automotive LiDAR: Engineering and Commercialisation series"><div class="wrap section"><nav class="pager" aria-label="Previous and next"><a class="prev" href="../nobody-said-radar-had-failed/"><span class="num">← PART 2</span><strong>How Automotive Sensors Reach Series Production</strong></a><a class="next" href="../the-counterfactual-ran-in-china/"><span class="num">PART 4 →</span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong></a></nav><span class="eyebrow">Automotive LiDAR: Engineering and Commercialisation · 5 parts</span><ol class="partlist"><li><a href="../what-a-lidar-was-actually-for/"><span class="num">PART 1</span><span><strong>LiDAR Requirements for Active Safety</strong><span class="deckline">How braking and steering interventions determine the evidence a sensing system must provide.</span></span><span class="mins">18 min</span></a></li><li><a href="../nobody-said-radar-had-failed/"><span class="num">PART 2</span><span><strong>How Automotive Sensors Reach Series Production</strong><span class="deckline">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</span></span><span class="mins">15 min</span></a></li><li><a href="../a-cheap-lidar-loses-money-too/" aria-current="page"><span class="num">PART 3</span><span><strong>Development Costs and Automotive LiDAR Procurement</strong><span class="deckline">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</span></span><span class="mins">14 min</span></a></li><li><a href="../the-counterfactual-ran-in-china/"><span class="num">PART 4</span><span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong><span class="deckline">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</span></span><span class="mins">13 min</span></a></li><li><a href="../volume-is-the-business-model/"><span class="num">PART 5</span><span><strong>Fleet Scale, Safety Evidence and Regulation</strong><span class="deckline">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</span></span><span class="mins">17 min</span></a></li></ol></div></section>
+</main>
+<footer class="wrap foot"><span>Ryan Matthews · Engineering, autonomy & robotics · Views are my own.</span><div class="footlinks"><a href="https://www.linkedin.com/in/ryan-j-matthews/">LinkedIn</a><a href="https://github.com/Darainer">GitHub</a><a href="https://github.com/Darainer/CV_Ryan_Matthews/blob/main/Ryan_Matthews_CV.pdf">CV</a></div></footer>
+</body></html>

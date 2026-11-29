@@ -6,8 +6,8 @@
 .essay-top .eyebrow a:hover{text-decoration:underline}
 .essay-top h1{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:500;line-height:1.02;letter-spacing:-.045em;max-width:16ch;margin:0 0 26px}
 .deck{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.45;color:var(--muted);max-width:44ch;margin-bottom:26px}
-.byline{font-family:monospace;font-size:.875rem;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;max-width:68ch}
-.prose{max-width:68ch;padding-top:34px;padding-bottom:40px;font-family:Georgia,serif;font-size:1.19rem;line-height:1.68;color:var(--ink)}
+.byline{font-family:monospace;font-size:.875rem;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;max-width:104ch}
+.prose{max-width:104ch;padding-top:34px;padding-bottom:40px;font-family:Georgia,serif;font-size:1.19rem;line-height:1.68;color:var(--ink)}
 .prose p{max-width:none;margin:0 0 1.15em}
 .prose h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(1.5rem,2.6vw,1.95rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:2.1em 0 .7em}
 .prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.2em}
@@ -79,3 +79,10 @@
 .outlinenote a{color:var(--accent)}
 @media(max-width:700px){.outlinelist li{grid-template-columns:1fr;gap:2px}}
 .landing .modelnote{margin-top:30px;color:var(--muted);font-size:1.05rem}
+/* Link to the next part, placed where the essay ends and its notes begin. */
+.prose .nextpart{margin:2.6em 0 .5em;font-family:Arial,Helvetica,sans-serif}
+.prose .nextpart a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:20px 24px}
+.prose .nextpart a:hover{border-color:var(--accent)}
+.prose .nextpart .num{display:block;color:var(--accent);margin-bottom:6px}
+.prose .nextpart strong{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.prose .nextpart .deckline{display:block;font-family:Georgia,serif;font-size:1rem;color:var(--muted);margin-top:6px}
