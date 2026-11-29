@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Collision Frontier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column in the site's own type and blue; each model is a
+   two-column workbench, assumptions on the left, consequences on the right. */
+:root{
+  --bg:#ffffff; --ink:#152130; --muted:#5d626d; --rule:#dde0e6; --panel:#f2f4f8;
+  --accent:#234fea; --on-accent:#ffffff;
+  --brake:#2a78d6; --steer:#eb6834;
+  --seg-detect:#b9bfc9; --seg-warn:#86b6ef; --seg-partial:#2a78d6; --seg-full:#104281;
+  --good:#0a6b0a; --warn:#8a5a00; --crit:#b92c2c;
+  --sans:Arial,Helvetica,sans-serif; --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --ink:#e8edf5; --muted:#a3adbb; --rule:#2b3747; --panel:#172231;
+  --accent:#8ea6ff; --on-accent:#0f1722;
+  --brake:#3987e5; --steer:#d95926;
+  --seg-detect:#55606f; --seg-warn:#184f95; --seg-partial:#3987e5; --seg-full:#9ec5f4;
+  --good:#5fcf5f; --warn:#f0b84a; --crit:#f08a8a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --ink:#e8edf5; --muted:#a3adbb; --rule:#2b3747; --panel:#172231;
+  --accent:#8ea6ff; --on-accent:#0f1722;
+  --brake:#3987e5; --steer:#d95926;
+  --seg-detect:#55606f; --seg-warn:#184f95; --seg-partial:#3987e5; --seg-full:#9ec5f4;
+  --good:#5fcf5f; --warn:#f0b84a; --crit:#f08a8a; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--steer);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.03em}
+.brand::before{content:"RM";display:inline-grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--on-accent);font-size:.8rem}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+.intro{padding-block:48px 28px}
+h1{font-size:clamp(2.2rem,5vw,3.9rem);font-weight:500;letter-spacing:-.05em;line-height:1.03;margin:18px 0 22px;max-width:18ch;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:500;letter-spacing:-.04em;line-height:1.1;margin:12px 0 14px;text-wrap:balance}
+h3{font-size:.8rem;font-family:var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lede{font-family:var(--serif);font-size:1.19rem;line-height:1.6;max-width:64ch;margin:0 0 14px}
+p{max-width:66ch;margin:0 0 14px}
+.muted{color:var(--muted)}
+.model{border-top:1px solid var(--rule);padding-block:44px}
+.bench{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:40px;margin-top:26px;align-items:start}
+.controls{display:flex;flex-direction:column;gap:22px;background:var(--panel);padding:22px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+legend{padding:0;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;font-size:.9rem}
+.ctl output{font-family:var(--mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 0;accent-color:var(--accent)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.9rem}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:inherit;font-size:.85rem;padding:8px 12px;min-height:38px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.presets button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.results{display:flex;flex-direction:column;gap:26px;min-width:0}
+.figures{display:flex;flex-wrap:wrap;gap:16px 44px;align-items:flex-end}
+.figure .big{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.figure .big small{font-size:.38em;letter-spacing:0;color:var(--muted);margin-left:.25em}
+.figure.second .big{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.figure p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+.verdict{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:1rem;margin:0;max-width:none}
+.pill{white-space:nowrap;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid currentColor}
+.pill.good{color:var(--good)} .pill.warn{color:var(--warn)} .pill.crit{color:var(--crit)}
+.track{position:relative;height:74px}
+.bar{position:absolute;left:0;top:26px;height:26px;display:flex;gap:2px}
+.seg{height:100%;min-width:1px}
+.seg:first-child{border-radius:4px 0 0 4px}.seg:last-child{border-radius:0 4px 4px 0}
+.seg.detect{background:var(--seg-detect)}.seg.warning{background:var(--seg-warn)}
+.seg.partial{background:var(--seg-partial)}.seg.full{background:var(--seg-full)}
+.key.seg{height:10px;min-width:10px;border-radius:2px}
+.obstacle{position:absolute;top:8px;bottom:20px;width:0;border-left:2px dashed var(--ink)}
+.obstacle span{position:absolute;top:-10px;font-size:.78rem;white-space:nowrap;color:var(--ink);font-family:var(--mono)}
+.obstacle.flip span{right:6px}.obstacle:not(.flip) span{left:6px}
+.scale{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--mono);font-size:.74rem;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+.chart .lab{fill:var(--ink);font-size:12.5px}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{stroke:var(--muted);stroke-width:1}
+.chart .line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chart .s0{stroke:var(--brake)}.chart .s1{stroke:var(--steer)}
+.chart .d0{fill:var(--brake)}.chart .d1{fill:var(--steer)}
+.chart .dot{stroke:var(--bg);stroke-width:2}
+.chart .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .pick{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.chart .hover{stroke:var(--ink);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);padding:8px 10px;font-size:.82rem;line-height:1.45;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.14);font-variant-numeric:tabular-nums}
+.tip b{font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.caption{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+details summary{cursor:pointer;font-size:.88rem;color:var(--muted);min-height:36px;padding-top:6px}
+.limits{columns:2 320px;gap:40px;padding-left:20px;margin:0;font-size:.95rem;max-width:none}
+.limits li{break-inside:avoid;margin-bottom:8px}
+.foot{border-top:1px solid var(--rule);padding-block:26px 40px;font-size:.88rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.88em}
+.replay{margin-top:44px;border-top:1px solid var(--rule);padding-top:30px}
+.replay-grid{display:flex;flex-direction:column;gap:26px;margin-top:18px}
+.stage{min-width:0;display:flex;flex-direction:column;gap:14px}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 20px}
+.hud div{border-top:2px solid var(--rule);padding-top:8px}
+.hud b{display:block;font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.hud span{font-size:.8rem;color:var(--muted)}
+.hud div.braking{border-top-color:var(--seg-partial)}
+.scenewrap{overflow-x:auto;background:var(--panel)}
+.scenewrap svg{display:block;width:100%;min-width:660px;height:auto}
+.scenewrap text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+.scenewrap .road{fill:var(--bg);stroke:var(--rule)}
+.scenewrap .dash{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:10 9}
+.scenewrap .beam{fill:var(--accent);opacity:.13}
+.scenewrap .beamtip{stroke:var(--accent);stroke-width:2}
+.scenewrap .beamtext{fill:var(--accent)}
+.scenewrap .car{fill:var(--ink)}
+.scenewrap .obst{fill:var(--muted)}
+.scenewrap .obst.seen{stroke:var(--accent);stroke-width:2}
+.scenewrap .obst.hit{fill:var(--crit);stroke:var(--crit)}
+.scenewrap .obline{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+.scenewrap .t-detect{fill:var(--seg-detect)}.scenewrap .t-warning{fill:var(--seg-warn)}
+.scenewrap .t-partial{fill:var(--seg-partial)}.scenewrap .t-full{fill:var(--seg-full)}
+.scenewrap .pin{fill:var(--ink)}.scenewrap .pinline{stroke:var(--ink);stroke-width:1}
+.scenewrap .pintext{fill:var(--bg);font-size:11px;font-weight:700}
+.scenewrap .axis{stroke:var(--muted);stroke-width:1}.scenewrap .grid{stroke:var(--rule);stroke-width:1}
+.scenewrap .prof{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.scenewrap .prof.ghost{stroke:var(--crit);stroke-dasharray:5 4}
+.scenewrap .profdot{fill:var(--ink);stroke:var(--panel);stroke-width:2}
+.scenewrap .lab{fill:var(--ink)}
+.transport{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.transport button,.transport select{font:inherit;font-size:.88rem;min-height:40px;padding:8px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+.transport button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);min-width:92px}
+.transport button:hover,.transport select:hover{border-color:var(--accent)}
+.transport input[type=range]{flex:1 1 220px;min-width:0;accent-color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 18px}
+.steps li{border-top:1px solid var(--rule)}
+.steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px 1fr;gap:4px 10px;width:100%;padding:11px 8px;cursor:pointer;font-size:.88rem;line-height:1.4;color:var(--muted)}
+.steps button:focus-visible{outline:3px solid var(--steer);outline-offset:-3px}
+.steps .n{grid-row:1/3;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--muted);font-size:.72rem;font-family:var(--mono)}
+.steps strong{color:var(--ink);font-weight:600}
+.steps .when{font-family:var(--mono);font-size:.78rem;margin-left:6px;font-weight:400;color:var(--muted)}
+.steps li.past .n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps li.now{background:var(--panel)}
+.steps li.now .n{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.steps li.later{opacity:.55}
+@media(max-width:900px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+td.l,th.l{text-align:left;white-space:normal}
+.strat button{font:inherit;font-size:.88rem;padding:6px 11px;min-height:36px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);cursor:pointer;white-space:nowrap}
+.strat button:hover{border-color:var(--accent)}
+.strat button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.scenewrap .parked{fill:var(--seg-detect)}
+.scenewrap .sight{stroke:var(--accent);stroke-width:1.5}
+.scenewrap .sight.blocked{stroke:var(--muted);stroke-dasharray:4 5}
+.scenewrap .kid{fill:var(--steer);stroke:var(--bg);stroke-width:2}
+.scenewrap .kid.unseen{opacity:.5}
+.scenewrap .kid.hit,.scenewrap .car.hit{fill:var(--crit)}
+@media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr);gap:26px}.intro{padding-block:32px 20px}.model{padding-block:32px}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="https://darainer.github.io/">Ryan Matthews</a>
+  <span class="eyebrow"><a href="../">Models</a> / Collision Frontier</span>
+</header>
+
+<main>
+<section class="wrap intro">
+  <p class="eyebrow">Companion model to The LiDAR Reckoning, Part 1</p>
+  <h1>How far ahead does the car need to see?</h1>
+  <p class="lede">A range requirement for a sensor is the end of a chain of assumptions: how fast the car is going, how many frames the system wants before it believes an object, how long the brakes take to bite, and how hard it is willing to brake. Change any of them and the number moves.</p>
+  <p class="muted">Three models are below. Every input is a slider. The starting values are round illustrative figures, not the requirements of any vehicle programme.</p>
+</section>
+
+<section class="wrap model" id="detection-range">
+  <p class="eyebrow">Model 1</p>
+  <h2>Required detection range for a stationary obstacle</h2>
+  <p>The clock starts at the range where detections become reliable enough to act on. A sensor may return points from further out, but not ones a braking decision can rest on. From there the system warns the driver, keeps tracking, and brakes at the last moment that still avoids the obstacle. The time it can afford to wait is what the range buys.</p>
+  <div class="bench">
+    <form class="controls" id="form-a" aria-label="Detection range assumptions">
+      <div>
+        <h3>Start from</h3>
+        <div class="presets" id="presets-a"></div>
+      </div>
+      <div id="controls-a" style="display:contents"></div>
+    </form>
+    <div class="results">
+      <div class="figures">
+        <div class="figure"><div class="big" id="a-hold"></div><p>the system can wait before it must brake</p></div>
+        <div class="figure second"><div class="big" id="a-range"></div><p>needed to stop with no waiting at all</p></div>
+        <div class="figure second"><div class="big" id="a-time"></div><p>from reliable detection to standstill</p></div>
+      </div>
+      <p class="verdict" id="a-verdict"></p>
+      <div>
+        <h3>Where the distance goes</h3>
+        <div class="track" id="a-track"></div>
+        <div class="tablewrap"><table id="a-table"></table></div>
+      </div>
+      <div>
+        <h3>Range needed to stop with no waiting, by speed</h3>
+        <div class="chart" id="a-chart"></div>
+        <details><summary>Show as table</summary><div class="tablewrap"><table id="a-speeds"></table></div></details>
+      </div>
+    </div>
+  </div>
+  <div class="replay" id="replay">
+    <h3>Replay</h3>
+    <h2 style="font-size:clamp(1.3rem,2.4vw,1.7rem)">The approach, step by step</h2>
+    <p>The same assumptions as above, played out on the road. Distances along the road are to scale; widths are doubled so the car stays visible. Drag the time slider, or step from one event to the next.</p>
+    <div class="replay-grid">
+      <div class="stage">
+        <div class="hud">
+          <div><b id="r-time"></b><span>since detections became reliable</span></div>
+          <div><b id="r-speed"></b><span>speed</span></div>
+          <div><b id="r-gap"></b><span>gap to the obstacle</span></div>
+          <div class="braking"><b id="r-decel"></b><span>braking</span></div>
+        </div>
+        <div class="scenewrap" id="r-scene"></div>
+        <div class="transport">
+          <button type="button" class="primary" id="r-play">Replay</button>
+          <button type="button" id="r-prev">Previous step</button>
+          <button type="button" id="r-next">Next step</button>
+          <input type="range" id="r-scrub" min="-1" max="5" step="0.01" value="5" aria-label="Time">
+          <select id="r-rate" aria-label="Playback speed">
+            <option value="1">Real time</option>
+            <option value="0.5" selected>Half speed</option>
+            <option value="0.2">One fifth speed</option>
+          </select>
+        </div>
+      </div>
+      <ol class="steps" id="r-steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap model" id="brake-or-steer">
+  <p class="eyebrow">Model 2</p>
+  <h2>Too late to brake, still able to steer</h2>
+  <p>Braking distance grows with the square of speed. The distance needed to move sideways grows only in proportion to it. Above some speed, the last point to steer comes after the last point to brake.</p>
+  <div class="bench">
+    <form class="controls" id="form-b" aria-label="Brake versus steer assumptions">
+      <div>
+        <h3>Start from</h3>
+        <div class="presets" id="presets-b"></div>
+      </div>
+      <div id="controls-b" style="display:contents"></div>
+    </form>
+    <div class="results">
+      <div class="figures">
+        <div class="figure"><div class="big" id="b-brake"></div><p><span class="key" style="background:var(--brake)"></span>last point to brake</p></div>
+        <div class="figure"><div class="big" id="b-steer"></div><p><span class="key" style="background:var(--steer)"></span>last point to steer</p></div>
+        <div class="figure second"><div class="big" id="b-cross"></div><p>speed above which steering starts later</p></div>
+      </div>
+      <p class="verdict" id="b-verdict"></p>
+      <div>
+        <h3>Distance before the obstacle at which the manoeuvre must start</h3>
+        <p class="legend"><span><span class="key" style="background:var(--brake)"></span>Brake to a stop</span><span><span class="key" style="background:var(--steer)"></span>Steer around</span></p>
+        <div class="chart" id="b-chart"></div>
+        <details><summary>Show as table</summary><div class="tablewrap"><table id="b-speeds"></table></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap model" id="child-from-cover">
+  <p class="eyebrow">Model 3</p>
+  <h2>A child steps out from between parked cars</h2>
+  <p>The child is hidden until they pass the corner of the parked car, and would meet the near corner of the car's front: a low-overlap impact. From the moment they appear, the system has the time it takes the child to walk that far, and nothing more. Braking needs more of that time the faster the car is going. Steering needs the same time at any speed, and that is why it is worth having.</p>
+  <div class="bench">
+    <form class="controls" id="form-c" aria-label="Child from cover assumptions">
+      <div>
+        <h3>Start from</h3>
+        <div class="presets" id="presets-c"></div>
+      </div>
+      <div id="controls-c" style="display:contents"></div>
+    </form>
+    <div class="results">
+      <div class="figures">
+        <div class="figure"><div class="big" id="c-time"></div><p>from first sight of the child to impact</p></div>
+        <div class="figure second"><div class="big" id="c-dist"></div><p>away when the child appears</p></div>
+      </div>
+      <div>
+        <h3>What each response does</h3>
+        <div class="tablewrap"><table class="strat" id="c-table"></table></div>
+        <p class="caption">Choose a row to replay it below. With both available, the system steers and brakes as hard as still helps. Braking and steering share the tyre grip: at 3 m/s² sideways and a 10 m/s² limit, 9.5 m/s² is left for braking.</p>
+      </div>
+      <div>
+        <h3>Time in view the system needs to keep the front clear of the child, by car speed</h3>
+        <p class="legend"><span><span class="key" style="background:var(--brake)"></span>Brake only</span><span><span class="key" style="background:var(--steer)"></span>Steer only</span></p>
+        <div class="chart" id="c-chart"></div>
+        <p class="caption" id="c-note"></p>
+      </div>
+    </div>
+  </div>
+  <div class="replay">
+    <h3>Replay</h3>
+    <h2 style="font-size:clamp(1.3rem,2.4vw,1.7rem)" id="k-title"></h2>
+    <p>Seen from above, to scale. The line from the car to the child is the sensor's view: dashed while the parked car is in the way.</p>
+    <div class="replay-grid">
+      <div class="stage">
+        <div class="hud">
+          <div><b id="k-time"></b><span>since the child appeared</span></div>
+          <div><b id="k-speed"></b><span>speed</span></div>
+          <div><b id="k-gap"></b><span>to the child's path</span></div>
+          <div class="braking"><b id="k-shift"></b><span>moved sideways</span></div>
+        </div>
+        <div class="scenewrap" id="k-scene"></div>
+        <div class="transport">
+          <button type="button" class="primary" id="k-play">Replay</button>
+          <button type="button" id="k-prev">Previous step</button>
+          <button type="button" id="k-next">Next step</button>
+          <input type="range" id="k-scrub" min="-1" max="2" step="0.005" value="2" aria-label="Time">
+          <select id="k-rate" aria-label="Playback speed">
+            <option value="1">Real time</option>
+            <option value="0.5">Half speed</option>
+            <option value="0.2" selected>One fifth speed</option>
+          </select>
+        </div>
+      </div>
+      <ol class="steps" id="k-steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap model">
+  <p class="eyebrow">Limits</p>
+  <h2>What these models leave out</h2>
+  <ul class="limits">
+    <li>The car is a point mass. Deceleration steps instantly from one stage to the next; brake pressure build-up is folded into a single actuation delay.</li>
+    <li>Friction is whatever deceleration you set. Wet roads, gradients and load are not modelled separately.</li>
+    <li>Detection is treated as unreliable beyond one range and reliable inside it. A real sensor's detection probability rises as the object gets closer and depends on its size and reflectivity.</li>
+    <li>The driver does nothing. The waiting time is what the system can give the driver; a driver who brakes during it ends the scenario earlier.</li>
+    <li>The count of detections is the worst case: the obstacle becomes detectable just after a frame.</li>
+    <li>Steering has no build-up or jerk limit, and braking and steering do not share tyre grip.</li>
+    <li>The child walks at a constant speed in a straight line, and either keeps going or stops dead. Real children do neither reliably. The child model covers the late step-out at low overlap only.</li>
+    <li>In the child model, braking and steering share one grip limit, the friction circle. Load transfer, and how a stability system splits the grip wheel by wheel, are not modelled.</li>
+    <li>The child's 5 km/h and the car speeds of 10 to 60 km/h follow Euro NCAP's pedestrian crossing tests (frontal collisions protocol v1.2, July 2026). The brake delay stands in for the 0.6 s build-up to 0.85 g that UN Regulation 157 takes from the emergency-braking regulation. The steering delay and the grip limit are illustrative.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>The same calculations are kept as a small Python package with tests. One of the tests checks that this page and the package give the same numbers.</p>
+</footer>
+
+<script>
+/* Collision Frontier model, JavaScript port.
+ *
+ * Mirrors the Python package in ../src/collision_frontier (staged_braking.py,
+ * lateral.py, longitudinal.py). tests/test_js_parity.py checks that both give
+ * the same numbers. SI units throughout; km/h only at the boundary.
+ */
+const CollisionFrontier = (function () {
+  "use strict";
+
+  const kmhToMps = (kmh) => kmh / 3.6;
+  const mpsToKmh = (mps) => mps * 3.6;
+
+  const brakingDistance = (v, decel) => (v * v) / (2 * decel);
+
+  /* Time after first detectability at which a response stage takes effect. */
+  function stageOnset(stage, timing, brakeHold) {
+    let onset = stage.detections * timing.framePeriod + timing.processingLatency;
+    if (stage.decel > 0) onset += timing.brakeActuationDelay + (brakeHold || 0);
+    return onset;
+  }
+
+  /* Distance and time from first detectability to standstill.
+   * stages: [{name, detections, decel}], decel 0 is a warning.
+   * brakeHold: extra time the system waits before every braking stage. */
+  function stagedStop({ speed, timing, stages, brakeHold }) {
+    const ordered = stages
+      .map((s) => ({ ...s, onset: stageOnset(s, timing, brakeHold) }))
+      .sort((a, b) => a.onset - b.onset);
+    if (!ordered.length || ordered[ordered.length - 1].decel <= 0) {
+      throw new Error("the last stage must decelerate");
+    }
+    const steps = [{ start: 0, name: "detect, process and actuate", decel: 0 }].concat(
+      ordered.map((s) => ({ start: s.onset, name: s.name, decel: s.decel }))
+    );
+    const segments = [];
+    let v = speed;
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i];
+      const last = i === steps.length - 1;
+      let duration = last ? Infinity : steps[i + 1].start - step.start;
+      if (step.decel > 0 && v / step.decel <= duration) duration = v / step.decel;
+      if (duration === 0) continue;
+      const endSpeed = v - step.decel * duration;
+      const distance = v * duration - 0.5 * step.decel * duration * duration;
+      segments.push({
+        name: step.name,
+        start: step.start,
+        end: step.start + duration,
+        decel: step.decel,
+        startSpeed: v,
+        endSpeed: endSpeed,
+        distance: distance,
+      });
+      v = endSpeed;
+      if (v <= 1e-12) break;
+    }
+    return {
+      speed: speed,
+      segments: segments,
+      totalTime: segments[segments.length - 1].end,
+      totalDistance: segments.reduce((sum, s) => sum + s.distance, 0),
+    };
+  }
+
+  /* Longest time braking can be held off while still stopping within `available`
+   * metres of the point of first detectability. 0 if there is no time to spare. */
+  function latestBrakeHold({ speed, timing, stages, available }) {
+    const needed = stagedStop({ speed, timing, stages }).totalDistance;
+    return Math.max(0, (available - needed) / speed);
+  }
+
+  /* Speed after travelling `distance` from first detectability: the impact
+   * speed if the obstacle first became detectable at that range. */
+  function speedAtDistance(result, distance) {
+    let remaining = distance;
+    for (const seg of result.segments) {
+      if (remaining < seg.distance) {
+        return Math.sqrt(Math.max(0, seg.startSpeed * seg.startSpeed - 2 * seg.decel * remaining));
+      }
+      remaining -= seg.distance;
+    }
+    return 0;
+  }
+
+  /* Distance travelled, speed and braking at time t after first detectability.
+   * Negative t is the approach at constant speed before the obstacle is detectable. */
+  function stateAtTime(result, t) {
+    if (t <= 0) return { distance: result.speed * t, speed: result.speed, decel: 0 };
+    let travelled = 0;
+    for (const seg of result.segments) {
+      if (t < seg.end) {
+        const dt = t - seg.start;
+        return {
+          distance: travelled + seg.startSpeed * dt - 0.5 * seg.decel * dt * dt,
+          speed: seg.startSpeed - seg.decel * dt,
+          decel: seg.decel,
+        };
+      }
+      travelled += seg.distance;
+    }
+    return { distance: travelled, speed: 0, decel: 0 };
+  }
+
+  /* Time at which the vehicle has travelled `distance`; Infinity if it stops first. */
+  function timeAtDistance(result, distance) {
+    if (distance <= 0) return distance / result.speed;
+    let remaining = distance;
+    for (const seg of result.segments) {
+      if (remaining < seg.distance) {
+        if (seg.decel === 0) return seg.start + remaining / seg.startSpeed;
+        const root = Math.sqrt(seg.startSpeed * seg.startSpeed - 2 * seg.decel * remaining);
+        return seg.start + (seg.startSpeed - root) / seg.decel;
+      }
+      remaining -= seg.distance;
+    }
+    return Infinity;
+  }
+
+  /* settle=false: still moving sideways when passing the obstacle.
+   * settle=true: accelerate then decelerate, no lateral speed at the obstacle. */
+  function sidestepTime(shift, latAccel, settle) {
+    return settle ? 2 * Math.sqrt(shift / latAccel) : Math.sqrt((2 * shift) / latAccel);
+  }
+
+  function steerDistance({ speed, shift, latAccel, settle, delay }) {
+    return speed * ((delay || 0) + sidestepTime(shift, latAccel, settle));
+  }
+
+  function brakeDistance({ speed, decel, delay }) {
+    return speed * (delay || 0) + brakingDistance(speed, decel);
+  }
+
+  /* Speed above which steering can start later than braking. */
+  function crossoverSpeed({ decel, shift, latAccel, settle, brakeDelay, steerDelay }) {
+    const lead = sidestepTime(shift, latAccel, settle) + (steerDelay || 0) - (brakeDelay || 0);
+    return Math.max(0, 2 * decel * lead);
+  }
+
+  /* ---- Pedestrian stepping out from cover (mirrors vehicle/crossing.py) ----
+   * p: speed, carWidth, carLength, pedRadius, overlap, pedSpeed, coverGap,
+   *    framePeriod, processingLatency, detections,
+   *    brake, brakeDelay, decel, steer, steerDelay, latAccel, room,
+   *    gripLimit (total acceleration the tyres can give; omit for no limit), brakeFraction,
+   *    pedStopsAfter (seconds in view after which the pedestrian stands still; omit if never)
+   * The case is the late step-out at low overlap: the pedestrian would meet the near
+   * corner of the front. The car steers away from the side the pedestrian comes from. */
+  const CROSSING_STEP = 0.002, CROSSING_MAX = 20;
+
+  function crossingSetup(p) {
+    const timeToImpact = (p.coverGap + p.overlap * p.carWidth) / p.pedSpeed;
+    const decide = p.detections * p.framePeriod + p.processingLatency;
+    return {
+      timeToImpact: timeToImpact,
+      distance: p.speed * timeToImpact,
+      decide: decide,
+      brakeAt: decide + p.brakeDelay,
+      steerAt: decide + p.steerDelay,
+    };
+  }
+
+  function lateralShift(elapsed, latAccel, room) {
+    if (elapsed <= 0 || room <= 0) return 0;
+    const half = Math.sqrt(room / latAccel);
+    if (elapsed < half) return 0.5 * latAccel * elapsed * elapsed;
+    if (elapsed < 2 * half) return room - 0.5 * latAccel * (2 * half - elapsed) * (2 * half - elapsed);
+    return room;
+  }
+
+  /* Braking and steering share one grip limit, the friction circle (Kammscher Kreis):
+   * while the car is accelerating sideways at a_lat, braking is limited to
+   * sqrt(grip^2 - a_lat^2). brakeFraction scales the braking request (default 1). */
+  function crossingLimits(p) {
+    const grip = p.gripLimit === undefined ? Infinity : p.gripLimit;
+    const lat = Math.min(p.latAccel, grip);
+    return {
+      grip: grip,
+      lat: lat,
+      steerHalf: p.room > 0 ? Math.sqrt(p.room / lat) : 0,
+      request: Math.min(p.decel * (p.brakeFraction === undefined ? 1 : p.brakeFraction), grip),
+    };
+  }
+
+  function crossingDecel(p, setup, lim, t) {
+    if (!p.brake || t < setup.brakeAt) return 0;
+    const steering = p.steer && t >= setup.steerAt && t < setup.steerAt + 2 * lim.steerHalf;
+    if (!steering) return lim.request;
+    return Math.min(lim.request, Math.sqrt(Math.max(0, lim.grip * lim.grip - lim.lat * lim.lat)));
+  }
+
+  function crossingState(p, t) {
+    const setup = crossingSetup(p), lim = crossingLimits(p);
+    /* Deceleration is constant between these times; integrate piece by piece. */
+    const cuts = [setup.brakeAt, setup.steerAt, setup.steerAt + 2 * lim.steerHalf]
+      .filter((c) => c > 0 && c < t).sort((u, v) => u - v);
+    cuts.push(t);
+    let x = 0, speed = p.speed, from = 0, decel = 0;
+    if (t <= 0) {
+      x = p.speed * t;
+    } else {
+      for (const to of cuts) {
+        decel = crossingDecel(p, setup, lim, (from + to) / 2);
+        const dt = decel > 0 ? Math.min(to - from, speed / decel) : to - from;
+        x += speed * dt - 0.5 * decel * dt * dt;
+        speed -= decel * dt;
+        from = to;
+        if (speed <= 1e-12) { speed = 0; break; }
+      }
+    }
+    const shift = p.steer ? lateralShift(t - setup.steerAt, lim.lat, p.room) : 0;
+    const walked = p.pedStopsAfter === undefined ? t : Math.min(t, p.pedStopsAfter);
+    return {
+      x: x, speed: speed, decel: speed > 0 ? decel : 0,
+      carY: -shift,
+      pedY: p.carWidth / 2 + p.coverGap - p.pedSpeed * walked,
+    };
+  }
+
+  /* kind: "front" or "side" contact; "passed" clear; "stopped" short of the pedestrian's line;
+   * "beside" when the car stops with its front already past the line and the pedestrian clear. */
+  function simulateCrossing(p) {
+    const line = crossingSetup(p).distance;
+    const half = p.carWidth / 2 + p.pedRadius;
+    let wasAlongside = false, clearance = Infinity;
+    for (let step = 0; ; step++) {
+      const t = step * CROSSING_STEP;
+      const st = crossingState(p, t);
+      const offset = st.pedY - st.carY;
+      const alongside = st.x >= line && st.x - p.carLength <= line;
+      const stopped = st.speed <= 1e-9;
+      if (alongside && Math.abs(offset) < half && !stopped) {
+        return { kind: wasAlongside ? "side" : "front", time: t, carSpeed: st.speed, clearance: 0 };
+      }
+      if (alongside) clearance = Math.min(clearance, Math.abs(offset) - half);
+      if (st.x - p.carLength > line) return { kind: "passed", time: t, carSpeed: st.speed, clearance: clearance };
+      if (stopped || t >= CROSSING_MAX) {
+        return alongside
+          ? { kind: "beside", time: t, carSpeed: 0, clearance: Math.abs(offset) - half }
+          : { kind: "stopped", time: t, carSpeed: 0, clearance: line - st.x };
+      }
+      wasAlongside = alongside;
+    }
+  }
+
+  /* A system that can both brake and steer chooses how hard to brake while it steers.
+   * Braking slows the car but gives a walking pedestrian time to reach the path again,
+   * so full braking is not always the best partner for steering. Order of preference:
+   * no contact, then a cleared front, then the lowest impact speed. */
+  const BRAKE_FRACTIONS = [1, 0.75, 0.5, 0.25, 0];
+  function crossingRank(o) {
+    const cls = o.kind === "front" ? 2 : o.kind === "side" ? 1 : 0;
+    return cls * 1000 + o.carSpeed;
+  }
+  function planCrossing(p) {
+    let best = null;
+    for (const f of BRAKE_FRACTIONS) {
+      const q = Object.assign({}, p, { brake: f > 0, steer: true, brakeFraction: f });
+      const o = simulateCrossing(q);
+      if (best === null || crossingRank(o) < crossingRank(best.outcome) - 1e-9) best = { params: q, outcome: o, brakeFraction: f };
+    }
+    return best;
+  }
+
+  return {
+    kmhToMps, mpsToKmh, brakingDistance, stageOnset, stagedStop, latestBrakeHold, speedAtDistance, stateAtTime, timeAtDistance,
+    sidestepTime, steerDistance, brakeDistance, crossoverSpeed,
+    crossingSetup, lateralShift, crossingState, simulateCrossing, planCrossing,
+  };
+})();
+
+if (typeof module !== "undefined") module.exports = CollisionFrontier;
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const M = CollisionFrontier;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (x, d) => x.toFixed(d === undefined ? 0 : d);
+
+  /* ---------- controls ---------- */
+  function buildControls(hostId, groups) {
+    const host = $(hostId);
+    groups.forEach((g) => {
+      const fs = document.createElement("fieldset");
+      fs.innerHTML = "<legend>" + g.legend + "</legend>";
+      g.items.forEach((c) => {
+        const el = document.createElement("label");
+        if (c.type === "check") {
+          el.className = "check";
+          el.innerHTML = '<input type="checkbox" id="' + c.id + '"' + (c.value ? " checked" : "") + "><span>" + c.label + "</span>";
+        } else {
+          el.className = "ctl";
+          el.innerHTML = "<span>" + c.label + '</span><output id="' + c.id + '-out" for="' + c.id + '"></output>' +
+            '<input type="range" id="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '" data-unit="' + (c.unit || "") + '">';
+        }
+        fs.appendChild(el);
+      });
+      host.appendChild(fs);
+    });
+  }
+  const num = (id) => parseFloat($(id).value);
+  function setVal(id, v) {
+    const el = $(id);
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+  }
+  function showOutputs(form) {
+    form.querySelectorAll("input[type=range]").forEach((el) => {
+      $(el.id + "-out").textContent = el.value + (el.dataset.unit ? " " + el.dataset.unit : "");
+    });
+  }
+  function buildPresets(hostId, presets, onPick) {
+    const host = $(hostId);
+    presets.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = p.name;
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", () => {
+        Object.keys(p.values).forEach((k) => setVal(k, p.values[k]));
+        host.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+        onPick();
+      });
+      host.appendChild(b);
+    });
+  }
+  function clearPreset(hostId) {
+    $(hostId).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+  }
+
+  /* ---------- chart ---------- */
+  function niceMax(v) {
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    const n = v / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 3 ? 3 : n <= 4 ? 4 : n <= 5 ? 5 : 10) * p;
+  }
+  const W = 720, H = 360, L = 48, R = 96, T = 22, B = 44;
+  function drawChart(hostId, cfg) {
+    const host = $(hostId);
+    let top = cfg.ref ? cfg.ref.value : 0;
+    cfg.series.forEach((s) => { for (let k = cfg.xMin; k <= cfg.xMax; k += 2) { const y = s.f(k); if (isFinite(y)) top = Math.max(top, y); } });
+    const unit = cfg.unit || "m", xt = cfg.xTick || 50;
+    const yMax = niceMax(top * 1.04);
+    const X = (k) => L + (W - L - R) * (k - cfg.xMin) / (cfg.xMax - cfg.xMin);
+    const Y = (m) => H - B - (H - T - B) * m / yMax;
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + cfg.label + '">';
+    for (let i = 0; i <= 5; i++) {
+      const m = yMax * i / 5;
+      s += '<line class="' + (i ? "grid" : "axis") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(m) + '" y2="' + Y(m) + '"/>';
+      s += '<text x="' + (L - 8) + '" y="' + (Y(m) + 4) + '" text-anchor="end">' + fmt(m, yMax < 10 ? 1 : 0) + "</text>";
+    }
+    s += '<text x="' + L + '" y="12" text-anchor="end">' + unit + "</text>";
+    for (let k = Math.ceil(cfg.xMin / xt) * xt; k <= cfg.xMax; k += xt) {
+      s += '<text x="' + X(k) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + k + "</text>";
+    }
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Speed, km/h</text>';
+    if (cfg.ref) {
+      s += '<line class="ref" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(cfg.ref.value) + '" y2="' + Y(cfg.ref.value) + '"/>';
+      s += '<text class="lab" x="' + (L + 6) + '" y="' + (Y(cfg.ref.value) - 6) + '">' + cfg.ref.label + "</text>";
+    }
+    s += '<line class="pick" x1="' + X(cfg.pick) + '" x2="' + X(cfg.pick) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
+    const ends = [];
+    cfg.series.forEach((ser, i) => {
+      let d = "", pen = false;
+      for (let k = cfg.xMin; k <= cfg.xMax; k += 2) {
+        const y = ser.f(k);
+        if (!isFinite(y)) { pen = false; continue; }
+        d += (pen ? "L" : "M") + X(k).toFixed(1) + "," + Y(y).toFixed(1); pen = true;
+      }
+      if (d) s += '<path class="line s' + i + '" d="' + d + '"/>';
+      if (isFinite(ser.f(cfg.pick))) s += '<circle class="dot d' + i + '" r="5" cx="' + X(cfg.pick) + '" cy="' + Y(ser.f(cfg.pick)) + '"/>';
+      if (isFinite(ser.f(cfg.xMax))) ends.push({ y: Y(ser.f(cfg.xMax)), name: ser.short });
+    });
+    if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 15) {
+      const up = ends[0].y < ends[1].y ? 0 : 1;
+      const mid = (ends[0].y + ends[1].y) / 2;
+      ends[up].y = mid - 8; ends[1 - up].y = mid + 8;
+    }
+    ends.forEach((e) => { s += '<text class="lab" x="' + (W - R + 8) + '" y="' + (e.y + 4) + '">' + e.name + "</text>"; });
+    s += '<line class="hover" id="' + hostId + '-h" y1="' + T + '" y2="' + (H - B) + '" visibility="hidden"/></svg>';
+    s += '<div class="tip" id="' + hostId + '-tip" hidden></div>';
+    host.innerHTML = s;
+    host._cfg = cfg; host._X = X;
+    if (!host._wired) {
+      host._wired = true;
+      const move = (ev) => {
+        const c = host._cfg, svg = host.querySelector("svg"), box = svg.getBoundingClientRect();
+        const px = (ev.clientX - box.left) * W / box.width;
+        let k = c.xMin + (px - L) / (W - L - R) * (c.xMax - c.xMin);
+        k = Math.round(Math.min(c.xMax, Math.max(c.xMin, k)));
+        const line = $(hostId + "-h"), tip = $(hostId + "-tip");
+        line.setAttribute("x1", host._X(k)); line.setAttribute("x2", host._X(k));
+        line.setAttribute("visibility", "visible");
+        tip.innerHTML = "<b>" + k + " km/h</b>" + c.series.map((ser, i) =>
+          '<br><span class="key" style="background:var(--' + (i ? "steer" : "brake") + ')"></span>' + ser.name + ": " + (isFinite(ser.f(k)) ? fmt(ser.f(k), c.digits === undefined ? 1 : c.digits) + " " + (c.unit || "m") : "not possible")).join("");
+        tip.hidden = false;
+        const left = host._X(k) * box.width / W;
+        tip.style.left = (left > box.width * 0.6 ? left - tip.offsetWidth - 12 : left + 12) + "px";
+        tip.style.top = "14px";
+      };
+      host.addEventListener("pointermove", move);
+      host.addEventListener("pointerdown", move);
+      host.addEventListener("pointerleave", () => {
+        $(hostId + "-h").setAttribute("visibility", "hidden"); $(hostId + "-tip").hidden = true;
+      });
+    }
+  }
+  const TABLE_SPEEDS = [50, 80, 100, 130, 160, 200];
+
+  /* ---------- model 1: detection range ---------- */
+  buildControls("controls-a", [
+    { legend: "Vehicle and sensor", items: [
+      { id: "a-speed", label: "Speed", unit: "km/h", min: 30, max: 250, step: 5, value: 130 },
+      { id: "a-first", label: "Detections reliable from", unit: "m", min: 20, max: 300, step: 5, value: 165 },
+      { id: "a-fps", label: "Sensor frame rate", unit: "Hz", min: 5, max: 30, step: 1, value: 10 },
+    ]},
+    { legend: "System delays", items: [
+      { id: "a-proc", label: "Processing latency", unit: "ms", min: 0, max: 500, step: 10, value: 100 },
+      { id: "a-act", label: "Brake actuation delay", unit: "ms", min: 0, max: 600, step: 10, value: 300 },
+    ]},
+    { legend: "Decision", items: [
+      { id: "a-late", type: "check", label: "Brake as late as possible", value: true },
+      { id: "a-margin", label: "Gap left at standstill", unit: "m", min: 0, max: 10, step: 0.5, value: 2 },
+    ]},
+    { legend: "Response stages", items: [
+      { id: "a-nw", label: "Detections before warning", min: 1, max: 20, step: 1, value: 1 },
+      { id: "a-np", label: "Detections before partial braking", min: 1, max: 20, step: 1, value: 2 },
+      { id: "a-ap", label: "Partial braking", unit: "m/s²", min: 1, max: 7, step: 0.5, value: 4 },
+      { id: "a-full", type: "check", label: "Escalate to full braking", value: true },
+      { id: "a-nf", label: "Detections before full braking", min: 1, max: 20, step: 1, value: 3 },
+      { id: "a-af", label: "Full braking", unit: "m/s²", min: 5, max: 11, step: 0.5, value: 9 },
+    ]},
+  ]);
+  const BASE_A = { "a-speed": 130, "a-first": 165, "a-late": true, "a-margin": 2, "a-fps": 10, "a-proc": 100, "a-act": 300,
+    "a-nw": 1, "a-np": 2, "a-ap": 4, "a-full": true, "a-nf": 3, "a-af": 9 };
+  buildPresets("presets-a", [
+    { name: "Warn, wait, brake late", values: BASE_A },
+    { name: "Brake at once", values: Object.assign({}, BASE_A, { "a-late": false }) },
+    { name: "Partial braking only", values: Object.assign({}, BASE_A, { "a-ap": 5, "a-full": false }) },
+    { name: "Shorter range, 100 m", values: Object.assign({}, BASE_A, { "a-first": 100 }) },
+  ], updateA);
+
+  const SEG = {
+    "detect, process and actuate": ["detect", "Detect, process, actuate"],
+    "warning": ["warning", "Warning, braking held off"],
+    "partial brake": ["partial", "Partial braking"],
+    "full brake": ["full", "Full braking"],
+  };
+  function stopFor(kmh, hold) {
+    const stages = [
+      { name: "warning", detections: num("a-nw"), decel: 0 },
+      { name: "partial brake", detections: num("a-np"), decel: num("a-ap") },
+    ];
+    if ($("a-full").checked) stages.push({ name: "full brake", detections: num("a-nf"), decel: num("a-af") });
+    return M.stagedStop({
+      speed: M.kmhToMps(kmh),
+      timing: { framePeriod: 1 / num("a-fps"), processingLatency: num("a-proc") / 1000, brakeActuationDelay: num("a-act") / 1000 },
+      stages: stages,
+      brakeHold: hold || 0,
+    });
+  }
+  function updateA() {
+    /* Stages escalate: a later stage never needs fewer detections or brakes less. */
+    if (num("a-nw") > num("a-np")) setVal("a-nw", num("a-np"));
+    if (num("a-nf") < num("a-np")) setVal("a-nf", num("a-np"));
+    if (num("a-af") < num("a-ap")) setVal("a-af", num("a-ap"));
+    const full = $("a-full").checked;
+    $("a-nf").disabled = !full; $("a-af").disabled = !full;
+    showOutputs($("form-a"));
+
+    const kmh = num("a-speed"), first = num("a-first"), margin = num("a-margin"), late = $("a-late").checked;
+    const v = M.kmhToMps(kmh);
+    const needed = stopFor(kmh).totalDistance;
+    const spare = (first - margin - needed) / v; /* seconds; negative if the range is too short */
+    const stop = stopFor(kmh, late ? Math.max(0, spare) : 0);
+    $("a-hold").innerHTML = fmt(Math.max(0, spare), 1) + "<small>s</small>";
+    $("a-range").innerHTML = fmt(needed) + "<small>m</small>";
+    $("a-time").innerHTML = fmt(stop.totalTime, 1) + "<small>s</small>";
+    const impact = M.mpsToKmh(M.speedAtDistance(stop, first));
+    const gap = first - stop.totalDistance;
+    $("a-verdict").innerHTML = impact > 0.05
+      ? '<span class="pill crit">Collision</span><span>With detections reliable only from ' + first + " m, the obstacle is hit at <b>" + fmt(impact) + " km/h</b>. The car needed " + fmt(-gap) + " m more.</span>"
+      : gap < margin - 0.05
+        ? '<span class="pill good">Stops, inside the gap</span><span>No time to wait. The car stops <b>' + fmt(gap, 1) + " m</b> from the obstacle, closer than the " + margin + " m asked for.</span>"
+        : late
+          ? '<span class="pill good">Avoids it, just</span><span>The car stops <b>' + fmt(gap, 1) + " m</b> short. After the warning the system has " + fmt(spare, 1) + " s, or " + fmt(spare * v) + " m, to watch the driver and the obstacle before it commits.</span>"
+          : '<span class="pill good">Stops early</span><span>Braking as soon as the detections allow stops the car <b>' + fmt(gap) + " m</b> short. That distance is time the system could have spent confirming.</span>";
+
+    const span = Math.max(stop.totalDistance, first) * 1.02;
+    let bar = '<div class="bar" style="width:' + (100 * stop.totalDistance / span) + '%">';
+    let rows = "<tr><th>Phase</th><th>From</th><th>To</th><th>Braking</th><th>Speed after</th><th>Distance</th></tr>";
+    stop.segments.forEach((g) => {
+      const kind = SEG[g.name];
+      bar += '<div class="seg ' + kind[0] + '" style="flex:' + g.distance + ' 0 0" title="' + kind[1] + ": " + fmt(g.distance, 1) + ' m"></div>';
+      rows += '<tr><td><span class="key seg ' + kind[0] + '"></span>' + kind[1] + "</td><td>" + fmt(g.start, 2) + " s</td><td>" + fmt(g.end, 2) + " s</td><td>" +
+        (g.decel ? fmt(g.decel, 1) + " m/s²" : "none") + "</td><td>" + fmt(M.mpsToKmh(g.endSpeed)) + " km/h</td><td>" + fmt(g.distance, 1) + " m</td></tr>";
+    });
+    bar += "</div>";
+    const at = 100 * first / span;
+    bar += '<div class="obstacle' + (at > 60 ? " flip" : "") + '" style="left:' + at + '%"><span>obstacle, ' + first + " m</span></div>";
+    bar += '<div class="scale"><span>detections reliable, 0 m</span><span>' + fmt(span) + " m</span></div>";
+    $("a-track").innerHTML = bar;
+    $("a-table").innerHTML = rows;
+    replay.load(stop, first, num("a-act") / 1000);
+
+    const f = (k) => stopFor(k).totalDistance;
+    drawChart("a-chart", {
+      label: "Required detection range against speed", xMin: 30, xMax: 250, pick: kmh,
+      ref: { value: first, label: "detections reliable from " + first + " m" },
+      series: [{ name: "Needed to stop", short: "needed", f: f }],
+    });
+    $("a-speeds").innerHTML = "<tr><th>Speed</th><th>Needed to stop</th><th>Time to wait at " + first + " m</th></tr>" +
+      TABLE_SPEEDS.map((k) => { const w = (first - margin - f(k)) / M.kmhToMps(k);
+        return "<tr><td>" + k + " km/h</td><td>" + fmt(f(k), 1) + " m</td><td>" + (w >= 0 ? fmt(w, 1) + " s" : "too short") + "</td></tr>"; }).join("");
+  }
+
+  /* ---------- replay of model 1 ---------- */
+  const replay = (function () {
+    const VW = 1100, VH = 300, PL = 50, PR = 20, CAR = 4.6, LEAD = 1.0;
+    const WIDE = 1.9 * 2, LANE = 3.6 * 2; /* widths drawn at twice scale so the car stays visible */
+    const ROAD_Y = 84, PT = 168, PB = 252;
+    const scrub = $("r-scrub"), playBtn = $("r-play");
+    let sc = null, t = 0, playing = false, last = 0;
+
+    function load(stop, first, act) {
+      const hit = stop.totalDistance > first + 1e-9;
+      const tEnd = hit ? M.timeAtDistance(stop, first) : stop.totalTime;
+      const kmh = fmt(M.mpsToKmh(stop.speed));
+      const events = [
+        { t: -LEAD, title: "Approaching at " + kmh + " km/h", text: "The obstacle is beyond the range at which detections can be relied on." },
+        { t: 0, title: "Detections become reliable", text: first + " m ahead. The system starts counting detections it can act on, one per frame." },
+      ];
+      stop.segments.slice(1).forEach((g) => {
+        if (g.start >= tEnd) return;
+        const kind = SEG[g.name][0];
+        const gap = fmt(first - M.stateAtTime(stop, g.start).distance) + " m to go at " + fmt(M.mpsToKmh(g.startSpeed)) + " km/h.";
+        events.push({ t: g.start, kind: kind,
+          title: kind === "warning" ? "Driver is warned" : SEG[g.name][1] + " takes effect",
+          text: (kind === "warning" ? "The system holds off braking and keeps tracking. " : "The brakes respond: " + fmt(g.decel, 1) + " m/s². ") + gap });
+      });
+      const firstBrake = stop.segments.find((g) => g.decel > 0);
+      if (firstBrake && act > 0 && firstBrake.start - act > 0 && firstBrake.start - act < tEnd) {
+        const tc = firstBrake.start - act;
+        events.push({ t: tc, title: "Braking is commanded", text: "The last moment to decide. The brakes need " + fmt(act * 1000) + " ms to respond. " +
+          fmt(first - M.stateAtTime(stop, tc).distance) + " m to go." });
+        events.sort((a, b) => a.t - b.t);
+      }
+      events.push(hit
+        ? { t: tEnd, title: "Impact at " + fmt(M.mpsToKmh(M.speedAtDistance(stop, first))) + " km/h", text: "The car needed " + fmt(stop.totalDistance - first) + " m more than it had." }
+        : { t: tEnd, title: "Standstill", text: fmt(first - stop.totalDistance) + " m short of the obstacle." });
+      const xMin = -LEAD * stop.speed - CAR - 3, xMax = Math.max(stop.totalDistance, first) + CAR + 6;
+      sc = { stop: stop, first: first, hit: hit, tEnd: tEnd, events: events, xMin: xMin, xMax: xMax,
+        k: (VW - PL - PR) / (xMax - xMin) };
+      playing = false; t = tEnd;
+      scrub.min = -LEAD; scrub.max = tEnd.toFixed(2);
+      $("r-steps").innerHTML = events.map((e, i) =>
+        '<li><button type="button" data-i="' + i + '"><span class="n">' + (i + 1) + "</span><strong>" + e.title +
+        '<span class="when">' + (e.t < 0 ? "−" : "") + fmt(Math.abs(e.t), 2) + " s</span></strong><span>" + e.text + "</span></button></li>").join("");
+      render();
+    }
+
+    function render() {
+      const s = sc, X = (m) => PL + (m - s.xMin) * s.k;
+      const st = M.stateAtTime(s.stop, t), pos = Math.min(st.distance, s.hit ? s.first : Infinity);
+      const v0 = s.stop.speed, Yv = (v) => PB - (PB - PT) * v / v0;
+      const half = LANE * s.k, carH = WIDE * s.k, laneMid = ROAD_Y + half / 2;
+      let g = '<svg viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="Top view of the car approaching the obstacle, with its speed below">';
+      g += '<rect class="road" x="' + PL + '" y="' + (ROAD_Y - half) + '" width="' + (VW - PL - PR) + '" height="' + 2 * half + '"/>';
+      g += '<line class="dash" x1="' + PL + '" x2="' + (VW - PR) + '" y1="' + ROAD_Y + '" y2="' + ROAD_Y + '"/>';
+      /* what the sensor can reach */
+      const tip = Math.min(pos + s.first, s.xMax);
+      g += '<rect class="beam" x="' + X(pos) + '" y="' + (ROAD_Y + 1) + '" width="' + Math.max(0, X(tip) - X(pos)) + '" height="' + (half - 2) + '"/>';
+      if (t < 0) {
+        g += '<line class="beamtip" x1="' + X(tip) + '" x2="' + X(tip) + '" y1="' + ROAD_Y + '" y2="' + (ROAD_Y + half) + '"/>';
+        g += '<text class="beamtext" x="' + (X(tip) - 6) + '" y="' + (ROAD_Y + half + 16) + '" text-anchor="end">reliable detection, ' + s.first + " m</text>";
+      }
+      /* distance covered so far, coloured by phase */
+      let from = 0;
+      s.stop.segments.forEach((sg) => {
+        const to = Math.min(from + sg.distance, pos);
+        if (to > from) g += '<rect class="t-' + SEG[sg.name][0] + '" x="' + X(from) + '" y="' + (ROAD_Y + half + 4) + '" width="' + (X(to) - X(from)) + '" height="6"/>';
+        from += sg.distance;
+      });
+      /* numbered pins where each event happened */
+      let prevX = -99, high = false;
+      s.events.forEach((e, i) => {
+        if (i === 0 || e.t > t + 1e-6) return;
+        const x = X(Math.min(M.stateAtTime(s.stop, e.t).distance, s.hit ? s.first : Infinity));
+        high = x - prevX < 24 ? !high : false; prevX = x;
+        const y = ROAD_Y - half - (high ? 40 : 18);
+        g += '<line class="pinline" x1="' + x + '" x2="' + x + '" y1="' + y + '" y2="' + (ROAD_Y - half) + '"/>';
+        g += '<circle class="pin" r="10" cx="' + x + '" cy="' + y + '"/><text class="pintext" x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + (i + 1) + "</text>";
+      });
+      /* obstacle and car, front bumper at pos */
+      g += '<line class="obline" x1="' + X(s.first) + '" x2="' + X(s.first) + '" y1="' + (ROAD_Y + half) + '" y2="' + PB + '"/>';
+      g += '<rect class="obst' + (t >= 0 ? " seen" : "") + (s.hit && t >= s.tEnd - 1e-6 ? " hit" : "") + '" rx="3" x="' + X(s.first) + '" y="' + (laneMid - carH / 2) + '" width="' + CAR * s.k + '" height="' + carH + '"/>';
+      g += '<rect class="car" rx="3" x="' + X(pos - CAR) + '" y="' + (laneMid - carH / 2) + '" width="' + CAR * s.k + '" height="' + carH + '"/>';
+      /* speed against distance, on the same horizontal scale as the road */
+      g += '<line class="grid" x1="' + PL + '" x2="' + (VW - PR) + '" y1="' + PT + '" y2="' + PT + '"/>';
+      g += '<line class="axis" x1="' + PL + '" x2="' + (VW - PR) + '" y1="' + PB + '" y2="' + PB + '"/>';
+      g += '<text x="' + (PL - 6) + '" y="' + (PT + 4) + '" text-anchor="end">' + fmt(M.mpsToKmh(v0)) + '</text><text x="' + (PL - 6) + '" y="' + (PB + 4) + '" text-anchor="end">0</text>';
+      g += '<text x="' + PL + '" y="' + (PT - 10) + '" text-anchor="end">km/h</text>';
+      const step = s.xMax > 320 ? 100 : 50;
+      for (let m = 0; m <= s.xMax; m += step) {
+        g += '<line class="axis" x1="' + X(m) + '" x2="' + X(m) + '" y1="' + PB + '" y2="' + (PB + 5) + '"/><text x="' + X(m) + '" y="' + (PB + 19) + '" text-anchor="middle">' + m + "</text>";
+      }
+      g += '<text x="' + (VW - PR) + '" y="' + (VH - 6) + '" text-anchor="end">metres travelled since detections became reliable</text>';
+      const curve = (t0, t1) => {
+        let d = "";
+        for (let i = 0; i <= 60; i++) {
+          const q = M.stateAtTime(s.stop, t0 + (t1 - t0) * i / 60);
+          d += (d ? "L" : "M") + X(q.distance).toFixed(1) + "," + Yv(q.speed).toFixed(1);
+        }
+        return d;
+      };
+      g += '<path class="prof" d="' + curve(-LEAD, s.tEnd) + '"/>';
+      if (s.hit) {
+        g += '<path class="prof ghost" d="' + curve(s.tEnd, s.stop.totalTime) + '"/>';
+        g += '<text class="lab" x="' + (X(s.first) + 8) + '" y="' + (PT + 14) + '">distance still needed</text>';
+      }
+      g += '<circle class="profdot" r="6" cx="' + X(pos) + '" cy="' + Yv(st.speed) + '"/></svg>';
+      $("r-scene").innerHTML = g;
+
+      $("r-time").textContent = (t < 0 ? "−" : "") + fmt(Math.abs(t), 2) + " s";
+      $("r-speed").textContent = fmt(M.mpsToKmh(st.speed)) + " km/h";
+      $("r-gap").textContent = fmt(Math.max(0, s.first - pos), 1) + " m";
+      $("r-decel").textContent = st.decel ? fmt(st.decel, 1) + " m/s²" : "none";
+      let now = 0;
+      s.events.forEach((e, i) => { if (e.t <= t + 1e-6) now = i; });
+      $("r-steps").querySelectorAll("li").forEach((li, i) => { li.className = i < now ? "past" : i === now ? "now" : "later"; });
+      scrub.value = t;
+      playBtn.textContent = playing ? "Pause" : t >= s.tEnd - 1e-6 ? "Replay" : "Play";
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      t += (now - last) / 1000 * parseFloat($("r-rate").value); last = now;
+      if (t >= sc.tEnd) { t = sc.tEnd; playing = false; }
+      render();
+      if (playing) requestAnimationFrame(tick);
+    }
+    function seek(to) { playing = false; t = Math.min(sc.tEnd, Math.max(-LEAD, to)); render(); }
+    playBtn.addEventListener("click", () => {
+      if (playing) { playing = false; render(); return; }
+      if (t >= sc.tEnd - 1e-6) t = -LEAD;
+      playing = true; last = performance.now(); requestAnimationFrame(tick);
+    });
+    $("r-prev").addEventListener("click", () => {
+      const before = sc.events.filter((e) => e.t < t - 1e-6);
+      seek(before.length ? before[before.length - 1].t : -LEAD);
+    });
+    $("r-next").addEventListener("click", () => {
+      const after = sc.events.filter((e) => e.t > t + 1e-6);
+      seek(after.length ? after[0].t : sc.tEnd);
+    });
+    scrub.addEventListener("input", () => seek(parseFloat(scrub.value)));
+    $("r-steps").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button");
+      if (b) seek(sc.events[+b.dataset.i].t);
+    });
+    return { load: load };
+  })();
+
+  /* ---------- model 2: brake versus steer ---------- */
+  buildControls("controls-b", [
+    { legend: "Vehicle", items: [
+      { id: "b-speed", label: "Speed", unit: "km/h", min: 10, max: 200, step: 5, value: 130 },
+      { id: "b-decel", label: "Full braking", unit: "m/s²", min: 5, max: 11, step: 0.5, value: 9 },
+      { id: "b-bdelay", label: "Delay before braking takes effect", unit: "ms", min: 0, max: 1000, step: 50, value: 0 },
+    ]},
+    { legend: "Steering", items: [
+      { id: "b-shift", label: "Sideways movement needed", unit: "m", min: 0.2, max: 3.5, step: 0.1, value: 1 },
+      { id: "b-lat", label: "Lateral acceleration", unit: "m/s²", min: 1, max: 8, step: 0.5, value: 3 },
+      { id: "b-sdelay", label: "Delay before steering takes effect", unit: "ms", min: 0, max: 1000, step: 50, value: 0 },
+      { id: "b-settle", type: "check", label: "Finish the sidestep with no sideways speed", value: false },
+    ]},
+  ]);
+  const BASE_B = { "b-speed": 130, "b-decel": 9, "b-bdelay": 0, "b-shift": 1, "b-lat": 3, "b-sdelay": 0, "b-settle": false };
+  buildPresets("presets-b", [
+    { name: "Just clear the obstacle", values: BASE_B },
+    { name: "Settled sidestep", values: Object.assign({}, BASE_B, { "b-settle": true }) },
+    { name: "Full lane change, 3.5 m", values: Object.assign({}, BASE_B, { "b-shift": 3.5, "b-settle": true }) },
+  ], updateB);
+
+  function updateB() {
+    showOutputs($("form-b"));
+    const p = { decel: num("b-decel"), shift: num("b-shift"), latAccel: num("b-lat"), settle: $("b-settle").checked,
+      brakeDelay: num("b-bdelay") / 1000, steerDelay: num("b-sdelay") / 1000 };
+    const brake = (k) => M.brakeDistance({ speed: M.kmhToMps(k), decel: p.decel, delay: p.brakeDelay });
+    const steer = (k) => M.steerDistance({ speed: M.kmhToMps(k), shift: p.shift, latAccel: p.latAccel, settle: p.settle, delay: p.steerDelay });
+    const kmh = num("b-speed"), b = brake(kmh), s = steer(kmh);
+    const cross = M.mpsToKmh(M.crossoverSpeed(p));
+    $("b-brake").innerHTML = fmt(b) + "<small>m</small>";
+    $("b-steer").innerHTML = fmt(s) + "<small>m</small>";
+    $("b-cross").innerHTML = fmt(cross) + "<small>km/h</small>";
+    $("b-verdict").innerHTML = b > s
+      ? '<span class="pill good">Steering window</span><span>At ' + kmh + " km/h there are <b>" + fmt(b - s) + " m</b>, or " + fmt((b - s) / M.kmhToMps(kmh), 2) + " s, in which the car can no longer stop but can still steer clear.</span>"
+      : '<span class="pill crit">No steering window</span><span>At ' + kmh + " km/h braking can start " + fmt(s - b) + " m later than steering. Braking is the later option.</span>";
+    drawChart("b-chart", {
+      label: "Last point to brake and last point to steer against speed", xMin: 0, xMax: 200, pick: kmh,
+      series: [{ name: "Brake", short: "brake", f: brake }, { name: "Steer", short: "steer", f: steer }],
+    });
+    $("b-speeds").innerHTML = "<tr><th>Speed</th><th>Brake</th><th>Steer</th><th>Steering window</th></tr>" +
+      TABLE_SPEEDS.map((k) => "<tr><td>" + k + " km/h</td><td>" + fmt(brake(k), 1) + " m</td><td>" + fmt(steer(k), 1) + " m</td><td>" + fmt(brake(k) - steer(k), 1) + " m</td></tr>").join("");
+  }
+
+  /* ---------- model 3: child from cover ---------- */
+  buildControls("controls-c", [
+    { legend: "Scene", items: [
+      { id: "c-speed", label: "Car speed", unit: "km/h", min: 10, max: 80, step: 5, value: 60 },
+      { id: "c-ped", label: "Child's speed", unit: "km/h", min: 2, max: 12, step: 0.5, value: 5 },
+      { id: "c-overlap", label: "Overlap: how far in from the car's corner", unit: "%", min: 5, max: 50, step: 5, value: 25 },
+      { id: "c-gap", label: "Parked car's corner to the car's side", unit: "m", min: 0.1, max: 4, step: 0.1, value: 1.4 },
+      { id: "c-stops", type: "check", label: "The child stops on seeing the car", value: false },
+      { id: "c-stopt", label: "Child's reaction time", unit: "s", min: 0.3, max: 2, step: 0.1, value: 0.8 },
+    ]},
+    { legend: "System", items: [
+      { id: "c-fps", label: "Sensor frame rate", unit: "Hz", min: 5, max: 30, step: 1, value: 10 },
+      { id: "c-det", label: "Detections before acting", min: 1, max: 6, step: 1, value: 2 },
+      { id: "c-proc", label: "Processing latency", unit: "ms", min: 0, max: 500, step: 10, value: 100 },
+      { id: "c-bdelay", label: "Brake actuation delay", unit: "ms", min: 0, max: 600, step: 10, value: 300 },
+      { id: "c-sdelay", label: "Steering actuation delay", unit: "ms", min: 0, max: 600, step: 10, value: 200 },
+    ]},
+    { legend: "Response", items: [
+      { id: "c-decel", label: "Braking", unit: "m/s²", min: 5, max: 11, step: 0.5, value: 8.5 },
+      { id: "c-grip", label: "Tyre grip, braking and steering combined", unit: "m/s²", min: 5, max: 11, step: 0.5, value: 10 },
+      { id: "c-lat", label: "Lateral acceleration", unit: "m/s²", min: 1, max: 8, step: 0.5, value: 3 },
+      { id: "c-room", label: "Room to move sideways", unit: "m", min: 0.2, max: 2, step: 0.05, value: 0.75 },
+    ]},
+  ]);
+  const BASE_C = { "c-speed": 60, "c-ped": 5, "c-overlap": 25, "c-gap": 1.4, "c-stops": false, "c-stopt": 0.8,
+    "c-fps": 10, "c-det": 2, "c-proc": 100, "c-bdelay": 300, "c-sdelay": 200, "c-decel": 8.5, "c-grip": 10, "c-lat": 3, "c-room": 0.75 };
+  buildPresets("presets-c", [
+    { name: "25% overlap", values: BASE_C },
+    { name: "The child stops", values: Object.assign({}, BASE_C, { "c-stops": true, "c-stopt": 1 }) },
+    { name: "One frame faster", values: Object.assign({}, BASE_C, { "c-det": 1 }) },
+    { name: "Less warning", values: Object.assign({}, BASE_C, { "c-gap": 1 }) },
+    { name: "Wet road", values: Object.assign({}, BASE_C, { "c-grip": 6 }) },
+  ], updateC);
+  const STRATS = [
+    { name: "No reaction", brake: false, steer: false },
+    { name: "Brake", brake: true, steer: false },
+    { name: "Steer", brake: false, steer: true },
+    { name: "Brake and steer", brake: true, steer: true },
+  ];
+  let strat = 2;
+  function paramsC() {
+    const p = { speed: M.kmhToMps(num("c-speed")), carWidth: 1.9, carLength: 4.6, pedRadius: 0.14,
+      overlap: num("c-overlap") / 100, pedSpeed: M.kmhToMps(num("c-ped")), coverGap: num("c-gap"),
+      framePeriod: 1 / num("c-fps"), processingLatency: num("c-proc") / 1000, detections: num("c-det"),
+      brakeDelay: num("c-bdelay") / 1000, decel: num("c-decel"), steerDelay: num("c-sdelay") / 1000,
+      latAccel: num("c-lat"), room: num("c-room"), gripLimit: num("c-grip") };
+    if ($("c-stops").checked) p.pedStopsAfter = num("c-stopt");
+    return p;
+  }
+  function verdictC(r) {
+    const k = fmt(M.mpsToKmh(r.carSpeed));
+    if (r.kind === "front") return ["crit", "Hit at " + k + " km/h", "The child is in the car's path when the front arrives."];
+    if (r.kind === "side") return ["good", "Front clears", "The car does not hit the child. If the child keeps walking, they reach the side of the car as it passes at " + k + " km/h."];
+    if (r.kind === "stopped") return ["good", "Avoided", "The car stops " + fmt(r.clearance, 1) + " m short of the child's path."];
+    if (r.kind === "beside") return ["good", "Avoided", "The car stops alongside, with " + fmt(r.clearance, 2) + " m between it and the child."];
+    return ["good", "Avoided", "The car passes at " + k + " km/h with " + (isFinite(r.clearance) ? fmt(r.clearance, 2) + " m to spare." : "the child already across.")];
+  }
+  /* Least time in view for which a response avoids the child, found by moving the van's corner. */
+  function timeNeeded(flags, kmh) {
+    const base = Object.assign(paramsC(), flags, { speed: M.kmhToMps(kmh) });
+    const ok = (gap) => { const k = M.simulateCrossing(Object.assign({}, base, { coverGap: gap })).kind; return k !== "front"; };
+    const T = (gap) => (gap + base.overlap * base.carWidth) / base.pedSpeed;
+    let lo = 0, hi = base.pedSpeed * 6;
+    if (ok(lo)) return T(lo);
+    if (!ok(hi)) return NaN;
+    for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (ok(mid)) hi = mid; else lo = mid; }
+    return T(hi);
+  }
+  function updateC() {
+    $("c-stopt").disabled = !$("c-stops").checked;
+    showOutputs($("form-c"));
+    const p = paramsC(), setup = M.crossingSetup(p);
+    $("c-time").innerHTML = fmt(setup.timeToImpact, 2) + "<small>s</small>";
+    $("c-dist").innerHTML = fmt(setup.distance, 1) + "<small>m</small>";
+    const runs = STRATS.map((st, i) => {
+      if (i === 3) { const plan = M.planCrossing(p); return { p: plan.params, r: plan.outcome, fraction: plan.brakeFraction }; }
+      const q = Object.assign({}, p, st); return { p: q, r: M.simulateCrossing(q) };
+    });
+    $("c-table").innerHTML = '<tr><th class="l">Response</th><th class="l">Outcome</th><th class="l">What happens</th></tr>' +
+      runs.map((run, i) => { const v = verdictC(run.r);
+        return '<tr><td class="l"><button type="button" data-s="' + i + '" aria-pressed="' + (i === strat) + '">' + STRATS[i].name +
+          '</button></td><td class="l"><span class="pill ' + v[0] + '">' + v[1] + '</span></td><td class="l">' + v[2] + (run.fraction === undefined || run.fraction === 1 ? "" : run.fraction === 0
+            ? " The system steers and does not brake: braking would give the child time to walk back into its path."
+            : " The system brakes at " + fmt(run.fraction * 100) + "% so the child is not back in its path when it arrives.") + "</td></tr>"; }).join("");
+    const grid = [];
+    for (let k = 10; k <= 80; k += 5) grid.push([timeNeeded(STRATS[1], k), timeNeeded(STRATS[2], k)]);
+    const line = (j) => (kmh) => {
+      const x = (Math.min(80, Math.max(10, kmh)) - 10) / 5, i = Math.min(grid.length - 2, Math.floor(x));
+      return grid[i][j] + (grid[i + 1][j] - grid[i][j]) * (x - i);
+    };
+    drawChart("c-chart", {
+      label: "Time in view needed to avoid the child, against car speed", xMin: 10, xMax: 80, xTick: 10, unit: "s", digits: 2,
+      pick: num("c-speed"), ref: { value: setup.timeToImpact, label: "child in view for " + fmt(setup.timeToImpact, 2) + " s" },
+      series: [{ name: "Brake only", short: "brake", f: line(0) }, { name: "Steer only", short: "steer", f: line(1) }],
+    });
+    $("c-note").textContent = isFinite(grid[0][1])
+      ? "A response works where its line is below the dashed one. The steering line is flat: the time it needs does not depend on speed."
+      : "Steering alone cannot clear the front here: " + fmt(p.overlap * p.carWidth + p.pedRadius, 2) + " m of sideways movement is needed and " + fmt(p.room, 2) + " m is available.";
+    $("k-title").textContent = STRATS[strat].name + ", step by step";
+    replayC.load(runs[strat].p, runs[strat].r);
+  }
+
+  const replayC = (function () {
+    const VW = 1100, PL = 24, PR = 24, LEAD = 0.6, LANE = 3.5;
+    const scrub = $("k-scrub"), playBtn = $("k-play");
+    let sc = null, t = 0, playing = false, last = 0;
+    function load(p, r) {
+      const setup = M.crossingSetup(p), kmh = fmt(M.mpsToKmh(p.speed));
+      const contact = r.kind === "front"; /* only a front impact is drawn as a hit */
+      const tEnd = r.time + (r.kind === "stopped" || r.kind === "beside" ? 1.0 : 0);
+      const todo = p.brake && p.steer ? "braking and steering" : p.brake ? "braking" : p.steer ? "steering" : null;
+      const togo = (at) => fmt(Math.max(0, setup.distance - M.crossingState(p, at).x), 1) + " m to the child's path.";
+      const events = [
+        { t: -LEAD, title: "Approaching at " + kmh + " km/h", text: "The child is walking out from between the parked cars, hidden from the car." },
+        { t: 0, title: "The child appears", text: fmt(setup.distance, 1) + " m ahead. With no reaction, impact in " + fmt(setup.timeToImpact, 2) + " s." },
+        { t: setup.decide, title: todo ? "The system is sure" : "Nothing happens", text: todo
+          ? p.detections + " detection" + (p.detections > 1 ? "s" : "") + " processed. It commands " + todo + ". " + togo(setup.decide)
+          : "A system would be sure by now. This run takes no action." },
+      ];
+      if (p.brake) events.push({ t: setup.brakeAt, title: "Brakes take effect", text: fmt(M.crossingState(p, setup.brakeAt + 0.01).decel, 1) + " m/s². " + togo(setup.brakeAt) });
+      if (p.steer) events.push({ t: setup.steerAt, title: "Steering takes effect", text: "Moving " + fmt(p.room, 2) + " m away from the child." + " " + togo(setup.steerAt) });
+      if (p.pedStopsAfter !== undefined) events.push({ t: p.pedStopsAfter, title: "The child stops", text: "They have seen the car and stand still." });
+      const v = verdictC(r);
+      const shown = events.filter((e) => e.t < tEnd - 1e-6).sort((a, b) => a.t - b.t);
+      shown.push({ t: tEnd, title: v[1], text: v[2] });
+      const xMin = -LEAD * p.speed - p.carLength - 0.5, xMax = setup.distance + p.carLength + 2.5;
+      const edge = p.carWidth / 2 + p.coverGap, yTop = edge + 2.5, yBot = -LANE / 2 - LANE;
+      const k = Math.min((VW - PL - PR) / (xMax - xMin), 34);
+      sc = { p: p, r: r, setup: setup, events: shown, tEnd: tEnd, contact: contact, xMin: xMin, xMax: xMax, edge: edge, yTop: yTop, yBot: yBot, k: k,
+        VH: (yTop - yBot) * k + 28 };
+      playing = false; t = tEnd;
+      scrub.min = -LEAD; scrub.max = tEnd.toFixed(3);
+      $("k-steps").innerHTML = shown.map((e, i) =>
+        '<li><button type="button" data-i="' + i + '"><span class="n">' + (i + 1) + "</span><strong>" + e.title +
+        '<span class="when">' + (e.t < 0 ? "−" : "") + fmt(Math.abs(e.t), 2) + " s</span></strong><span>" + e.text + "</span></button></li>").join("");
+      render();
+    }
+    function render() {
+      const s = sc, p = s.p, k = s.k, line = s.setup.distance;
+      const X = (m) => PL + (m - s.xMin) * k, Y = (y) => 14 + (s.yTop - y) * k;
+      const st = M.crossingState(p, t), hit = s.contact && t >= s.tEnd - 1e-6;
+      let g = '<svg viewBox="0 0 ' + VW + " " + s.VH.toFixed(0) + '" role="img" aria-label="Top view of the car, the parked van and the child">';
+      g += '<rect class="road" x="' + X(s.xMin) + '" y="' + Y(s.edge) + '" width="' + (X(s.xMax) - X(s.xMin)) + '" height="' + (Y(s.yBot) - Y(s.edge)) + '"/>';
+      g += '<line class="dash" x1="' + X(s.xMin) + '" x2="' + X(s.xMax) + '" y1="' + Y(-LANE / 2) + '" y2="' + Y(-LANE / 2) + '"/>';
+      const park = (front, len, wide) => { const from = Math.max(s.xMin, front - len);
+        if (front > from) g += '<rect class="parked" rx="4" x="' + X(from) + '" y="' + Y(s.edge + wide) + '" width="' + (X(front) - X(from)) + '" height="' + wide * k + '"/>'; };
+      park(line - 0.5, 4.3, 1.8);             /* small family car, nearest the child's path */
+      park(line - 0.5 - 4.3 - 1.0, 4.5, 1.85); /* small SUV behind it */
+      park(Math.min(s.xMax, line + 1.0 + 4.3), Math.min(4.3, s.xMax - line - 1.0), 1.8);
+      g += '<line class="obline" x1="' + X(line) + '" x2="' + X(line) + '" y1="' + Y(s.edge + 2.2) + '" y2="' + Y(-p.carWidth / 2 - 1.6) + '"/>';
+      s.events.forEach((e, i) => {
+        if (i === 0 || e.t > t + 1e-6) return;
+        const q = M.crossingState(p, e.t), x = X(q.x), y = Y(-LANE / 2 - 1.5 - (i % 2) * 1.0);
+        g += '<line class="pinline" x1="' + x + '" x2="' + x + '" y1="' + y + '" y2="' + Y(q.carY - p.carWidth / 2) + '"/>';
+        g += '<circle class="pin" r="10" cx="' + x + '" cy="' + y + '"/><text class="pintext" x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + (i + 1) + "</text>";
+      });
+      if (st.x < line) g += '<line class="sight' + (t < 0 ? " blocked" : "") + '" x1="' + X(st.x) + '" y1="' + Y(st.carY) + '" x2="' + X(line) + '" y2="' + Y(st.pedY) + '"/>';
+      g += '<rect class="car' + (hit ? " hit" : "") + '" rx="5" x="' + X(st.x - p.carLength) + '" y="' + Y(st.carY + p.carWidth / 2) + '" width="' + p.carLength * k + '" height="' + p.carWidth * k + '"/>';
+      g += '<circle class="kid' + (t < 0 ? " unseen" : "") + (hit ? " hit" : "") + '" r="' + Math.max(5, p.pedRadius * k) + '" cx="' + X(line) + '" cy="' + Y(st.pedY) + '"/></svg>';
+      $("k-scene").innerHTML = g;
+      $("k-time").textContent = (t < 0 ? "−" : "") + fmt(Math.abs(t), 2) + " s";
+      $("k-speed").textContent = fmt(M.mpsToKmh(st.speed)) + " km/h";
+      $("k-gap").textContent = fmt(Math.max(0, line - st.x), 1) + " m";
+      $("k-shift").textContent = fmt(Math.abs(st.carY), 2) + " m";
+      let now = 0;
+      s.events.forEach((e, i) => { if (e.t <= t + 1e-6) now = i; });
+      $("k-steps").querySelectorAll("li").forEach((li, i) => { li.className = i < now ? "past" : i === now ? "now" : "later"; });
+      scrub.value = t;
+      playBtn.textContent = playing ? "Pause" : t >= s.tEnd - 1e-6 ? "Replay" : "Play";
+    }
+    function tick(now) {
+      if (!playing) return;
+      t += (now - last) / 1000 * parseFloat($("k-rate").value); last = now;
+      if (t >= sc.tEnd) { t = sc.tEnd; playing = false; }
+      render();
+      if (playing) requestAnimationFrame(tick);
+    }
+    function seek(to) { playing = false; t = Math.min(sc.tEnd, Math.max(-LEAD, to)); render(); }
+    playBtn.addEventListener("click", () => {
+      if (playing) { playing = false; render(); return; }
+      if (t >= sc.tEnd - 1e-6) t = -LEAD;
+      playing = true; last = performance.now(); requestAnimationFrame(tick);
+    });
+    $("k-prev").addEventListener("click", () => { const b = sc.events.filter((e) => e.t < t - 1e-6); seek(b.length ? b[b.length - 1].t : -LEAD); });
+    $("k-next").addEventListener("click", () => { const a = sc.events.filter((e) => e.t > t + 1e-6); seek(a.length ? a[0].t : sc.tEnd); });
+    scrub.addEventListener("input", () => seek(parseFloat(scrub.value)));
+    $("k-steps").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) seek(sc.events[+b.dataset.i].t); });
+    return { load: load };
+  })();
+  $("c-table").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { strat = +b.dataset.s; updateC(); } });
+
+  $("form-a").addEventListener("input", () => { clearPreset("presets-a"); updateA(); });
+  $("form-c").addEventListener("input", () => { clearPreset("presets-c"); updateC(); });
+  $("form-b").addEventListener("input", () => { clearPreset("presets-b"); updateB(); });
+  [$("form-a"), $("form-b"), $("form-c")].forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+  updateA(); updateB(); updateC();
+})();
+</script>
+</body>
+</html>
