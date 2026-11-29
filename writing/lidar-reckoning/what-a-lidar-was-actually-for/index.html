@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LiDAR Requirements for Active Safety — Automotive LiDAR: Engineering and Commercialisation | Ryan Matthews</title><meta name="description" content="How braking and steering interventions determine the evidence a sensing system must provide."><meta property="og:title" content="LiDAR Requirements for Active Safety — Automotive LiDAR: Engineering and Commercialisation"><meta property="og:description" content="How braking and steering interventions determine the evidence a sensing system must provide."><meta property="og:type" content="article"><link rel="stylesheet" href="../../../assets/site.css?v=faa9482b90f8"><link rel="stylesheet" href="../../../assets/essay.css?v=6"></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="https://darainer.github.io/">Ryan Matthews</a><nav aria-label="Main navigation" class="navlinks"><a href="https://darainer.github.io/#work">Engineering</a><a href="https://darainer.github.io/#drones">Robotics</a><a href="../../../writing/">Writing</a><a href="../../../models/">Models</a><a href="https://darainer.github.io/#contact">Let’s talk</a></nav></header>
+<main id="main">
+<article>
+<div class="wrap essay-top"><p class="eyebrow"><a href="../">Automotive LiDAR: Engineering and Commercialisation</a> · Part 1 of 5</p><h1>LiDAR Requirements for Active Safety</h1><p class="deck">How braking and steering interventions determine the evidence a sensing system must provide.</p><p class="byline">Ryan Matthews · 18 min read</p></div>
+<div class="wrap"><div class="prose">
+<p>LiDAR's value in a vehicle depends on the function it supports. A sensor intended to improve emergency braking or steering should be assessed against those interventions: the objects it must detect, the space it must resolve, and the confidence required before the vehicle acts. These requirements also provide a useful starting point for understanding the technology's commercial development.</p>
+<p>I spent years working on automated-driving systems before I moved, deliberately, to active safety. At Luminar I was responsible for the active-safety software, and my team built the braking and steering functions for collision avoidance and mitigation. This part explains why I made that move and what I think a LiDAR was for. The numbers in it can be changed in an <a href="/models/collision-frontier/">interactive model</a>.</p>
+<h2 id="the-bottom-rung-was-not-finished">The bottom rung was not finished</h2>
+<p>Active safety was far from done. On the SAE scale, emergency braking sits at Level 0: it is not in control of the vehicle, it is just chiming in.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> And it was far from perfect. It was not avoiding a lot of the accidents you would want an assistant to avoid. Any autonomy was going to rely on being able to do exactly that, so it felt like jumping the gun to call this level complete and move up the ladder.</p>
+<p>There was also evidence that people are bad at supervising a well-functioning automated vehicle. In a Volvo test-track study, 28 percent of drivers still crashed into the obstacle while looking straight at it.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> So the whole Level 2++ idea, the interaction between person and vehicle, is questionable from a safety perspective.</p>
+<p>And the technical problems were not solved. Trying to build autonomy out of handwritten rules was never going to work. The hard-coded logic was not flexible enough to handle the real world. Many organisations tried it anyway, manufacturers and suppliers alike, each building its own walled garden, doing basically the same thing and drawing the same talent out of the market. Meanwhile active safety was not improving as fast as it could have. That attracted me.</p>
+<p>The models are better now. But they are still not being used for the Level 0 and Level 1 functions. Everyone is focused on Level 2++, because that is what customers want and will pay for. Whether it makes the vehicles safer is questionable at best. That tension runs through the whole series.</p>
+<h2 id="stationary-obstacles-and-the-intervention-decision">Stationary obstacles and the intervention decision</h2>
+<p>A stationary vehicle in a highway lane illustrates the problem. In 2021, NHTSA opened an investigation into eleven crashes in which Tesla vehicles approached first-responder scenes with Autopilot or Traffic Aware Cruise Control engaged and subsequently struck vehicles at those scenes.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Separately, AAA's 2022 tests found that the effectiveness of the production AEB systems it evaluated declined as test speed increased.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> These records establish a safety problem; they do not establish a single sensor-level explanation for every crash.</p>
+<p>The same gap appeared again. NHTSA opened an investigation into Ford's BlueCruise in April 2024 after two fatal collisions and upgraded it in January 2025. In both, a Mustang Mach-E travelling at over 70 mph at night with BlueCruise engaged hit a stationary vehicle, and neither the driver nor the car braked. Ford's answer is in NHTSA's file: because of the potential for false detections of stationary objects at long distances, Ford designed its adaptive cruise control “to inhibit any response to reported stationary objects when the subject vehicle's approach speed is at or above 62 mph.”<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></p>
+<p>One engineering difficulty is distinguishing a stationary obstacle in the vehicle's path from surrounding infrastructure. Radar measures range and relative motion, but the ability to resolve stationary objects depends on the sensor's angular resolution and the processing applied to its returns. Suppressing ambiguous stationary returns can reduce false braking while also reducing sensitivity to real hazards. Camera information can help resolve that ambiguity, but the combined system still has to meet the confidence threshold for an intervention. The balance depends on the architecture and its operating conditions.</p>
+<p>I have seen the reason in raw radar data. The radar's classification of a vehicle relies heavily on the micro-Doppler signature of a moving one: there are clear spikes in Doppler velocity around the wheels.<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> You only have that when the vehicle is moving. When it is not, the radar is getting reflections from railings and other metal objects as well, and it is never confident enough to call a stationary vehicle. A motorbike, a pedestrian, a bicycle or a scooter is harder still. And the camera is not going to get the job done if the scene is not lit well enough for the system to be confident about it. The LiDAR does not rely on either.</p>
+<p>In our closed-track work, long-range LiDAR provided useful geometric evidence for the stationary-vehicle case. It helped establish that an obstacle occupied the intended path and supported braking decisions at highway speed. That is an account of the cases we tested, rather than a claim that adding LiDAR resolves every such situation.</p>
+<p>There is also public evidence of the potential benefit. Luminar's 2024 reporting reproduced Swiss Re's assessment that its LiDAR-and-software-equipped test vehicle could avoid up to 25% more collisions than the comparison vehicle without that equipment.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> The assessment was based on controlled scenario testing and risk modelling. It was neither an observed reduction in customer-fleet crashes nor a measurement of the sensor's contribution independently of the accompanying software.</p>
+<p>Swiss Re selected scenarios by collision frequency and severity, then measured system activation and timing. Its scores distinguish avoidance from mitigation through reduced impact speed. The benchmark comparison uses similarly rated vehicles with at least Level 2 ADAS; the two leaders are 2022 models.<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup> This is useful evidence for evaluating a complete intervention system, while the aggregate scores cannot reveal which sensing or control decision produced the benefit. Scenario parameters and individual outcomes would be needed to reproduce that result independently.</p>
+<h2 id="deciding-at-range-warn-wait-brake-late">Deciding at range: warn, wait, brake late</h2>
+<p>The system does not have to be certain at long range. Partial braking is always a good option. Say there is an object at 200 metres. You do not have the confidence to really hit the brakes, but you can flag it: first warn, see what the driver does, then maybe brake partially. That buys time, and the driver is now alert.</p>
+<p>The arithmetic gives a range requirement. At 130 km/h, a chain of one detection to warn, two to brake partially and three to brake fully needs about 96 metres to stop. If the obstacle is detected reliably from 165 metres, the system has about 1.9 seconds, or 67 metres, in which it can warn and watch before it has to brake at all. Earlier detections are not reliable enough to act on, so the clock starts at 165 metres. <a href="#t13-warn-wait-brake-late">Technical note T1.3</a> gives the timings, and the <a href="/models/collision-frontier/#detection-range">first model</a> replays the approach step by step.</p>
+<p>That is why 165 metres on a stationary vehicle is a reasonable target for a sensor built for this function. A vehicle is a bright target. The figure for a small, dark object is a different and much harder requirement, which Part 3 returns to.</p>
+<h2 id="what-direct-geometry-contributes">What direct geometry contributes</h2>
+<p>Cameras, radar and LiDAR provide different observations of the same scene. Cameras capture appearance well, supporting object classification, lane recognition and traffic-signal interpretation. Camera-based depth estimation uses geometry, motion, stereo information or learned relationships. Radar directly measures range and can measure radial velocity; its ability to resolve object boundaries depends on the particular implementation.</p>
+<p>Time-of-flight LiDAR derives range from the travel time of emitted light. Its spatial samples can support a three-dimensional representation of obstacles and road boundaries.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> This is a direct range measurement, although turning returns into a reliable representation still requires calibration, filtering and interpretation. Weather, contamination, reflectivity and occlusion can degrade the observation. An absent return is not sufficient evidence that a space is empty.</p>
+<p>Sensor diversity can therefore be valuable when the additional modality supplies evidence that the existing system lacks. Mobileye's True Redundancy architecture, for example, develops camera sensing separately from a radar-and-LiDAR sensing subsystem before combining their outputs.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> The architectural benefit depends on how independent their failure modes actually are. Several sensors can share a blind spot, an occlusion or a software error.</p>
+<p>The strongest economic argument for camera-based systems is also relevant: large, consistently equipped fleets can provide extensive training and validation data at relatively low hardware cost. That can improve perception substantially. The remaining engineering question is whether the resulting system demonstrates adequate performance and sufficiently low error rates for the intervention being authorised. A measurement's value must be assessed at that system boundary.</p>
+<p>There is also an underrated use of LiDAR: ego motion. Once the car starts to brake heavily, you have usually lost confidence in your camera prediction, because it is hard to stitch the observations together consistently in the vehicle frame when the vehicle is pitching and slowing that quickly. With a LiDAR you have other ways of estimating the pose. That lets you stay confident in your predictions when the vehicle is already in a semi-emergency. It is technically difficult, and I have not seen anyone really nail it.</p>
+<h2 id="the-child-from-cover">The child from cover</h2>
+<p>Take a child coming out from behind a parked car at low overlap. Low overlap means the child is only going to be hit by, say, the front corner of the car, not the centre. There is more uncertainty in this case than in a full-overlap one, because if you predict that the pedestrian will not be in the line of impact, you should not brake.</p>
+<p>We went through a lot of these cases at Luminar. We were able to detect very reliably that this was a child within one or two frames of LiDAR data. At 10 hertz that is one or two hundred milliseconds, and the other sensors have already seen something. The LiDAR is used to confirm: I have seen something too. It is not a hallucination or a shadow. I have a time-of-flight measurement on it.</p>
+<p>Two frames is the absolute minimum. You may even start the braking command at one or two frames and pull it back before the brakes actually go on. Getting that timing right is a big part of the engineering, and one frame more or less changes the outcome. The <a href="/models/collision-frontier/#child-from-cover">third model</a> shows how much.</p>
+<h2 id="sampling-density-and-optical-resolution">Sampling density and optical resolution</h2>
+<p>LiDAR specifications require a distinction between sampling density and optical resolution. Sampling density describes where measurements are taken. Beam divergence helps determine the footprint illuminated by each measurement. Dense sampling alone does not guarantee that a small object can be separated reliably from its background.</p>
+<p>For a simple illustration, assume a quoted full-angle beam divergence and neglect the beam's initial diameter. At 200 metres, a divergence of 1 milliradian produces an approximately 20-centimetre footprint; 0.1 milliradian produces approximately 2 centimetres. These are geometric estimates, not detection guarantees. The actual return also depends on target size, reflectivity, orientation, receiver characteristics and signal processing. <a href="#t12-beam-footprint-and-sampling-interval">Technical note T1.2</a> tabulates the footprint at other ranges and compares it with common sampling intervals.</p>
+<p>A small object may occupy only part of the illuminated footprint, allowing its return to mix with the road or another surface. Additional samples may improve the available evidence, but they do not remove the optical and signal-to-noise limits. This distinction matters when evaluating low road debris, kerbs and narrow obstacles. A specification should connect point spacing and beam characteristics to detection performance for the target and conditions that matter to the vehicle function.</p>
+<p>A tight beam matters for a second reason: lateral position. You want to know whether something is in your lane or the neighbouring one, even when the road is curved. The road surface is dark, but the lane markings are much more reflective, so there is a return from the markings and a return from the object, and the question can be answered directly: is it in our lane, yes or no? With a wide beam the uncertainty at that distance is a fairly large circle. It matters at 60 or 80 metres too, whenever the decision is whether something is in the vehicle's path within tight margins.</p>
+<h2 id="braking-and-steering-impose-different-requirements">Braking and steering impose different requirements</h2>
+<p>There is a point where you physically cannot brake in time to avoid a collision, but you could still avoid it by steering. For a stationary obstacle on a level road, the distance needed to stop is approximately:</p>
+<p><code>d ≈ vτ + v² / (2a)</code></p>
+<p>Here <code>v</code> is the initial speed, <code>τ</code> is the delay before effective braking begins, and <code>a</code> is a constant deceleration. The braking term grows with the square of speed. The distance needed to move sideways by a fixed amount grows only in proportion to speed, because the sidestep takes a roughly fixed time. That fixed time is the whole value of steering.</p>
+<p>At 130 km/h, full braking has to start 72 metres before the obstacle. A one-metre sidestep can still start at 29 metres, or 42 metres if the car is to end the manoeuvre with no sideways speed. <a href="#t11-braking-and-steering-distances">Technical note T1.1</a> gives the figures at four speeds, and the <a href="/models/collision-frontier/#brake-or-steer">second model</a> lets you change every assumption.</p>
+<p>Those figures hold the steering to 3 m/s² of lateral acceleration. Five is a pretty uncontrollable intervention. Three is the most the UN steering regulation allows a lane-keeping system to use in a passenger car.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> The regulation sets no figure for emergency steering, which it limits in other ways: the car must stay within its lane, or move no more than 0.75 metres sideways where there are no markings. A human at the maximum can probably reach six. I use three because it is the established benchmark for a steering intervention the driver can still control, and so the one we would design to.</p>
+<p>Steering is therefore a very good way of avoiding low-overlap collisions, where you are uncertain whether braking is necessary at all. To brake, you would have to react very early, and in a lot of real cases the pedestrian pulls back. You want to react as late as possible. With steering you can keep watching, maybe slow a little, without a full emergency brake. If the child keeps walking and reaches the side of the car, that is still far better than a frontal impact. Braking and steering share the tyres' grip, so the two have to be planned together; done properly, braking and steering together never avoids fewer collisions than steering alone.</p>
+<p>This was well understood by the manufacturers, especially Volvo, whose production cars have had steering support for avoiding an obstacle and for oncoming traffic, within limited speed ranges, since 2017.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> What held people back was confidence in the sensing data, because the consequence of an error is high: the system is taking the steering away from the driver, and the intervention could itself cause an accident. In functional-safety terms that is ASIL C at least, possibly ASIL D, in my judgement.</p>
+<p>The sensing requirement expands accordingly. Braking primarily requires evidence of an obstacle along the current path. An evasive steering intervention also requires a sufficiently complete assessment of the proposed path: adjacent traffic, barriers, kerbs, road edges and objects outside the original lane. The system must account for movement into that space during the manoeuvre, as well as uncertainty about what it has not observed.</p>
+<p>This was central to my interest in LiDAR for active safety. Direct geometry can strengthen the evidence used to assess an escape corridor. It does not establish that steering is always preferable to braking, or that a point cloud alone makes a steering intervention safe.</p>
+<h2 id="bounding-the-intervention">Bounding the intervention</h2>
+<p>A useful architecture separates prediction from the constraints on action. Learned models can estimate object behaviour and propose trajectories. A dynamics-based layer can evaluate those trajectories against steering limits, vehicle dimensions and assumptions about available friction. Geometric sensing can contribute evidence about occupancy along the candidate path.</p>
+<p>The result is a conditional safety check. A deterministic calculation remains dependent on its inputs and assumptions: underestimated uncertainty in friction or an unobserved obstacle can invalidate its conclusion. The purpose of the separation is to make those dependencies explicit and testable.</p>
+<p>Driver interaction belongs within the same design. UN Regulation No. 79 includes requirements for advanced driver-assistance steering systems and driver override.<sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup> Within the applicable framework, an intervention needs defined authority, a clear operating envelope and a predictable response to driver input. Vehicle-dynamics limits and driver controllability both constrain what an emergency steering function can reasonably attempt.</p>
+<h2 id="which-lidar-do-you-build">Which LiDAR do you build?</h2>
+<p>These considerations lead to a specific requirements argument. Detecting small, dark debris far ahead for automated motorway driving is a demanding mission. Supporting a bounded active-safety function may justify a different balance of range, resolution, field of view and cost. Both require rigorous validation, but they need not require the same sensor.</p>
+<p>A vehicle is a bright target. You could do the stationary-vehicle case with a 905-nanometre LiDAR or even a flash LiDAR, which is significantly cheaper to produce than a 1550-nanometre one. The 1550 buys something different: more permitted laser power and, with a tight beam, more energy on a small target at long distance.<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> I think this was one of the main advantages Luminar had. At really long distances I think we were basically unmatched. But it is more expensive and more difficult to manufacture. So that was the tension: which LiDAR do we want to build?</p>
+<p>Both are possible. I can see a world with both. The premium one is for the high-speed, small-object problem, and for trucks, where you want massive range and price is less of an issue. The lower-cost one goes on any vehicle as an active-safety feature, and it would save a lot of lives.</p>
+<p>That is where the insurance argument comes in, because that may be where a significant part of the value is captured. It is not necessarily a matter of getting the customer to pay for the sensor. It is having fewer accidents and fewer injuries, at a level that is statistically significant. The Swiss Re work described above was an attempt to quantify exactly that.</p>
+<p>My concern is that ambitious autonomy programmes too often became the reference point for judging LiDAR's usefulness more broadly. A narrower safety application could provide a viable production entry point if its benefit, limits and economics were demonstrated.</p>
+<h2 id="in-summary-autonomy-is-a-systems-problem-with-many-constraining-factors">In summary: autonomy is a systems problem with many constraining factors</h2>
+<p>There are a lot of unsolved cases in active safety, and they have to be solved before full autonomy is possible. The timing is critical. Tens of milliseconds matter, both for reacting properly and for not producing false activations, so the function has to be tightly coupled to the hardware. This is not a software problem only. It is a systems problem, in how the software, the sensor and the vehicle interact, and it is not so different from what robotics and unmanned aircraft face now. The history of radar and camera adoption shows how earlier sensors got through it, which Part 2 examines.</p>
+<p class="nextpart"><a href="../nobody-said-radar-had-failed/"><span class="num">NEXT · PART 2</span><strong>How Automotive Sensors Reach Series Production</strong><span class="deckline">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</span></a></p>
+<h2 id="technical-notes">Technical notes</h2>
+<h3 id="t11-braking-and-steering-distances">T1.1 Braking and steering distances</h3>
+<p>The table gives the distance before a stationary obstacle at which each manoeuvre has to begin. It is computed with the repository's physics package, the same code that runs the <a href="/models/collision-frontier/#brake-or-steer">interactive model</a>.</p>
+<p>Assumptions: full braking at 9 m/s²; lateral acceleration 3 m/s²; a 1.0 m sideways shift; no delay for either manoeuvre, so the figures compare the physics alone. "Passing" means the car is still moving sideways as it passes the obstacle. "Settled" means it accelerates sideways for half the shift and decelerates for the other half, so it can stay in the space it moved into. All values are illustrative, not programme data.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Speed</th>
+<th style="text-align: right;">Brake to a stop</th>
+<th style="text-align: right;">Steer 1.0 m, passing</th>
+<th style="text-align: right;">Steer 1.0 m, settled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50 km/h</td>
+<td style="text-align: right;">10.7 m</td>
+<td style="text-align: right;">11.3 m</td>
+<td style="text-align: right;">16.0 m</td>
+</tr>
+<tr>
+<td style="text-align: right;">80 km/h</td>
+<td style="text-align: right;">27.4 m</td>
+<td style="text-align: right;">18.1 m</td>
+<td style="text-align: right;">25.7 m</td>
+</tr>
+<tr>
+<td style="text-align: right;">100 km/h</td>
+<td style="text-align: right;">42.9 m</td>
+<td style="text-align: right;">22.7 m</td>
+<td style="text-align: right;">32.1 m</td>
+</tr>
+<tr>
+<td style="text-align: right;">130 km/h</td>
+<td style="text-align: right;">72.4 m</td>
+<td style="text-align: right;">29.5 m</td>
+<td style="text-align: right;">41.7 m</td>
+</tr>
+</tbody>
+</table>
+<p>Steering can start later than braking above about 53 km/h for the passing case and above about 75 km/h for the settled one. Below that, braking needs less distance. The steering advantage is a high-speed phenomenon.</p>
+<p>Limits of the model: real steering builds lateral acceleration through a jerk-limited ramp, which lengthens the steering distance. Gradient, changing friction and stability control are excluded. Adding actuation delays moves both columns; the model page has sliders for them.</p>
+<h3 id="t12-beam-footprint-and-sampling-interval">T1.2 Beam footprint and sampling interval</h3>
+<p>Footprint width for a full-angle divergence, neglecting the beam's initial diameter:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Divergence</th>
+<th style="text-align: right;">50 m</th>
+<th style="text-align: right;">100 m</th>
+<th style="text-align: right;">150 m</th>
+<th style="text-align: right;">200 m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.0 mrad</td>
+<td style="text-align: right;">5.0 cm</td>
+<td style="text-align: right;">10.0 cm</td>
+<td style="text-align: right;">15.0 cm</td>
+<td style="text-align: right;">20.0 cm</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5 mrad</td>
+<td style="text-align: right;">2.5 cm</td>
+<td style="text-align: right;">5.0 cm</td>
+<td style="text-align: right;">7.5 cm</td>
+<td style="text-align: right;">10.0 cm</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.1 mrad</td>
+<td style="text-align: right;">0.5 cm</td>
+<td style="text-align: right;">1.0 cm</td>
+<td style="text-align: right;">1.5 cm</td>
+<td style="text-align: right;">2.0 cm</td>
+</tr>
+</tbody>
+</table>
+<p>For comparison, an angular sampling interval of 0.05° (0.87 mrad) places neighbouring samples about 13 cm apart at 150 m, and 0.1° (1.75 mrad) about 26 cm apart. A datasheet usually states the sampling interval. The divergence, and therefore the footprint, is often not stated. Both are needed to judge whether a 15–20 cm object can be separated from the road surface around it.</p>
+<h3 id="t13-warn-wait-brake-late">T1.3 Warn, wait, brake late</h3>
+<p>Timings: sensor at 10 Hz; 100 ms processing latency; 300 ms for the brakes to build pressure; warning after one detection, partial braking at 4 m/s² after two, full braking at 9 m/s² after three. From 130 km/h this chain stops the car in 96 m and 4.7 s.</p>
+<p>With reliable detection from 165 m and a 2 m gap left to the obstacle at standstill, the braking stages can be held back by 1.85 s, or 67 m of travel, and the car still stops short. The warning is not held back.</p>
+<p>The same chain, started without any waiting at a shorter confirmation distance, gives these impact speeds at 130 km/h:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Confirmation distance</th>
+<th style="text-align: right;">Impact speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">40 m</td>
+<td style="text-align: right;">114 km/h</td>
+</tr>
+<tr>
+<td style="text-align: right;">60 m</td>
+<td style="text-align: right;">92 km/h</td>
+</tr>
+<tr>
+<td style="text-align: right;">80 m</td>
+<td style="text-align: right;">61 km/h</td>
+</tr>
+<tr>
+<td style="text-align: right;">96 m</td>
+<td style="text-align: right;">0 (stops)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="claims-and-evidence">Claims and evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Category</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AEB is a Level 0 function; drivers supervise automation poorly</td>
+<td>Public record</td>
+<td><sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup>, <sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup></td>
+</tr>
+<tr>
+<td>NHTSA investigated crashes into first-responder scenes with driver assistance engaged; AEB effectiveness fell with speed in AAA tests</td>
+<td>Public record</td>
+<td><sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup>, <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></td>
+</tr>
+<tr>
+<td>Two fatal BlueCruise collisions with stationary vehicles at night; Ford inhibited response to stationary objects at or above 62 mph approach speed</td>
+<td>Public record</td>
+<td><sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup></td>
+</tr>
+<tr>
+<td>Radar classification leans on the micro-Doppler signature of moving wheels</td>
+<td>Author testimony and engineering interpretation</td>
+<td><sup id="fnref2:10"><a class="footnote-ref" href="#fn:10">10</a></sup>; not a finding about any specific crash</td>
+</tr>
+<tr>
+<td>LiDAR provided useful geometric evidence in the author's closed-track stationary-vehicle tests; a child was confirmed in one or two frames</td>
+<td>Author testimony</td>
+<td>Bounded to the cases tested</td>
+</tr>
+<tr>
+<td>Swiss Re estimated up to 25% more collisions avoided with the LiDAR-and-software system</td>
+<td>Public record (controlled tests and modelling)</td>
+<td><sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup>; not an observed fleet outcome</td>
+</tr>
+<tr>
+<td>96 m to stop from 130 km/h with staged braking; 165 m leaves 1.9 s to warn and watch</td>
+<td>Illustrative calculation</td>
+<td>T1.3, with stated assumptions</td>
+</tr>
+<tr>
+<td>Braking distance grows with the square of speed; steering preserves options later at high speed</td>
+<td>Illustrative calculation</td>
+<td>T1.1, with stated assumptions</td>
+</tr>
+<tr>
+<td>3 m/s² lateral acceleration as the design limit</td>
+<td>Public regulation and author's judgement</td>
+<td><sup id="fnref3:6"><a class="footnote-ref" href="#fn:6">6</a></sup>: the regulation's limit for lane keeping; using it for emergency steering is the author's design choice</td>
+</tr>
+<tr>
+<td>Point density is not optical resolution</td>
+<td>Illustrative calculation</td>
+<td>T1.2; geometric estimate only</td>
+</tr>
+<tr>
+<td>At long range Luminar's sensor was unmatched</td>
+<td>Author's opinion</td>
+<td>Stated as such</td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://static.nhtsa.gov/odi/inv/2021/INOA-PE21020-1893.PDF">NHTSA Office of Defects Investigation, PE21-020 opening resume, 13 August 2021</a> <span class="src-host">static.nhtsa.gov</span>&#160;<a class="footnote-backref" href="#fnref:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Back to text">↩</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://newsroom.aaa.com/2022/09/braking-bad-automatic-emergency-braking-absent-when-you-need-it-most/">AAA, results of its 2022 automatic emergency braking tests, 22 September 2022</a> <span class="src-host">newsroom.aaa.com</span>&#160;<a class="footnote-backref" href="#fnref:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:2" title="Back to text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>Luminar, <a href="https://www.sec.gov/Archives/edgar/data/1758057/000162828024046891/exhibit992toform111224xq.htm">Q3 2024 business update</a>, slide 16, reproducing Swiss Re's April 2024 assessment. Swiss Re's two-page report, <a href="https://manuals.plus/m/7fbe97ec7bf1af547592b5d376d66e89c7941c8cc8a221981d2c52c496b59970">Swiss Re risk-based testing of Luminar's LiDAR and software driving system</a>, April 2024, is available as a mirror's text extraction: page 1 describes the method; page 2, Table 1, gives the relative scores. Contemporary coverage in <a href="https://www.reinsurancene.ws/swiss-re-completes-milestone-in-safety-performance-assessment-of-luminars-lidar-software-driving-system/">Reinsurance News, 26 April 2024</a>, corroborates the same-vehicle comparison and closed-facility tests. These are controlled-test and model-based results.&#160;<a class="footnote-backref" href="#fnref:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:3" title="Back to text">↩</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://arxiv.org/abs/2004.08467">Y. Li and J. Ibanez-Guzman, “Lidar for Autonomous Driving: The Principles, Challenges, and Trends for Automotive Lidar and Perception Systems”</a> <span class="src-host">arxiv.org</span>&#160;<a class="footnote-backref" href="#fnref:4" title="Back to text">↩</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://www.mobileye.com/technology/true-redundancy/">Mobileye, “True Redundancy,” description of the company's sensing architecture</a> <span class="src-host">mobileye.com</span>&#160;<a class="footnote-backref" href="#fnref:5" title="Back to text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>UN Regulation No. 79, consolidated text published in the Official Journal of the European Union in January 2025, including driver override and steering-function requirements: https://eur-lex.europa.eu/eli/reg/2025/3/oj Paragraph 5.6.2.1.3 limits the specified lateral acceleration of a lane-keeping function to 3 m/s² for categories M1 and N1; paragraph 5.1.6.2 defines the emergency steering function, including the 0.75 m lateral offset.&#160;<a class="footnote-backref" href="#fnref:6" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:6" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:6" title="Back to text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>SAE International, <a href="https://www.sae.org/standards/content/j3016_202104/">J3016, Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles</a>, April 2021. SAE's <a href="https://media.whichcar.com.au/uploads/2022/03/781682df-sae-j3016-visual-chart_5.3.21.pdf">Levels of Driving Automation chart</a> lists automatic emergency braking as an example Level 0 feature, “limited to providing warnings and momentary assistance”.&#160;<a class="footnote-backref" href="#fnref:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:7" title="Back to text">↩</a></p>
+</li>
+<li id="fn:8">
+<p>Victor, T. W. et al., <a href="https://journals.sagepub.com/doi/10.1177/0018720818788164">Automation Expectation Mismatch: Incorrect Prediction Despite Eyes on Threat and Hands on Wheel</a>, <em>Human Factors</em> 60(8), 2018, pp. 1095–1116. The abstract reports 28% (21 of 76).&#160;<a class="footnote-backref" href="#fnref:8" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:8" title="Back to text">↩</a></p>
+</li>
+<li id="fn:9">
+<p>NHTSA Office of Defects Investigation, <a href="https://static.nhtsa.gov/odi/inv/2025/INOA-EA25001-10004.pdf">EA25001 opening resume, “Collisions Involving Ford BlueCruise”</a>, 17 January 2025.&#160;<a class="footnote-backref" href="#fnref:9" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:9" title="Back to text">↩</a></p>
+</li>
+<li id="fn:10">
+<p>For the wheel signature, see Zhang et al., <a href="https://www.radioeng.cz/fulltexts/2021/21_04_0719_0728.pdf">A Matching Pursuit-Based Vehicle Wheel Parameter Extraction Method from Micro-Doppler Radar Signal</a>, <em>Radioengineering</em> 30(4), December 2021: micro-Doppler effects of moving vehicles “are mainly induced by the rotation of wheels”. On stationary objects, Robert Bosch GmbH, <a href="https://patents.google.com/patent/US9085236B2/en">US Patent 9,085,236, Adaptive cruise control with stationary object recognition</a>, 2015, notes that radar-based cruise control “cannot accurately distinguish between vehicles and infrastructure such as poles, signs, or bridges”.&#160;<a class="footnote-backref" href="#fnref:10" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:10" title="Back to text">↩</a></p>
+</li>
+<li id="fn:11">
+<p>Volvo Cars, <a href="https://www.multivu.com/players/uk/8050851-volvo-cars-xc60-suv-automatically-steer/">Volvo Cars' new XC60 SUV will automatically steer you out of trouble</a>, 2017: City Safety steering support is active between 50 and 100 km/h, and Oncoming Lane Mitigation between 60 and 140 km/h.&#160;<a class="footnote-backref" href="#fnref:11" title="Back to text">↩</a></p>
+</li>
+<li id="fn:12">
+<p>Li and Ibanez-Guzman, cited above: “The maximum power permitted by eye-safety standard for 1550nm laser is higher than the lasers in 850-950nm, which means a larger range could be achieved”, at the cost of InGaAs detectors. Jeff Hecht, <a href="https://laserfocusworld.com/blogs/article/14040682/safety-questions-raised-about-1550-nm-lidar">Safety questions raised about 1550 nm lidar</a>, Laser Focus World, 25 September 2019, explains the mechanism and notes that 1550 nm is not safe at any power.&#160;<a class="footnote-backref" href="#fnref:12" title="Back to text">↩</a></p>
+</li>
+</ol>
+</div>
+</div></div>
+</article>
+<section class="series" aria-label="Automotive LiDAR: Engineering and Commercialisation series"><div class="wrap section"><nav class="pager" aria-label="Previous and next"><a class="next" href="../nobody-said-radar-had-failed/"><span class="num">PART 2 →</span><strong>How Automotive Sensors Reach Series Production</strong></a></nav><span class="eyebrow">Automotive LiDAR: Engineering and Commercialisation · 5 parts</span><ol class="partlist"><li><a href="../what-a-lidar-was-actually-for/" aria-current="page"><span class="num">PART 1</span><span><strong>LiDAR Requirements for Active Safety</strong><span class="deckline">How braking and steering interventions determine the evidence a sensing system must provide.</span></span><span class="mins">18 min</span></a></li><li><a href="../nobody-said-radar-had-failed/"><span class="num">PART 2</span><span><strong>How Automotive Sensors Reach Series Production</strong><span class="deckline">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</span></span><span class="mins">15 min</span></a></li><li><a href="../a-cheap-lidar-loses-money-too/"><span class="num">PART 3</span><span><strong>Development Costs and Automotive LiDAR Procurement</strong><span class="deckline">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</span></span><span class="mins">14 min</span></a></li><li><a href="../the-counterfactual-ran-in-china/"><span class="num">PART 4</span><span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong><span class="deckline">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</span></span><span class="mins">13 min</span></a></li><li><a href="../volume-is-the-business-model/"><span class="num">PART 5</span><span><strong>Fleet Scale, Safety Evidence and Regulation</strong><span class="deckline">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</span></span><span class="mins">16 min</span></a></li></ol></div></section>
+</main>
+<footer class="wrap foot"><span>Ryan Matthews · Engineering, autonomy & robotics · Views are my own.</span><div class="footlinks"><a href="https://www.linkedin.com/in/ryan-j-matthews/">LinkedIn</a><a href="https://github.com/Darainer">GitHub</a><a href="https://github.com/Darainer/CV_Ryan_Matthews/blob/main/Ryan_Matthews_CV.pdf">CV</a></div></footer>
+</body></html>

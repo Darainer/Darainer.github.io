@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manufacturing Scale in China&#x27;s LiDAR Industry — Automotive LiDAR: Engineering and Commercialisation | Ryan Matthews</title><meta name="description" content="China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development."><meta property="og:title" content="Manufacturing Scale in China&#x27;s LiDAR Industry — Automotive LiDAR: Engineering and Commercialisation"><meta property="og:description" content="China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development."><meta property="og:type" content="article"><link rel="stylesheet" href="../../../assets/site.css?v=faa9482b90f8"><link rel="stylesheet" href="../../../assets/essay.css?v=6"></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="https://darainer.github.io/">Ryan Matthews</a><nav aria-label="Main navigation" class="navlinks"><a href="https://darainer.github.io/#work">Engineering</a><a href="https://darainer.github.io/#drones">Robotics</a><a href="../../../writing/">Writing</a><a href="../../../models/">Models</a><a href="https://darainer.github.io/#contact">Let’s talk</a></nav></header>
+<main id="main">
+<article>
+<div class="wrap essay-top"><p class="eyebrow"><a href="../">Automotive LiDAR: Engineering and Commercialisation</a> · Part 4 of 5</p><h1>Manufacturing Scale in China&#x27;s LiDAR Industry</h1><p class="deck">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</p><p class="byline">Ryan Matthews · 13 min read</p></div>
+<div class="wrap"><div class="prose">
+<p>China's LiDAR industry provides evidence that automotive sensors can reach substantial production volumes while their performance continues to improve. It also provides a useful comparison for the commercial structure discussed in Part 3. The comparison concerns manufacturing and product development: shipment figures alone cannot establish how much LiDAR improves road safety, or whether a particular sensor meets a particular driving function's requirements.</p>
+<p>In its unaudited 2025 results, Hesai reported 1.62 million LiDAR shipments, including 1.38 million ADAS units and approximately 239,000 robotics units. It reported revenue of RMB 3.03 billion, a 41.8% gross margin and positive operating and net income.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> RoboSense reported approximately 912,000 units sold in the same year, including approximately 303,000 for robotics, and its first profitable quarter in the fourth quarter.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> These are company-reported results, but they establish a materially different scale from a small number of premium vehicle programmes.</p>
+<p>Dated 2026 updates show that production continued to grow. Hesai reported 1,099,998 shipments in the first half of 2026, including 839,345 ADAS units and 260,653 robotics units.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> RoboSense reported 1,314,800 units sold in the first nine months of 2026, comprising 887,000 ADAS units and 427,800 robotics units.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> These periods differ and should not be used to rank the suppliers directly. The updates establish continuing volume; they do not turn the 2025 financial measures into current product margins or establish full-year 2026 profitability.</p>
+<p>The figures support a limited but consequential conclusion: selected LiDAR architectures have reached million-unit annual production for automotive use. They do not establish that every architecture can achieve comparable costs, that all suppliers are profitable, or that production economics transfer unchanged between regions. They do make an industry-wide claim that LiDAR cannot be manufactured at scale difficult to sustain.</p>
+<h2 id="how-it-looked-from-outside-china">How it looked from outside China</h2>
+<p>When Western engineers looked at the Chinese sensors in teardowns, the general feeling was that there was no way to make a profit on them. It looked as if they were being sold at a loss, or at break-even, to capture the market over time. At the time that may have been true: Hesai reported net losses for years before its 2025 profit.<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> The scale it has since reached supports the argument of Part 3. You need the scale, and once you have it there is a business at the end.</p>
+<p>Hesai was probably the most aggressive in selling into Europe. Its sensors were cheap, the company was a tough competitor, and the products were not bad. On point density they were very good on paper, and many requirements were written against the nominal figures on a datasheet: how many scan lines per unit of time a sensor could deliver. So they compared well in a tender, even with a wider beam. The biggest obstacle was that they were Chinese. Sourcing from China was always a major topic, and it still is.</p>
+<p>They were underestimated. The first versions were not great, and many Chinese suppliers made architectural choices very similar to the Western designs. But they were iterating and learning, and the sensors improved quickly.</p>
+<h2 id="product-generations-and-measurement-conditions">Product generations and measurement conditions</h2>
+<p>Hesai's ATX illustrates why the production record must be separated from the latest specification. In a March 2026 announcement, Hesai said the original ATX had entered large-scale production in the first quarter of 2025 and passed one million cumulative deliveries. The same announcement described a revised ATX, introduced the previous November, with more than four million units of orders and production deliveries expected from April 2026.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> Cumulative shipments, orders and a planned production date are three different measures. None should be substituted for another.</p>
+<p>The product name also covers different configurations. Hesai's January 2026 ATX manual describes an ATX_S01 configuration with 116 channels and a specified range of 200 m at 10% reflectivity.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> The current ATX product page describes support for up to 256 channels, 230 m at 10% reflectivity, a maximum single-return point rate of 3.84 million per second and finest angular sampling of 0.08° horizontally by 0.05° vertically.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> Those later specifications should not be assigned retrospectively to the units shipped during 2025. Nor does the manual establish that every earlier customer configuration was identical. <a href="#t42-atx-configurations-and-volumes">Technical note T4.2</a> sets the two configurations and the dated volume measures side by side.</p>
+<p>This sequence is consistent with a supplier developing a common product family while expanding production. It does not, by itself, prove that revenue from the first generation financed the second or that manufacturing learning caused each improvement. Those are plausible mechanisms, but the public material does not isolate their contributions from new capital, additional engineering expenditure or changes in component design.</p>
+<p>The specifications also require engineering context. A range stated at 10% reflectivity describes a defined target condition. It is not a guarantee for any dark object at that distance. Target size, orientation, atmospheric attenuation, contamination, detection thresholds and optical footprint all affect the return. Under a simplified diffuse-target model in which received power is proportional to reflectivity divided by range squared, reducing reflectivity from 10% to 5% reduces the equivalent range to about 71%. That calculation is an illustration under fixed assumptions, not a universal conversion between datasheet range and road performance. <a href="#t41-reflectivity-and-equivalent-range">Technical note T4.1</a> applies it to both ATX range figures.</p>
+<p>Angular sampling presents a related limitation. At 150 m, an interval of 0.05° corresponds to approximately 13 cm. Optical beam divergence may produce a footprint wider than that spacing, and an object may occupy only part of the illuminated area. Dense samples therefore do not establish reliable detection or separation of small objects. Qualification needs target-level detection results across the intended operating conditions, including missed detections and false returns. A higher point rate is useful information, but it is only one input to that assessment.</p>
+<p>This is how I read such a datasheet. A 10% target is not the edge case; a 5% target is the more realistic one, and it is much harder to hit. The beam is not the same size at distance either: the footprint balloons, and you no longer know how big the object is. And it matters how many returns you get. If the raw point cloud at 200 metres contains one isolated point, there is nothing to run perception on. Being usable at that distance on small targets is another thing completely.</p>
+<h2 id="what-they-built-for">What they built for</h2>
+<p>What did the Chinese suppliers accept as good enough? All of it: validation depth, lifetime, range and reflectivity. The sensors were simply not as good on those measures. But the Chinese market was not focused on the long-range cases, because the driving conditions are different. Debris at 200 metres on an open motorway was never the use case. The roads are full, and the concern is negotiating dense, complex traffic. So they concentrated on field of view, on fusing the sensors, and on giving the vehicle the best environmental model they could. My understanding, which I heard many times, is that LiDAR was very useful in getting assistance systems to perform in those conditions.</p>
+<p>That points to what a 905-nanometre sensor can do. I think such sensors can handle many of the active-safety cases, the ones that do not need extreme range. The stationary vehicle at night from Part 1 is a bright target. The child from cover is close. Had Western programmes focused on those cases, they would have made different architectural choices. By over-indexing on the requirements for unrestricted-speed motorway autonomy, they ended up with architectures that could not reach the price point and were over-dimensioned for the uses that had much more to do with safety.</p>
+<h2 id="how-common-products-support-industrial-learning">How common products support industrial learning</h2>
+<p>The commercial significance of a common sensor family is that several programmes can contribute to shared development and manufacturing assets. Repeated production can expose calibration variation, assembly defects and yield losses that are difficult to characterise in prototypes. A sustained demand base can justify investment in custom silicon, automated alignment, test equipment and supplier capacity. Field returns can then inform subsequent design revisions.</p>
+<p>These effects depend on actual commonality. Several million projected orders do not necessarily correspond to one interchangeable part number, one qualification campaign or one uniform manufacturing process. Customer-specific packaging, firmware and validation can preserve substantial programme costs. Nevertheless, a product family purchased by multiple manufacturers offers a stronger basis for sharing those costs than isolated designs with limited take rates.</p>
+<p>Manufacturing is the skill here. This is a difficult, complex manufacturing problem, and at present the Chinese suppliers can do it. Outside China I do not think anyone is producing LiDAR at that scale: Valeo has been in series production since 2017 and reports more than 150,000 units in total, against more than a million a year.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> That is a capability gap, because it cannot be closed quickly. It has to be built up over years.</p>
+<p>The point to underline is volume. There was never real volume at any Western manufacturer. In China there were more programmes, and more substantial ones, that put LiDAR on the car. That is a forcing function to learn and iterate on the manufacturing, and it recovers much more of the development cost.</p>
+<p>Application choice also influences whether that production base can develop. A sensor for a supervised urban assistance function may prioritise field of view, integration cost and performance at short and medium distances. A sensor intended to support automated driving at motorway speeds may require more demanding long-range performance and different redundancy provisions. Both applications need defensible safety cases, but they need not begin with identical hardware requirements.</p>
+<p>My interpretation is that the Chinese experience supports a broader range of initial applications than many Western autonomy programmes pursued. A defined assistance function can justify a useful sensor while more demanding products continue in development. This is a possible route to shared industrial capacity, provided the initial function is supported by appropriate validation and limitations.</p>
+<p>Adjacent markets offer another source of demand. The robotics shipments in Hesai's and RoboSense's results are large enough to matter commercially.<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup> Robotics and automotive products may share component expertise, semiconductor development or manufacturing equipment. They also face different environmental, reliability and qualification requirements. The amount of transferable learning must be assessed within each product family; robotics volume should not be treated as equivalent automotive qualification experience.</p>
+<h2 id="what-the-comparison-can-establish">What the comparison can establish</h2>
+<p>The financial results strengthen the production argument without resolving all questions about competitiveness. Hesai's reported gross margin is a company-level measure across products and services, rather than a margin for the ATX or an individual automotive contract.<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> It cannot establish the bill of materials, pricing policy or profitability of any particular sensor. Equally, a profitable quarter at RoboSense should not be represented as proof of full-year profitability.<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Differences in domestic demand, industrial policy, financing, supplier concentration and operating costs remain relevant. The evidence here does not quantify their respective effects. It would be unjustified to conclude that a Western supplier could have reproduced the same outcome simply by adopting the same roadmap. The narrower inference is that volume production and continuing technical improvement can coexist; the most demanding future specification need not be the starting point for every commercially useful application.</p>
+<p>I do not want to compare the Western suppliers with the Chinese ones directly. They had different starting conditions and different customer relationships, and I assume the Chinese suppliers had financial backing that let them endure much longer. Nor can I say whether more LiDAR on the road has made cars safer there. I would expect so, but I have no data to support it.</p>
+<p>The comparison now extends to European sourcing. In May 2026, Hesai announced that it was a strategic LiDAR partner and confirmed supplier for Mercedes-Benz programmes enabling Level 3 autonomy in Europe and China.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> This is evidence of a supplier selection, not a delivered fleet or a demonstrated safety outcome. It nevertheless shows that procurement decisions do not divide neatly into Chinese and Western technical requirements.</p>
+<p>After all the work done with Western suppliers, it is striking that a European manufacturer's Level 3 programme now buys from Hesai. I do not see a Western supplier operating at that scale today.</p>
+<p>Geopolitical considerations remain part of that sourcing context. On 18 August 2026, the D.C. Circuit found procedural deficiencies in the US Department of Defense's 2024 designation of Hesai as a Chinese military company and remanded without vacating that designation; the opinion also records Hesai's inclusion on the June 2026 list.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> That decision illustrates the relevance of legal and administrative proceedings to supplier risk, separately from the performance and manufacturing evidence.</p>
+<p>The Chinese experience supports an industrial lesson rather than a universal prescription. Common products, multiple sources of demand and successive production generations can create conditions for lower cost and further development. Western programmes faced different constraints, but those constraints deserve analysis as commercial and institutional choices alongside technical limitations. Whether a larger installed base also improves system quality and substantiates safety claims depends on how fleet evidence is collected and used. Part 5 examines that distinction.</p>
+<h2 id="has-the-west-done-this-before">Has the West done this before?</h2>
+<p>It has. Automotive radar is the historical example: Bosch took thirteen years to build its first million radar sensors and thirteen months to build the second million, and radar is now a cheap and effective sensor on ordinary cars.<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> Starlink is a recent one. SpaceX's factory in Texas built more than a million user terminals, each a phased-array antenna, in about its first ten months,<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> and the company sold terminals at a loss for years before it said in 2023 that it no longer did.<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup> These are not perfect comparisons. Both are complex hardware that started expensive, was iterated through generations and reached volume in the West.</p>
+<h2 id="in-summary">In summary</h2>
+<ul>
+<li>Automotive LiDAR can be built at scale and at a profit. Hesai shipped 1.62 million units in 2025 with a 41.8% gross margin, after years of losses.</li>
+<li>The Chinese suppliers built for the cases their market had: dense, complex traffic and a wide field of view, not debris at 200 metres. A 905-nanometre sensor covers many active-safety cases.</li>
+<li>Manufacturing at this scale is a skill built over years, through many programmes and fast iteration. No Western supplier is operating at that scale today.</li>
+<li>The comparison has limits. Financing, policy and customer relationships were different, and there is no public evidence yet on what the sensors have done for road safety.</li>
+<li>The West has done this before, with radar and with satellite terminals. It takes generations and volume.</li>
+</ul>
+<p class="nextpart"><a href="../volume-is-the-business-model/"><span class="num">NEXT · PART 5</span><strong>Fleet Scale, Safety Evidence and Regulation</strong><span class="deckline">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</span></a></p>
+<h2 id="technical-notes">Technical notes</h2>
+<h3 id="t41-reflectivity-and-equivalent-range">T4.1 Reflectivity and equivalent range</h3>
+<p>Under the simplified diffuse-target model in the text, received power is proportional to reflectivity divided by range squared, so the equivalent range for a darker target is <code>R₂ = R₁·√(ρ₂/ρ₁)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Datasheet figure</th>
+<th style="text-align: right;">Equivalent at 5%</th>
+<th style="text-align: right;">Equivalent at 2%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 m at 10% (ATX_S01, manual)</td>
+<td style="text-align: right;">141 m</td>
+<td style="text-align: right;">89 m</td>
+</tr>
+<tr>
+<td>230 m at 10% (current ATX product page)</td>
+<td style="text-align: right;">163 m</td>
+<td style="text-align: right;">103 m</td>
+</tr>
+</tbody>
+</table>
+<p>For comparison, Part 3's representative small-debris derivation at 130 km/h asks for roughly 165–200 m. The comparison is deliberately loose. The datasheet figure refers to the manufacturer's test target, not to a 20 cm object, and the model ignores target size, incidence angle, atmosphere, contamination and detection threshold. It shows that a datasheet range at 10% reflectivity and a worst-case small-object requirement are different quantities. It does not show whether a given sensor meets a given requirement.</p>
+<h3 id="t42-atx-configurations-and-volumes">T4.2 ATX configurations and volumes</h3>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+<th>Date</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATX_S01 specification</td>
+<td>116 channels; 200 m at 10% reflectivity</td>
+<td>January 2026 manual</td>
+<td><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></td>
+</tr>
+<tr>
+<td>Current ATX product page</td>
+<td>up to 256 channels; 230 m at 10%; 3.84 million points/s; finest sampling 0.08° × 0.05°</td>
+<td>checked 11 October 2026</td>
+<td><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></td>
+</tr>
+<tr>
+<td>Original ATX, cumulative deliveries</td>
+<td>more than one million</td>
+<td>announced 11 March 2026</td>
+<td><sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+</tr>
+<tr>
+<td>Revised ATX, orders</td>
+<td>more than four million units</td>
+<td>announced 11 March 2026</td>
+<td><sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+</tr>
+<tr>
+<td>Revised ATX, production deliveries</td>
+<td>expected from April 2026</td>
+<td>as of 11 March 2026</td>
+<td><sup id="fnref4:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Deliveries, orders and planned production dates are different measures and should not be added together or substituted for one another.</p>
+<h3 id="t43-reported-volumes">T4.3 Reported volumes</h3>
+<table>
+<thead>
+<tr>
+<th>Supplier</th>
+<th>Period</th>
+<th style="text-align: right;">Total units</th>
+<th style="text-align: right;">ADAS</th>
+<th style="text-align: right;">Robotics</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hesai</td>
+<td>2025</td>
+<td style="text-align: right;">1.62 million</td>
+<td style="text-align: right;">1.38 million</td>
+<td style="text-align: right;">~239,000</td>
+<td><sup id="fnref4:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>Hesai</td>
+<td>first half 2026</td>
+<td style="text-align: right;">1,099,998</td>
+<td style="text-align: right;">839,345</td>
+<td style="text-align: right;">260,653</td>
+<td><sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup></td>
+</tr>
+<tr>
+<td>RoboSense</td>
+<td>2025</td>
+<td style="text-align: right;">~912,000</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">~303,000</td>
+<td><sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup></td>
+</tr>
+<tr>
+<td>RoboSense</td>
+<td>first nine months 2026</td>
+<td style="text-align: right;">1,314,800</td>
+<td style="text-align: right;">887,000</td>
+<td style="text-align: right;">427,800</td>
+<td><sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>The periods differ, so the rows should not be used to rank the suppliers. All figures are company-reported.</p>
+<h2 id="claims-and-evidence">Claims and evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Category</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Million-unit annual LiDAR production has been reached</td>
+<td>Public record (company-reported)</td>
+<td><sup id="fnref5:1"><a class="footnote-ref" href="#fn:1">1</a></sup>, <sup id="fnref5:2"><a class="footnote-ref" href="#fn:2">2</a></sup>, T4.3</td>
+</tr>
+<tr>
+<td>Original and revised ATX configurations differ; volumes, orders and planned dates are distinct</td>
+<td>Public record</td>
+<td><sup id="fnref5:3"><a class="footnote-ref" href="#fn:3">3</a></sup>–<sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup>, T4.2</td>
+</tr>
+<tr>
+<td>Revenue from the first generation financed the second</td>
+<td>Plausible mechanism, not established</td>
+<td>The public record does not isolate it</td>
+</tr>
+<tr>
+<td>A 10% reflectivity range is not a dark-object guarantee</td>
+<td>Illustrative calculation</td>
+<td>T4.1</td>
+</tr>
+<tr>
+<td>Volume production and continuing technical improvement can coexist</td>
+<td>Author's interpretation</td>
+<td>Supported by the dated record above</td>
+</tr>
+<tr>
+<td>Hesai confirmed as a Mercedes-Benz supplier for L3-enabled models</td>
+<td>Public record (supplier announcement)</td>
+<td><sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup>; a selection, not a delivered fleet</td>
+</tr>
+<tr>
+<td>D.C. Circuit remanded Hesai's 2024 designation without vacating it</td>
+<td>Public record, dated 18 August 2026</td>
+<td><sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup>; later developments not covered</td>
+</tr>
+<tr>
+<td>Chinese sensors looked unprofitable in teardowns and were underestimated</td>
+<td>Author testimony</td>
+<td>Hesai's earlier losses: <sup id="fnref2:10"><a class="footnote-ref" href="#fn:10">10</a></sup></td>
+</tr>
+<tr>
+<td>905 nm sensors can serve many active-safety cases</td>
+<td>Author's judgement</td>
+<td>Argued from Part 1's cases</td>
+</tr>
+<tr>
+<td>Complex hardware has been iterated to volume in the West before</td>
+<td>Public record</td>
+<td><sup id="fnref2:12"><a class="footnote-ref" href="#fn:12">12</a></sup>–<sup id="fnref2:14"><a class="footnote-ref" href="#fn:14">14</a></sup></td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Hesai, <a href="https://investor.hesaitech.com/news-releases/news-release-details/hesai-group-reports-fourth-quarter-and-full-year-2025-unaudited">Fourth-quarter and full-year 2025 unaudited results</a>, 24 March 2026. Shipment categories and financial measures are company-reported.&#160;<a class="footnote-backref" href="#fnref:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref5:1" title="Back to text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>RoboSense, <a href="https://www.robosense.ai/en/news-show-1976">2025 results announcement</a>, 25 March 2026.&#160;<a class="footnote-backref" href="#fnref:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref5:2" title="Back to text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>Hesai, <a href="https://www.hesaitech.com/cn/news/1441">ATX design wins with BAIC</a>, 11 March 2026, in Chinese. Reports original-ATX cumulative deliveries, revised-ATX orders and the then-expected April 2026 production schedule.&#160;<a class="footnote-backref" href="#fnref:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref5:3" title="Back to text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>Hesai, <a href="https://www.hesaitech.com/wp-content/uploads/2026/01/ATX_User_Manual_A07-en-260120.pdf">ATX user manual, A07</a>, January 2026, specification table for ATX_S01.&#160;<a class="footnote-backref" href="#fnref:4" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:4" title="Back to text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>Hesai, <a href="https://www.hesaitech.com/product/atx/">ATX product specifications</a>, checked 11 October 2026. The manufacturer qualifies the figures as typical values dependent on test conditions and product configuration.&#160;<a class="footnote-backref" href="#fnref:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:5" title="Back to text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>Hesai, <a href="https://www.hesaitech.com/hesai-announced-as-strategic-lidar-partner-and-confirmed-supplier-for-mercedes-benz-l3-enabled-models/">Mercedes-Benz supplier announcement</a>, 19 May 2026.&#160;<a class="footnote-backref" href="#fnref:6" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:6" title="Back to text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>US Court of Appeals for the D.C. Circuit, <a href="https://media.cadc.uscourts.gov/opinions/docs/2026/08/25-5256-2188737.pdf">Hesai Technology Co. v. Department of Defense, No. 25-5256</a>, 18 August 2026, especially the remedy discussion.&#160;<a class="footnote-backref" href="#fnref:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:7" title="Back to text">↩</a></p>
+</li>
+<li id="fn:8">
+<p>Hesai, <a href="https://www.sec.gov/Archives/edgar/data/1861737/000110465926098050/tm2623467d1_ex99-1.htm">Second-quarter 2026 unaudited results, SEC Exhibit 99.1</a>, 18 August 2026, operational highlights for the six months ended 30 June 2026.&#160;<a class="footnote-backref" href="#fnref:8" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:8" title="Back to text">↩</a></p>
+</li>
+<li id="fn:9">
+<p>RoboSense, <a href="https://www.robosense.ai/en/news-show-2004">Third-quarter 2026 LiDAR sales announcement</a>, 9 October 2026, including the nine-month totals. This is a sales-volume update, not a complete quarterly financial statement.&#160;<a class="footnote-backref" href="#fnref:9" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:9" title="Back to text">↩</a></p>
+</li>
+<li id="fn:10">
+<p>Hesai Group, <a href="https://www.sec.gov/Archives/edgar/data/1861737/000141057825000614/hsai-20241231x20f.htm">Form 20-F for 2024</a>: net losses of RMB 300.8 million (2022), RMB 476.0 million (2023) and RMB 102.4 million (2024). <a href="https://www.sec.gov/Archives/edgar/data/1861737/000110465926048025/hsai-20251231x20f.htm">Form 20-F for 2025</a>: net income of RMB 435.9 million.&#160;<a class="footnote-backref" href="#fnref:10" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:10" title="Back to text">↩</a></p>
+</li>
+<li id="fn:11">
+<p>Valeo SCALA: series production since 2017 and more than 150,000 units (undated), https://www.valeo.com/en/valeo-scala-lidar/ ; SCALA 3 orders above EUR 1 billion, announced 2023, as reported by <a href="https://www.autocarpro.in/news-international/valeo-bags-new-biz-for-third-gen-lidar-crosses-billion-euros-in-orders-114651">Autocar Professional</a>.&#160;<a class="footnote-backref" href="#fnref:11" title="Back to text">↩</a></p>
+</li>
+<li id="fn:12">
+<p><a href="https://www.bosch.com/stories/beginnings-of-the-bosch-acc/">Bosch, “A quarter of a century of ACC adaptive cruise control”</a> <span class="src-host">bosch.com</span>&#160;<a class="footnote-backref" href="#fnref:12" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:12" title="Back to text">↩</a></p>
+</li>
+<li id="fn:13">
+<p><a href="https://aviationweek.com/space/commercial-space/spacex-makes-1m-starlink-terminals-texas-factory-10-months">Aviation Week, “SpaceX Makes 1M Starlink Terminals At Texas Factory In 10 Months”</a> <span class="src-host">aviationweek.com</span>&#160;<a class="footnote-backref" href="#fnref:13" title="Back to text">↩</a></p>
+</li>
+<li id="fn:14">
+<p><a href="https://www.teslarati.com/?p=273317">Teslarati, reporting a 2023 statement by Starlink vice-president Jonathan Hofeller that the company was no longer losing money on terminal production</a> <span class="src-host">teslarati.com</span>&#160;<a class="footnote-backref" href="#fnref:14" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:14" title="Back to text">↩</a></p>
+</li>
+</ol>
+</div>
+</div></div>
+</article>
+<section class="series" aria-label="Automotive LiDAR: Engineering and Commercialisation series"><div class="wrap section"><nav class="pager" aria-label="Previous and next"><a class="prev" href="../a-cheap-lidar-loses-money-too/"><span class="num">← PART 3</span><strong>Development Costs and Automotive LiDAR Procurement</strong></a><a class="next" href="../volume-is-the-business-model/"><span class="num">PART 5 →</span><strong>Fleet Scale, Safety Evidence and Regulation</strong></a></nav><span class="eyebrow">Automotive LiDAR: Engineering and Commercialisation · 5 parts</span><ol class="partlist"><li><a href="../what-a-lidar-was-actually-for/"><span class="num">PART 1</span><span><strong>LiDAR Requirements for Active Safety</strong><span class="deckline">How braking and steering interventions determine the evidence a sensing system must provide.</span></span><span class="mins">18 min</span></a></li><li><a href="../nobody-said-radar-had-failed/"><span class="num">PART 2</span><span><strong>How Automotive Sensors Reach Series Production</strong><span class="deckline">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</span></span><span class="mins">15 min</span></a></li><li><a href="../a-cheap-lidar-loses-money-too/"><span class="num">PART 3</span><span><strong>Development Costs and Automotive LiDAR Procurement</strong><span class="deckline">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</span></span><span class="mins">14 min</span></a></li><li><a href="../the-counterfactual-ran-in-china/" aria-current="page"><span class="num">PART 4</span><span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong><span class="deckline">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</span></span><span class="mins">13 min</span></a></li><li><a href="../volume-is-the-business-model/"><span class="num">PART 5</span><span><strong>Fleet Scale, Safety Evidence and Regulation</strong><span class="deckline">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</span></span><span class="mins">16 min</span></a></li></ol></div></section>
+</main>
+<footer class="wrap foot"><span>Ryan Matthews · Engineering, autonomy & robotics · Views are my own.</span><div class="footlinks"><a href="https://www.linkedin.com/in/ryan-j-matthews/">LinkedIn</a><a href="https://github.com/Darainer">GitHub</a><a href="https://github.com/Darainer/CV_Ryan_Matthews/blob/main/Ryan_Matthews_CV.pdf">CV</a></div></footer>
+</body></html>

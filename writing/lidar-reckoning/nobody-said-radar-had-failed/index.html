@@ -1,0 +1,296 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How Automotive Sensors Reach Series Production — Automotive LiDAR: Engineering and Commercialisation | Ryan Matthews</title><meta name="description" content="Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture."><meta property="og:title" content="How Automotive Sensors Reach Series Production — Automotive LiDAR: Engineering and Commercialisation"><meta property="og:description" content="Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture."><meta property="og:type" content="article"><link rel="stylesheet" href="../../../assets/site.css?v=faa9482b90f8"><link rel="stylesheet" href="../../../assets/essay.css?v=6"></head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="https://darainer.github.io/">Ryan Matthews</a><nav aria-label="Main navigation" class="navlinks"><a href="https://darainer.github.io/#work">Engineering</a><a href="https://darainer.github.io/#drones">Robotics</a><a href="../../../writing/">Writing</a><a href="../../../models/">Models</a><a href="https://darainer.github.io/#contact">Let’s talk</a></nav></header>
+<main id="main">
+<article>
+<div class="wrap essay-top"><p class="eyebrow"><a href="../">Automotive LiDAR: Engineering and Commercialisation</a> · Part 2 of 5</p><h1>How Automotive Sensors Reach Series Production</h1><p class="deck">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</p><p class="byline">Ryan Matthews · 15 min read</p></div>
+<div class="wrap"><div class="prose">
+<p>The transition from a working sensor to an established automotive component takes place across several stages. Demonstrating a useful measurement must lead to an architecture that can be manufactured economically, followed by vehicle integration, qualification, production ramp-up and repeated improvements in manufacturing. Commercial success depends on completing that sequence while retaining customers and access to capital.</p>
+<p>Bosch's account of its automotive radar business illustrates the time involved. It took thirteen years to manufacture the first million radar sensors and another thirteen months to manufacture the second million.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> That acceleration is consistent with the importance of accumulated production experience and rising demand. It does not isolate the contribution of either, but it gives a more useful benchmark than the performance of a prototype.</p>
+<p>LiDAR should be considered in the same industrial context. Its production history does not support the claim that it never became an automotive product. It also does not establish that every supplier deserved more funding or that wider adoption would necessarily have made each design competitive. The relevant distinction is between the technical viability of a sensing modality and the commercial viability of a particular product and supplier.</p>
+<h2 id="judged-impatiently">Judged impatiently</h2>
+<p>In April 2019, at Tesla's Autonomy Day, Elon Musk said that anyone relying on LiDAR is doomed.<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup> At that time, a carmaker looking at the sensors on the market and asking whether any of them could go into a production programme would have answered no. So he was not wrong at that time. The best available was Valeo's SCALA, in production since 2017.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> It was the strongest on the industrialisation side, but it was a low-performance LiDAR, nowhere near the level needed for the cases in Part 1.</p>
+<p>Did LiDAR have a lot of promise, though? Obviously. The robotaxi developers were indexing heavily on it as their primary sensing mode. What it needed was work. It needed patience, and it needed a staged introduction, so that it could become a mass-market sensor. If you wanted something to bolt on and have it be excellent immediately, that was not going to work. But that standard defies the trajectory on which the camera and even the radar were introduced. LiDAR was judged impatiently.</p>
+<h2 id="earlier-sensors-entered-through-limited-functions">Earlier sensors entered through limited functions</h2>
+<p>Automotive radar benefited from a long period of research and component development. Bosch describes work dating back to the 1970s, participation in the European PROMETHEUS programme, and the formation of its radar development division in 1995. Its own radar-based adaptive cruise control system entered production in 2000.<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Mercedes-Benz had introduced DISTRONIC on the S-Class in 1998.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>That is the playbook for these sensors, whether radar, camera or thermal imaging. They start in the most expensive cars, the 7 Series and the S-Class, where they are costly and give those cars functions nobody else has. Then comes the first series production, the lessons are learned, and the sensor moves down into higher-volume vehicles. That took perhaps twenty years.</p>
+<p>These were initially constrained applications. Adaptive cruise control provided a specific longitudinal assistance function in vehicles whose drivers retained responsibility for the driving task. Wider use developed alongside improvements in sensing, processing, packaging and cost. The initial commercial proposition did not require the sensor to support every function subsequently built around it.</p>
+<p>Camera systems followed a different technical route but also entered through defined functions. Iteris announced production shipments of its AutoVue lane-departure warning system for Mercedes-Benz Actros trucks in 2000.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> Mobileye dates its foundation to 1999 and the launch of EyeQ to 2007; its published history records more than 200 million EyeQ chips shipped by 2025.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> Those figures describe the development of a product family over successive generations, rather than an immediate transition from research to universal adoption.</p>
+<p>The early camera systems were fairly primitive. That was less the camera hardware than the models and the processing: resolution was poor, and this was before GPUs. There were very specific vision processing units, each built to handle one camera resolution, hand-built by the suppliers. The first uses were lane keeping and warning functions, and there were plenty of problems with shadows and with dynamic range. It was a staged introduction, and nobody asked the first generation to support everything that was later built on it.</p>
+<p>The useful historical comparison is therefore about the sequence of applications and investment. Early functions generated revenue and production experience while suppliers continued to develop more capable systems. The history cannot establish a fixed number of years that every subsequent sensor technology should receive.</p>
+<h2 id="lidars-production-history-needs-a-clear-starting-point">LiDAR's production history needs a clear starting point</h2>
+<p>Laser ranging in production cars predates the modern autonomy industry. Toyota's own history records laser-based cruise control on the Japanese-market Celsior in August 1997.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> This was a longitudinal distance-control application, distinct from the broader three-dimensional scene representation sought by later automotive LiDAR programmes.</p>
+<p>The DARPA Grand Challenges of 2004 and 2005 helped accelerate autonomous-vehicle development and the research community around it.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> They are a useful milestone in that later history, but treating 2005 as the invention date of automotive laser sensing would exclude earlier work and production applications.</p>
+<p>Valeo reports that SCALA entered production in 2017, with its second generation following in 2021. The company identifies its sensors in the Honda Legend and Mercedes-Benz S-Class Level 3 systems.<sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup> These deployments demonstrate that LiDAR crossed important qualification and vehicle-integration boundaries. They do not establish that the resulting business had reached sufficient scale or that the sensor met every prospective autonomy requirement.</p>
+<p>LiDAR then started to follow the flagship path. Innoviz began series-production shipments for BMW's 7 Series programme in 2023,<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup> and the Volvo EX90, with the Luminar sensor I worked on, reached its first customers in September 2024.<sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup></p>
+<p>An elapsed-time ranking of radar, camera and LiDAR would be misleading. The starting dates depend on whether one counts exploratory research, a dedicated automotive programme, a particular architecture or the founding of a supplier. The early functions also differed substantially. The defensible comparison is that all three required successive stages of development, and LiDAR had already reached series production before several prominent suppliers experienced financial distress. <a href="#t21-dated-production-milestones">Technical note T2.1</a> lists the dated milestones and makes one comparison anchored on first production rather than on research start dates.</p>
+<h2 id="what-industrialisation-is-day-to-day">What industrialisation is, day to day</h2>
+<p>A lot of industrialisation is calibration and alignment, done on a production line. That is especially true for LiDAR, because it has so many complex and moving parts in one integrated system. It is a lot more complicated than a camera. Making it reproducible at a reasonable cost was a very hard challenge.</p>
+<p>Every piece of hardware that goes into the sensor has a calibration process. Then there is integration: the tolerances on how the parts go together, and the degree of automation you can put on the line. It has to be automated to a level that does not need a person putting each sensor on a bench and running calibration scripts by hand. That works for prototypes. Getting it off a production line, highly automated and with solid quality control, is hard, and I think it is still hard.</p>
+<p>Over many iterations of producing the sensor, you reduce complexity. You improve the automation of each piece of calibration. You tighten tolerances where it is necessary, and you loosen them and make things cheaper where it does not matter. These are lessons you learn when more generations of the product go into larger production.</p>
+<p>That is why it is so difficult to one-shot this into really large production. Problems are going to come up, and assuming you can get it perfect the first time never works. Iteration at a faster pace is better than a big bang. With some designs you reach a point where all you can do is add safety mechanisms to work around a flaw, and that is really expensive. The better way is to take the learning and make another version that addresses the root cause. Bolting monitors and patches onto the hardware is the last resort, for when a problem absolutely has to be fixed in that generation.</p>
+<h2 id="finding-an-architecture-that-can-scale">Finding an architecture that can scale</h2>
+<p>Industrialisation requires a product architecture suited to repeatable manufacture. Components must be assembled, aligned, calibrated and tested at acceptable cost and yield, then remain reliable over the vehicle's service life. This requirement applies across sensing technologies. Production experience can improve a suitable architecture, but increasing orders alone cannot resolve excessive assembly complexity or maintenance requirements.</p>
+<p>LiDAR makes the architectural transition particularly visible. The rotating rooftop units associated with early autonomous-driving prototypes obtained a surrounding view by turning the optical assembly through 360 degrees. Their mechanical scanning and discrete components imposed size, assembly and cost burdens. Greater semiconductor integration and simpler scanning mechanisms offered ways to reduce those burdens.<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> The broader design-for-manufacture principle is familiar across electronics: integrate functions, reduce component count and remove mechanical complexity where the required performance permits it.</p>
+<p>For automotive LiDAR, removing moving parts altogether is an attractive long-term objective. Fully solid-state approaches, including flash illumination and optical phased arrays, can obtain spatial measurements without a mechanically scanned beam. Integrated photonics also offers a route to wafer-scale manufacture and more compact packaging.<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup> My expectation is that a widely adopted automotive architecture is likely to be some form of solid-state system, provided it can meet the required range, resolution, power and environmental performance.</p>
+<p>The terminology needs care. MEMS mirrors still move, and hybrid solid-state systems retain internal mechanical scanners even though the sensor housing remains fixed. Such designs have already supported automotive production.<sup id="fnref2:13"><a class="footnote-ref" href="#fn:13">13</a></sup> They can provide useful stages of industrial development while more integrated architectures mature. The manufacturing and lifetime advantages of eliminating movement must still be demonstrated alongside sensing performance.</p>
+<p>The sensor I worked on used scanning mirrors, not a spinning head, but that is still movement. Moving parts wear. There is a time to failure, or a time to degraded performance: it may not be a failure as such, but parts drift outside the tolerance bands needed to guarantee the performance. The more that moves, the harder that is to guarantee, and automotive adds a very wide range of temperatures and conditions.</p>
+<p>There was also a bet to make. Wavelength, 905 or 1550 nanometres; rotating mirrors or solid state; each traded ease of manufacture against raw performance. If you spend two or three generations improving one architecture, you have not really made progress if a different one proves more suitable in the end. Customers did not want to take that bet. They wanted an immediate return, which was not realistic.</p>
+<h2 id="production-performance-extends-beyond-a-demonstration">Production performance extends beyond a demonstration</h2>
+<p>A demonstration establishes that a sensor can provide a useful measurement under the conditions tested. An automotive programme needs evidence that production units will maintain specified performance across manufacturing tolerances, environmental exposure and component ageing. It must also provide a workable method of calibration, service and diagnosis.</p>
+<p>For LiDAR, that includes optical alignment, receiver performance, temperature, power consumption, vibration, cover contamination and the lifetime of moving parts where the design uses them. The balance varies with the architecture. A sensor that achieves long range on a clean test track may have a materially different operating envelope under road spray or after contamination of its optical cover.</p>
+<p>Published work on road-spray simulation, informed by measurements, illustrates why environmental effects need explicit treatment.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> Such studies support the existence of an engineering limitation and methods for studying it. They do not supply a single degradation factor applicable to every LiDAR, weather condition or target.</p>
+<p>These were substantial development tasks. Wider deployment would not automatically resolve them, and a manufacturer could reasonably conclude that a particular device was insufficiently mature for its application. The commercial question is whether a supplier could define a narrower, adequately validated application that supported further development. That judgement requires product-specific evidence rather than a general verdict on LiDAR.</p>
+<h2 id="the-objection-to-a-staged-introduction">The objection to a staged introduction</h2>
+<p>The counter to a staged introduction was always the same: nobody is going to pay a thousand dollars for a LiDAR and then use it only for warning functions. They want the value to justify the price. That is a real tension. The biggest obstacle for LiDAR was complexity and manufacturing difficulty, but above all cost, and there has to be a plausible way to bring the price down over generations. Part 3 takes that up.</p>
+<h2 id="comparable-specifications-support-procurement">Comparable specifications support procurement</h2>
+<p>The industry itself identified a problem with comparing sensors. In 2022, the fka-led LiDAR specification and testing consortium described how differing measurement principles and vendor-specific test procedures made performance claims difficult to compare. It sought a common framework that could inform requests for quotation and application-relevant evaluation.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> DIN SAE SPEC 91471:2023-05 subsequently established an assessment methodology for automotive LiDAR sensors.<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup></p>
+<p>A range claim needs associated conditions: target size and reflectivity, detection probability, false-alarm criterion, ambient light, angular position and the condition of the sensor. Sampling pattern and beam divergence also affect what the measurements reveal about a small target. Buyers need to distinguish typical laboratory performance from the performance a supplier commits to across a defined operating envelope.</p>
+<p>Common assessment methods make those comparisons more credible. They can reduce ambiguity in purchasing requirements and allow suppliers to demonstrate which applications a product can support. They do not, by themselves, standardise the hardware or remove the cost of vehicle-specific integration. Nor does the existence of the consortium prove that fragmented specifications caused any particular insolvency. It documents a coordination problem that could add cost and uncertainty to an already difficult production transition.</p>
+<h2 id="capital-expectations-also-shaped-the-outcome">Capital expectations also shaped the outcome</h2>
+<p>The comparison with earlier sensors must include supplier responsibility. Funding a product against rapid growth expectations creates obligations for management as well as customers. Suppliers choose which programmes to pursue, which forecasts to use in their investment plans and which performance claims to present to investors. A missed forecast can reflect an immature market, poor execution, an uncompetitive product or a combination of these.</p>
+<p>The industry's financial outcomes therefore require separate examination. MicroVision's acquisition filing records that Ibeo petitioned for insolvency proceedings in September 2022, despite having participated in automotive series production.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> Ouster and Velodyne completed their merger in February 2023.<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> These events demonstrate financial pressure and consolidation. They do not show that the two businesses had identical problems, or that procurement practices provide a complete explanation.</p>
+<p>Likewise, Valeo's page reports more than 150,000 LiDAR units produced since the 2017 launch.<sup id="fnref3:7"><a class="footnote-ref" href="#fn:7">7</a></sup> The page does not date that cumulative milestone, so it should not be treated as a current shipment total or used to calculate an up-to-date production rate. It remains evidence of production experience, with limits on what can be inferred about scale.</p>
+<p>My interpretation is that industrial learning needed a more prominent place in LiDAR's commercial planning. Repeatable products and sustained demand could spread engineering and qualification costs across more units, while production experience could improve yield and process control. Those benefits still require a viable design and enough demand to support it; volume cannot compensate indefinitely for poor unit economics.</p>
+<p>So was LiDAR a failure? It is a failure when there is no rationale for the sensor being in the vehicle. Given the number of production programmes LiDAR won across the industry, it is difficult to call it a failure in that sense. Where it failed, the economics were, to a large degree, not there.</p>
+<p>This leaves a practical question for procurement. A manufacturer buying an immature sensor is also influencing the conditions under which its supplier must fund development and reach production. Specifications, product commonality and volume commitments affect that process alongside the quoted unit price. Part 3 examines those relationships in more detail.</p>
+<h2 id="in-summary">In summary</h2>
+<ul>
+<li>Radar and cameras entered production with limited functions on flagship cars and took about two decades to become ordinary equipment. Bosch needed thirteen years for its first million radar sensors and thirteen months for the second.</li>
+<li>LiDAR reached series production in 2017. Within a few years it was being judged against a standard that neither earlier sensor had to meet at that stage, because the industry was at the peak of the hype cycle around autonomous driving.</li>
+<li>Industrialisation is also about calibration, alignment, tolerances and automation. It is best learned over product generations, by fixing root causes in the next version and not by patching the current one to hold on to a feature set that was promised.</li>
+<li>The architecture was not settled. Moving parts wear, solid-state technology was not ready to meet the ambitious requirements, and customers did not want to fund the generations needed to find out which design would last.</li>
+<li>Where LiDAR failed in the West, the failure was commercial before it was technical.</li>
+</ul>
+<p class="nextpart"><a href="../a-cheap-lidar-loses-money-too/"><span class="num">NEXT · PART 3</span><strong>Development Costs and Automotive LiDAR Procurement</strong><span class="deckline">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</span></a></p>
+<h2 id="technical-notes">Technical notes</h2>
+<h3 id="t21-dated-production-milestones">T2.1 Dated production milestones</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Milestone</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1904</td>
+<td>Christian Hülsmeyer demonstrates a radio-reflection device in Cologne, intended to prevent collisions in poor visibility</td>
+<td><sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup></td>
+</tr>
+<tr>
+<td>1970s</td>
+<td>Bosch automotive radar research begins</td>
+<td><sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>1995</td>
+<td>Bosch forms its radar development division</td>
+<td><sup id="fnref4:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>August 1997</td>
+<td>Toyota laser-based cruise control on the Japanese-market Celsior</td>
+<td><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></td>
+</tr>
+<tr>
+<td>1998</td>
+<td>Mercedes-Benz DISTRONIC on the S-Class</td>
+<td><sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></td>
+</tr>
+<tr>
+<td>2000</td>
+<td>Bosch radar ACC enters production; Iteris AutoVue lane-departure warning on Mercedes-Benz Actros</td>
+<td><sup id="fnref5:1"><a class="footnote-ref" href="#fn:1">1</a></sup>, <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+</tr>
+<tr>
+<td>2004–2005</td>
+<td>DARPA Grand Challenges</td>
+<td><sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup></td>
+</tr>
+<tr>
+<td>2007</td>
+<td>Mobileye launches EyeQ</td>
+<td><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></td>
+</tr>
+<tr>
+<td>13 years after production start</td>
+<td>Bosch completes its first million radar sensors; the second million follows 13 months later</td>
+<td><sup id="fnref6:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Valeo SCALA enters production</td>
+<td><sup id="fnref4:7"><a class="footnote-ref" href="#fn:7">7</a></sup></td>
+</tr>
+<tr>
+<td>April 2019</td>
+<td>Musk: “anyone relying on lidar is doomed”</td>
+<td><sup id="fnref2:18"><a class="footnote-ref" href="#fn:18">18</a></sup></td>
+</tr>
+<tr>
+<td>2021</td>
+<td>SCALA second generation; Level 3 applications in the Honda Legend and Mercedes-Benz S-Class</td>
+<td><sup id="fnref5:7"><a class="footnote-ref" href="#fn:7">7</a></sup></td>
+</tr>
+<tr>
+<td>September 2022</td>
+<td>Ibeo petitions for insolvency proceedings</td>
+<td><sup id="fnref2:11"><a class="footnote-ref" href="#fn:11">11</a></sup></td>
+</tr>
+<tr>
+<td>February 2023</td>
+<td>Ouster and Velodyne complete their merger</td>
+<td><sup id="fnref2:12"><a class="footnote-ref" href="#fn:12">12</a></sup></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>Innoviz begins series-production shipments for BMW's 7 Series programme</td>
+<td><sup id="fnref2:19"><a class="footnote-ref" href="#fn:19">19</a></sup></td>
+</tr>
+<tr>
+<td>September 2024</td>
+<td>First customer deliveries of the Volvo EX90 with LiDAR</td>
+<td><sup id="fnref2:20"><a class="footnote-ref" href="#fn:20">20</a></sup></td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Mobileye reports more than 200 million EyeQ chips shipped; Hesai reports 1.62 million LiDAR shipments in the year</td>
+<td><sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup>, <sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup></td>
+</tr>
+<tr>
+<td>15 December 2025</td>
+<td>Luminar files for Chapter 11</td>
+<td><sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p><strong>A comparison anchored on first production.</strong> Research start dates are ambiguous, which is why this essay does not rank elapsed development times. First production is better defined. Bosch's radar ACC entered production in 2000, and Bosch says the first million sensors took thirteen years. Eight years after its production start, Bosch's radar had therefore not yet reached its first million units. Eight years after SCALA's production start in 2017, Ibeo had entered insolvency, Velodyne had merged into Ouster, and Luminar had filed for Chapter 11. The comparison shows how differently the two technologies' commercial positions looked at the same distance from first production. It concerns the three suppliers named, not every LiDAR business, and it does not show that they would have survived with more time.</p>
+<h2 id="claims-and-evidence">Claims and evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Category</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bosch: 13 years to the first million radar sensors, 13 months to the second</td>
+<td>Public record (company account)</td>
+<td><sup id="fnref7:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+</tr>
+<tr>
+<td>Radar and camera entered production through limited functions</td>
+<td>Public record</td>
+<td><sup id="fnref8:1"><a class="footnote-ref" href="#fn:1">1</a></sup>–<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup></td>
+</tr>
+<tr>
+<td>Laser ranging was in production cars from 1997; modern 3D LiDAR reached series production in 2017</td>
+<td>Public record</td>
+<td><sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup>, <sup id="fnref6:7"><a class="footnote-ref" href="#fn:7">7</a></sup></td>
+</tr>
+<tr>
+<td>An elapsed-time ranking of the three sensors is misleading</td>
+<td>Editorial judgement</td>
+<td>Starting dates depend on definition; see T2.1</td>
+</tr>
+<tr>
+<td>A widely adopted automotive architecture is likely to be some form of solid-state system</td>
+<td>Author's expectation</td>
+<td><sup id="fnref3:13"><a class="footnote-ref" href="#fn:13">13</a></sup>, <sup id="fnref2:14"><a class="footnote-ref" href="#fn:14">14</a></sup> describe the architectures; the expectation is the author's</td>
+</tr>
+<tr>
+<td>Ibeo insolvency, Ouster–Velodyne merger</td>
+<td>Public record</td>
+<td><sup id="fnref3:11"><a class="footnote-ref" href="#fn:11">11</a></sup>, <sup id="fnref3:12"><a class="footnote-ref" href="#fn:12">12</a></sup></td>
+</tr>
+<tr>
+<td>Industrial learning needed a more prominent place in LiDAR's commercial planning</td>
+<td>Author's interpretation</td>
+<td>Argued in Parts 2–4</td>
+</tr>
+<tr>
+<td>Industrialisation is mostly calibration, alignment and automation, learned over product generations</td>
+<td>Author testimony</td>
+<td>From the author's production experience</td>
+</tr>
+<tr>
+<td>In 2019 no LiDAR on the market was ready for a mass-market production programme</td>
+<td>Author's judgement</td>
+<td><sup id="fnref7:7"><a class="footnote-ref" href="#fn:7">7</a></sup>, <sup id="fnref3:18"><a class="footnote-ref" href="#fn:18">18</a></sup></td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://www.bosch.com/stories/beginnings-of-the-bosch-acc/">Bosch, “A quarter of a century of ACC adaptive cruise control,” including the thirteen-year and thirteen-month production milestones</a> <span class="src-host">bosch.com</span>&#160;<a class="footnote-backref" href="#fnref:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref5:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref6:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref7:1" title="Back to text">↩</a><a class="footnote-backref" href="#fnref8:1" title="Back to text">↩</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://media.mercedes-benz.com/article/55dd47e9-4a4f-4562-bd96-020cbda5bb5b">Mercedes-Benz, historical account identifying the 1998 introduction of DISTRONIC</a> <span class="src-host">media.mercedes-benz.com</span>&#160;<a class="footnote-backref" href="#fnref:2" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:2" title="Back to text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>Iteris, company announcement distributed on 6 June 2000, reproduced by <a href="https://www.theautochannel.com/news/2000/06/06/003321.html">The Auto Channel</a>. Its description of AutoVue production and Actros fitment is corroborated by <a href="https://www.sec.gov/Archives/edgar/data/350868/000110465904018476/a04-7432_110k.htm">Iteris Holdings' FY2004 Form 10-K, Item 1</a>, which reports approximately 6,000 production units in use on European truck platforms; that later filing does not independently establish the June 2000 launch date.&#160;<a class="footnote-backref" href="#fnref:3" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:3" title="Back to text">↩</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://www.mobileye.com/about/">Mobileye, company history. The cumulative figure refers to EyeQ chips shipped</a> <span class="src-host">mobileye.com</span>&#160;<a class="footnote-backref" href="#fnref:4" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:4" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:4" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:4" title="Back to text">↩</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://global.toyota/en/detail/245359">Toyota, “Toyota Adds Low-speed Range to Radar Cruise Control,” 16 March 2004, including the history of its laser system</a> <span class="src-host">global.toyota</span>&#160;<a class="footnote-backref" href="#fnref:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:5" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:5" title="Back to text">↩</a></p>
+</li>
+<li id="fn:6">
+<p><a href="https://www.darpa.mil/about/innovation-timeline/grand-challenge">DARPA, “Grand Challenge”</a> <span class="src-host">darpa.mil</span>&#160;<a class="footnote-backref" href="#fnref:6" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:6" title="Back to text">↩</a></p>
+</li>
+<li id="fn:7">
+<p><a href="https://www.valeo.com/en/valeo-scala-lidar/">Valeo, SCALA LiDAR history and production applications. Its “more than 150,000” cumulative figure is not dated on the page</a> <span class="src-host">valeo.com</span>&#160;<a class="footnote-backref" href="#fnref:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref4:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref5:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref6:7" title="Back to text">↩</a><a class="footnote-backref" href="#fnref7:7" title="Back to text">↩</a></p>
+</li>
+<li id="fn:8">
+<p><a href="https://arxiv.org/abs/2212.08558">“Simulating Road Spray Effects in Automotive Lidar Sensor Models”</a> <span class="src-host">arxiv.org</span>&#160;<a class="footnote-backref" href="#fnref:8" title="Back to text">↩</a></p>
+</li>
+<li id="fn:9">
+<p>fka, <a href="https://fka.de/fka-leads-lidar-specification-and-testing-framework-consortium/">LiDAR specification and testing framework consortium announcement</a>, body dated May 2022. The primary HTML republication has 2026 page metadata; the announcement describes the 2022 initiative.&#160;<a class="footnote-backref" href="#fnref:9" title="Back to text">↩</a></p>
+</li>
+<li id="fn:10">
+<p><a href="https://www.dinmedia.de/en/technical-rule/din-sae-spec-91471/366011551">DIN SAE SPEC 91471:2023-05, “Assessment methodology for automotive LiDAR sensors”</a> <span class="src-host">dinmedia.de</span>&#160;<a class="footnote-backref" href="#fnref:10" title="Back to text">↩</a></p>
+</li>
+<li id="fn:11">
+<p><a href="https://ir.microvision.com/sec-filings/all-sec-filings/content/0001193125-22-296032/d241822d8k.htm">MicroVision, Form 8-K describing the proposed acquisition of Ibeo assets, 1 December 2022</a> <span class="src-host">ir.microvision.com</span>&#160;<a class="footnote-backref" href="#fnref:11" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:11" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:11" title="Back to text">↩</a></p>
+</li>
+<li id="fn:12">
+<p><a href="https://investors.ouster.com/news-releases/news-release-details/ouster-and-velodyne-complete-merger-equals-accelerate-lidar">Ouster, announcement of the completed merger with Velodyne, 13 February 2023</a> <span class="src-host">investors.ouster.com</span>&#160;<a class="footnote-backref" href="#fnref:12" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:12" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:12" title="Back to text">↩</a></p>
+</li>
+<li id="fn:13">
+<p><a href="https://www.hesaitech.com/things-you-need-to-know-about-lidar-solid-state-and-hybrid-solid-state-whats-the-difference/">Hesai, explanation of mechanical, hybrid and fully solid-state LiDAR architectures, 21 March 2023</a> <span class="src-host">hesaitech.com</span>&#160;<a class="footnote-backref" href="#fnref:13" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:13" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:13" title="Back to text">↩</a></p>
+</li>
+<li id="fn:14">
+<p><a href="https://www.imec-int.com/en/expertise/image-sensors-and-vision-systems/chip-optical-beamforming/solid-state-lidar">imec, solid-state LiDAR and integrated-photonics manufacturing approaches</a> <span class="src-host">imec-int.com</span>&#160;<a class="footnote-backref" href="#fnref:14" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:14" title="Back to text">↩</a></p>
+</li>
+<li id="fn:15">
+<p>Hesai, <a href="https://investor.hesaitech.com/news-releases/news-release-details/hesai-group-reports-fourth-quarter-and-full-year-2025-unaudited">Fourth-quarter and full-year 2025 unaudited results</a>, 24 March 2026. Company-reported shipments; see Part 4.&#160;<a class="footnote-backref" href="#fnref:15" title="Back to text">↩</a></p>
+</li>
+<li id="fn:16">
+<p>Luminar Technologies, <a href="https://www.sec.gov/Archives/edgar/data/1758057/000114036125045494/ef20061234_8k.htm">Form 8-K</a>, 15 December 2025, reporting the Chapter 11 petitions; see Part 3.&#160;<a class="footnote-backref" href="#fnref:16" title="Back to text">↩</a></p>
+</li>
+<li id="fn:17">
+<p><a href="https://ethw.org/Milestones%3ARadar_Predecessor%2C_1904">IEEE Engineering and Technology History Wiki, “Milestones: Radar Predecessor, 1904”</a> <span class="src-host">ethw.org</span>&#160;<a class="footnote-backref" href="#fnref:17" title="Back to text">↩</a></p>
+</li>
+<li id="fn:18">
+<p><a href="https://techcrunch.com/2019/04/22/anyone-relying-on-lidar-is-doomed-elon-musk-says/">TechCrunch, “‘Anyone relying on lidar is doomed,’ Elon Musk says,” 22 April 2019</a> <span class="src-host">techcrunch.com</span>&#160;<a class="footnote-backref" href="#fnref:18" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:18" title="Back to text">↩</a><a class="footnote-backref" href="#fnref3:18" title="Back to text">↩</a></p>
+</li>
+<li id="fn:19">
+<p>Innoviz, <a href="https://www.sec.gov/Archives/edgar/data/1835654/000117891323003582/exhibit_99-1.htm">third-quarter 2023 results</a>, Form 6-K exhibit, 8 November 2023: “BMW Group series production unit shipments began in the third quarter of 2023”. The sensors are supplied through Magna.&#160;<a class="footnote-backref" href="#fnref:19" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:19" title="Back to text">↩</a></p>
+</li>
+<li id="fn:20">
+<p>Volvo Cars, “The all-new, all-electric Volvo EX90 SUV on the road – first customers will get their cars this month,” 4 September 2024: https://news.cision.com/global/volvo-car-switzerland/r/the-all-new--all-electric-volvo-ex90-suv-on-the-road---first-customers-will-get-their-cars-this-month,c4172165 ; production start announced 5 June 2024: https://tflcar.com/2024/06/2025-volvo-ex90-kicks-off-production-after-months-long-delays (neither yet read in full; replace the second with Volvo's own release)&#160;<a class="footnote-backref" href="#fnref:20" title="Back to text">↩</a><a class="footnote-backref" href="#fnref2:20" title="Back to text">↩</a></p>
+</li>
+</ol>
+</div>
+</div></div>
+</article>
+<section class="series" aria-label="Automotive LiDAR: Engineering and Commercialisation series"><div class="wrap section"><nav class="pager" aria-label="Previous and next"><a class="prev" href="../what-a-lidar-was-actually-for/"><span class="num">← PART 1</span><strong>LiDAR Requirements for Active Safety</strong></a><a class="next" href="../a-cheap-lidar-loses-money-too/"><span class="num">PART 3 →</span><strong>Development Costs and Automotive LiDAR Procurement</strong></a></nav><span class="eyebrow">Automotive LiDAR: Engineering and Commercialisation · 5 parts</span><ol class="partlist"><li><a href="../what-a-lidar-was-actually-for/"><span class="num">PART 1</span><span><strong>LiDAR Requirements for Active Safety</strong><span class="deckline">How braking and steering interventions determine the evidence a sensing system must provide.</span></span><span class="mins">18 min</span></a></li><li><a href="../nobody-said-radar-had-failed/" aria-current="page"><span class="num">PART 2</span><span><strong>How Automotive Sensors Reach Series Production</strong><span class="deckline">Radar, camera and LiDAR production histories illustrate the relationship between technical qualification, investment and repeated manufacture.</span></span><span class="mins">15 min</span></a></li><li><a href="../a-cheap-lidar-loses-money-too/"><span class="num">PART 3</span><span><strong>Development Costs and Automotive LiDAR Procurement</strong><span class="deckline">Product commonality, validation funding and demand uncertainty shape the economics of a new automotive sensor.</span></span><span class="mins">14 min</span></a></li><li><a href="../the-counterfactual-ran-in-china/"><span class="num">PART 4</span><span><strong>Manufacturing Scale in China&#x27;s LiDAR Industry</strong><span class="deckline">China&#x27;s production record clarifies how common products, sustained demand and successive sensor generations can support industrial development.</span></span><span class="mins">13 min</span></a></li><li><a href="../volume-is-the-business-model/"><span class="num">PART 5</span><span><strong>Fleet Scale, Safety Evidence and Regulation</strong><span class="deckline">Broad deployment can support development and validation when fleet evidence, safety requirements and commercial incentives are aligned.</span></span><span class="mins">16 min</span></a></li></ol></div></section>
+</main>
+<footer class="wrap foot"><span>Ryan Matthews · Engineering, autonomy & robotics · Views are my own.</span><div class="footlinks"><a href="https://www.linkedin.com/in/ryan-j-matthews/">LinkedIn</a><a href="https://github.com/Darainer">GitHub</a><a href="https://github.com/Darainer/CV_Ryan_Matthews/blob/main/Ryan_Matthews_CV.pdf">CV</a></div></footer>
+</body></html>
